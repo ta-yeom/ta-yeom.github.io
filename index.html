@@ -893,11 +893,29 @@
       background-position: 0 0, 0 9px, 9px -9px, -9px 0;
     }
 
-    .card-thumb img {
+    .card-thumb img,
+    .card-thumb video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .thumb-video-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #e0f2fe;
+      background: rgba(14, 18, 24, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      padding: 2px 7px;
+      border-radius: 2px;
+      pointer-events: none;
     }
 
     .thumb-mock {
@@ -1230,21 +1248,22 @@
 
     .prop-row {
       display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 6px;
+      grid-template-columns: 56px 1fr;
+      gap: 5px;
       align-items: center;
     }
     .prop-k {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-sub);
+      white-space: nowrap;
     }
     .prop-v {
       background: var(--well-bg);
       border: 1px solid var(--border-dark);
-      padding: 3px 6px;
+      padding: 3px 5px;
       border-radius: 2px;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-main);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1273,8 +1292,36 @@
       margin-bottom: 2px;
     }
     .ce-company { font-weight: 600; color: var(--text-main); font-size: 11.5px; }
-    .ce-period { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); }
+    .ce-period { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); white-space: nowrap; }
     .ce-role { font-size: 11px; color: var(--text-sub); line-height: 1.4; }
+
+    .career-subhdr {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-bright);
+      padding: 4px 0 2px;
+      border-top: 1px dashed rgba(255,255,255,0.14);
+      margin-top: 2px;
+    }
+    .ce-link {
+      display: inline-block;
+      margin-left: 5px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--accent-bright);
+      border: 1px solid rgba(74, 143, 212, 0.45);
+      background: rgba(56, 117, 176, 0.16);
+      padding: 0 5px;
+      border-radius: 2px;
+      vertical-align: middle;
+      transition: background 0.12s, color 0.12s;
+    }
+    .ce-link:hover {
+      background: var(--accent);
+      color: #fff;
+    }
 
     /* =========================================================================
        8. BOTTOM BAR — 3ds Max TIME SLIDER vs Unity CONSOLE STATUS BAR
@@ -1479,11 +1526,13 @@
       max-height: calc(92vh - 34px);
     }
     .modal-media iframe,
-    .modal-media img {
+    .modal-media img,
+    .modal-media video {
       width: 100%;
       height: 100%;
       border: 0;
       object-fit: contain;
+      background: #0a0c10;
     }
 
     .modal-info {
@@ -2052,9 +2101,10 @@
                     <button class="skill-chip" data-filter="anim">Animation</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="rigging">Rigging</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="vfx">Unity Particle</button><span class="skill-sep">&gt;</span>
-                    <button class="skill-chip" data-filter="rigging">Unity Constraint</button><span class="skill-sep">&gt;</span>
+                    <button class="skill-chip" data-filter="rigging">Unity Constraint + Rigging</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="vfx">SNE Shader</button><span class="skill-sep">&gt;</span>
-                    <button class="skill-chip" data-filter="tools">Scripts (AI-Assisted)</button>
+                    <button class="skill-chip" data-filter="tools">Scripts (AI-Assisted)</button><span class="skill-sep">&gt;</span>
+                    <button class="skill-chip" data-filter="anim">Unreal Sequencer</button>
                   </div>
                 </div>
               </div>
@@ -2129,9 +2179,10 @@
               <div class="prop-row"><span class="prop-k">01 · Core</span><span class="prop-v">Animation</span></div>
               <div class="prop-row"><span class="prop-k">02 · Rig</span><span class="prop-v">3ds Max Rigging</span></div>
               <div class="prop-row"><span class="prop-k">03 · VFX</span><span class="prop-v">Unity Particle</span></div>
-              <div class="prop-row"><span class="prop-k">04 · Eng</span><span class="prop-v">Unity Constraint</span></div>
+              <div class="prop-row"><span class="prop-k">04 · Eng</span><span class="prop-v" title="Unity Constraint + Rigging">Unity Constraint + Rigging</span></div>
               <div class="prop-row"><span class="prop-k">05 · SNE</span><span class="prop-v">Amplify Shader</span></div>
               <div class="prop-row"><span class="prop-k">06 · Auto</span><span class="prop-v">Scripts (AI)</span></div>
+              <div class="prop-row"><span class="prop-k">07 · UE</span><span class="prop-v">Unreal Sequencer</span></div>
             </div>
           </div>
 
@@ -2157,6 +2208,26 @@
                 <div class="career-entry">
                   <div class="ce-top"><span class="ce-company">다온아트·락호·NEXON·NDOORS 외</span><span class="ce-period">Previous</span></div>
                   <div class="ce-role">3D 리드 애니메이터, 파트장, 이펙트 전담, 리깅 및 카메라 연출</div>
+                </div>
+
+                <div class="career-subhdr">외주 · 강의 (Freelance &amp; Lecture)</div>
+                <div class="career-entry">
+                  <div class="ce-top"><span class="ce-company">SBS 게임아카데미</span><span class="ce-period">2026</span></div>
+                  <div class="ce-role">시네마틱 강사 (외주 출강)</div>
+                </div>
+                <div class="career-entry">
+                  <div class="ce-top">
+                    <span class="ce-company">이응노 미술관 × 신세계 특별전<a class="ce-link" href="https://youtu.be/qOD09Hb7ExU" target="_blank" rel="noopener noreferrer" title="공식 전시 영상 보기">영상 ↗</a></span>
+                    <span class="ce-period">2022</span>
+                  </div>
+                  <div class="ce-role">'이응노, 다시 만난 세계' — "군상" 3D 애니메이션 재해석 작업 (이응노 미술관)</div>
+                </div>
+                <div class="career-entry">
+                  <div class="ce-top">
+                    <span class="ce-company">인천국제공항 전통문화 미디어<a class="ce-link" href="https://youtu.be/yu7TqSDGyE0" target="_blank" rel="noopener noreferrer" title="공식 미디어 영상 보기">영상 ↗</a></span>
+                    <span class="ce-period">2021</span>
+                  </div>
+                  <div class="ce-role">투명 미디어 LED 활용 3D 애니메이션 제작 (인천국제공항 · 한국문화재단)</div>
                 </div>
               </div>
             </div>
@@ -2185,7 +2256,7 @@
       <div class="unity-console unity-only">
         <div class="console-info">
           <span class="info-badge">i</span>
-          <span>9 Portfolio Assets Loaded  |  Pipeline: 3ds Max -&gt; Unity URP/Built-in</span>
+          <span id="unityConsoleCount">10 Portfolio Assets Loaded  |  Pipeline: 3ds Max -&gt; Unity URP/Built-in</span>
         </div>
         <span>ta-yeom.github.io</span>
       </div>
@@ -2252,6 +2323,14 @@
         svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#00005B" stroke="#9999FF" stroke-width="1.5"/>
                 <text x="12" y="16" text-anchor="middle" fill="#9999FF" font-family="'Pretendard',sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Ae</text>
+              </svg>`
+      },
+      ai: {
+        label: "AI-Assisted",
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#1d1135" stroke="#a855f7" stroke-width="1.5"/>
+                <text x="10.8" y="16.2" text-anchor="middle" fill="#e9d5ff" font-family="'Pretendard',sans-serif" font-size="11" font-weight="800" letter-spacing="-0.3">AI</text>
+                <path d="M18.4 3.8 L19.1 5.7 L21 6.4 L19.1 7.1 L18.4 9 L17.7 7.1 L15.8 6.4 L17.7 5.7 Z" fill="#38bdf8"/>
               </svg>`
       }
     };
@@ -2370,6 +2449,28 @@
         blog: ""
       },
       {
+        title: "Unity Direction Tool (연출 프리뷰 툴)",
+        category: "tools",
+        nodeType: "UI Toolkit UPM Tool",
+        summary: "게임 실행 없이 독립 프리뷰 씬에서 Animation·VFX·Sound 연출 타이밍을 프레임 단위로 편집·검증하는 Unity UPM 에디터 툴.",
+        overview: "Animation · VFX · Sound 연출 타이밍과 히트/피격 영역을 게임 플레이 없이 독립된 프리뷰 씬에서 즉시 편집·검증할 수 있는 무종속성(Zero-Dependency) Unity Editor UPM 패키지입니다.",
+        issue: "캐릭터 공격·스킬의 애니메이션 프레임, VFX 발생 시점, 사운드, 히트/피격 영역을 맞추기 위해 매번 게임을 실행해야 하는 반복 비용과 원본 씬·프리팹 오염 위험을 해결하기 위해 제작했습니다.",
+        fix: "UI Toolkit(UXML/USS) + PreviewRenderUtility 격리 프리뷰 씬으로 프레임 스크럽·오프셋·화면비 제어 및 JSON 교환 파이프라인 구축",
+        keyPoints: [
+          "<strong>UI Toolkit 기반 에디터 UI</strong>: UXML(레이아웃)·USS(스타일)·C#(바인딩) 분리 및 네이티브 PropertyDrawer 구현",
+          "<strong>독립 프리뷰 씬 &amp; 프레임 스크럽</strong>: PreviewRenderUtility에서 시각·파티클·콜라이더만 복제해 Awake 부작용 없이 프레임 단위 앞뒤 스크럽",
+          "<strong>화면비 제어 &amp; JSON 데이터 교환</strong>: 16:9·19.5:9 등 화면비 프리셋, 통합 ScriptableObject 프로필 및 GUID+FileID JSON Export/Import 지원",
+          "<strong>1클릭 프로시저럴 데모 내장</strong>: 외부 에셋 없이 즉시 체험 가능한 데모 생성기 및 EditMode 단위 테스트 포함"
+        ],
+        tags: ["Unity UPM", "UI Toolkit", "PreviewScene", "VFX · Audio", "AI-Assisted"],
+        tools: ["unity", "ai"],
+        video: "assets/videos/Unity3d_script_DirectionTool.mp4",
+        youtubeId: "",
+        thumb: "",
+        github: "https://github.com/ta-yeom/ta-scripts/tree/main/Unity3D_Scripts/com.ta.direction-tool",
+        blog: ""
+      },
+      {
         title: "Unity RenewPrefab Pipeline Tool",
         category: "tools",
         nodeType: "SerializedObject Tool",
@@ -2483,7 +2584,12 @@
           : item.thumb;
 
         let thumbInner = "";
-        if (thumbSrc) {
+        if (item.video) {
+          thumbInner = `
+            <span class="thumb-video-badge">REVIEW VIDEO</span>
+            <video src="${item.video}#t=2" preload="metadata" muted playsinline></video>
+            <div class="play-overlay">▶</div>`;
+        } else if (thumbSrc) {
           thumbInner = `<img src="${thumbSrc}" alt="${item.title}" loading="lazy" />${item.youtubeId ? '<div class="play-overlay">▶</div>' : ''}`;
         } else if (item.demoType === "constraint") {
           thumbInner = `
@@ -3077,6 +3183,8 @@
         mountConstraintDemo(modalMedia);
       } else if (item.demoType === "renew") {
         mountRenewDemo(modalMedia);
+      } else if (item.video) {
+        modalMedia.innerHTML = `<video src="${item.video}" controls autoplay playsinline></video>`;
       } else if (item.youtubeId) {
         modalMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
       } else if (item.thumb) {
@@ -3174,6 +3282,7 @@
 
     function closeModal() {
       clearDemoTimer();
+      modalMedia.querySelectorAll("video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} });
       detailModal.classList.remove("open");
       modalDialog.classList.remove("is-demo");
       modalMedia.classList.remove("is-demo-stage");
