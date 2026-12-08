@@ -223,23 +223,34 @@
     }
     .tb-icon-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Unity Centered Play/Pause/Step (decorative inactive) */
+    /* Unity Centered Play/Pause/Step (Active MIDI BGM Transport) */
     .unity-transport {
       display: flex;
       align-items: center;
-      background: var(--inactive-bg);
-      border: 1px solid var(--inactive-border);
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
       border-radius: 3px;
-      padding: 1px;
-      gap: 1px;
+      padding: 2px;
+      gap: 2px;
     }
     .unity-transport .tb-icon-btn {
-      border: none;
-      box-shadow: none;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
       height: 24px;
       width: 30px;
-      background: transparent;
-      color: var(--inactive-text);
+      background: #3a3d44;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .unity-transport .tb-icon-btn:hover {
+      background: #4b505a;
+      color: #fff;
+    }
+    .unity-transport .tb-icon-btn.active {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
     }
 
     /* Prominent Dual Workstation Switcher */
@@ -1408,6 +1419,40 @@
       justify-content: center;
     }
     .transport-btn:hover { background: var(--btn-hover); }
+    .transport-btn.playing {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
+
+    .bgm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--border-dark);
+      background: var(--well-bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+    .bgm-pill:hover {
+      border-color: var(--accent-bright);
+      color: var(--text-main);
+    }
+    .bgm-pill.playing {
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .bgm-pill.muted {
+      color: var(--issue-color);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
 
     /* Unity Console Status Bar */
     .unity-console {
@@ -1857,6 +1902,69 @@
     }
     .demo-impact-k { font-size: 10px; color: var(--text-dim); margin-bottom: 2px; }
 
+    /* Shader Spec Modal Styles (No Live Canvas) */
+    .shader-tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .shader-spec-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .shader-spec-kv {
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+    .shader-spec-k { color: var(--text-dim); font-size: 9.5px; margin-bottom: 2px; }
+    .shader-spec-v { color: var(--text-main); font-weight: 600; }
+    .shader-file-links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .shader-file-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 2px;
+      background: var(--card-body-bg);
+      border: 1px solid var(--border-dark);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-main);
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .shader-file-link:hover {
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
+    .shader-media-slot {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0c10;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shader-media-slot video,
+    .shader-media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .info-box {
       background: var(--well-bg);
       border: 1px solid var(--border-dark);
@@ -1962,11 +2070,11 @@
         <button class="tb-icon-btn" title="Rect Tool (T)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="1.5"/></svg></button>
       </div>
 
-      <!-- Unity Centered Play / Pause / Step -->
+      <!-- Unity Centered Play / Pause / Step (MIDI BGM Enabled) -->
       <div class="unity-transport unity-only">
-        <button class="tb-icon-btn" title="Play" disabled tabindex="-1"><svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></svg></button>
-        <button class="tb-icon-btn" title="Pause" disabled tabindex="-1"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></svg></button>
-        <button class="tb-icon-btn" title="Step" disabled tabindex="-1"><svg viewBox="0 0 24 24"><polygon points="6,5 15,12 6,19" fill="currentColor" stroke="none"/><rect x="16" y="5" width="2.5" height="14" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" id="btnUnityPlay" title="Play Unity MIDI BGM"><svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" id="btnUnityPause" title="Pause Unity MIDI BGM"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" id="btnUnityStep" title="Step 1 MIDI Beat"><svg viewBox="0 0 24 24"><polygon points="6,5 15,12 6,19" fill="currentColor" stroke="none"/><rect x="16" y="5" width="2.5" height="14" fill="currentColor" stroke="none"/></svg></button>
       </div>
 
       <!-- Dual Workstation Mode Switcher -->
@@ -2247,18 +2355,22 @@
       <div class="transport-group max-only">
         <button class="transport-btn" id="btnFrameStart" title="Go to Start">|&lt;</button>
         <button class="transport-btn" id="btnFramePrev" title="Previous Frame">&lt;</button>
-        <button class="transport-btn" id="btnFramePlay" title="Play / Pause">▶</button>
+        <button class="transport-btn" id="btnFramePlay" title="Play Timeline + MIDI BGM">▶</button>
         <button class="transport-btn" id="btnFrameNext" title="Next Frame">&gt;</button>
         <button class="transport-btn" id="btnFrameEnd" title="Go to End">&gt;|</button>
       </div>
+      <button type="button" class="bgm-pill max-only" id="bgmStatusMax" title="Toggle MIDI BGM">♪ MIDI Off</button>
 
       <!-- Unity Console / Status Bar -->
       <div class="unity-console unity-only">
         <div class="console-info">
           <span class="info-badge">i</span>
-          <span id="unityConsoleCount">10 Portfolio Assets Loaded  |  Pipeline: 3ds Max -&gt; Unity URP/Built-in</span>
+          <span id="unityConsoleCount">14 Portfolio Assets Loaded  |  Pipeline: 3ds Max -&gt; Unity URP/Built-in</span>
         </div>
-        <span>ta-yeom.github.io</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="bgm-pill" id="bgmStatusUnity" title="Toggle MIDI BGM">♪ MIDI Off</button>
+          <span>ta-yeom.github.io</span>
+        </div>
       </div>
     </footer>
   </div>
@@ -2277,11 +2389,15 @@
     </div>
   </div>
 
+  <script src="assets/audio/workstation-midi.js"></script>
   <script>
     // =========================================================================
     // CONFIGURATION — EDIT YOUTUBE IDs & LOCAL THUMBNAIL PATHS HERE
     // =========================================================================
     const MAIN_SHOWREEL_YOUTUBE_ID = "";
+    let mainShowreelVideo = "";
+    let mainShowreelThumb = "";
+    const SHADER_GITHUB_BASE = "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/Unity3D/";
 
     const CATEGORIES = [
       { id: "all",     label: "All" },
@@ -2345,6 +2461,7 @@
 
     const PROJECTS = [
       {
+        mediaId: "01_timeline_split",
         title: "Unity Timeline Split-Screen Directing",
         category: "anim",
         nodeType: "Timeline Sequence",
@@ -2359,6 +2476,7 @@
         blog: ""
       },
       {
+        mediaId: "02_2d_beatemup",
         title: "2D Action Beat 'Em Up Prototype",
         category: "anim",
         nodeType: "Hybrid Pipeline",
@@ -2373,6 +2491,7 @@
         blog: ""
       },
       {
+        mediaId: "03_shoulder_rig",
         title: "Unity Realtime Shoulder & Armpit Rigging",
         category: "rigging",
         nodeType: "Rig Builder Constraint",
@@ -2387,6 +2506,7 @@
         blog: ""
       },
       {
+        mediaId: "04_constraint_tool",
         title: "FBX Constraint Tool & Prefab Variant Pipeline",
         category: "rigging",
         nodeType: "ModelImporter Tool",
@@ -2407,6 +2527,7 @@
         blog: "https://yeomgun.tistory.com/7"
       },
       {
+        mediaId: "05_toon_shader_fix",
         title: "Avatar Toon Shader Reverse Engineering & Fix",
         category: "vfx",
         nodeType: "ASE Surface Fix",
@@ -2421,6 +2542,7 @@
         blog: ""
       },
       {
+        mediaId: "06_fake_depth_water",
         title: "OpenGL ES 3.0 Fake Depth Water Shader",
         category: "vfx",
         nodeType: "ASE Water Shader",
@@ -2435,6 +2557,7 @@
         blog: ""
       },
       {
+        mediaId: "07_dissolve_particle",
         title: "Amplify Dissolve Particle Shader",
         category: "vfx",
         nodeType: "Custom Vertex Stream",
@@ -2449,6 +2572,266 @@
         blog: ""
       },
       {
+        mediaId: "08_shader_dissolve_pack",
+        title: "Particle Dissolve VFX Series (4종)",
+        category: "vfx",
+        nodeType: "ASE Particle Pack",
+        shaderBadge: "ASE SHADER · 4종",
+        shaderFlow: ["Custom Vertex Stream", "HDR Color", "4 Variants"],
+        summary: "파티클 검기(Slash), 프레넬, 알파블렌드·애디티브 이펙트에 범용으로 사용할 수 있는 4종 디졸브 셰이더 시리즈.",
+        overview: "파티클 검기(Slash), 프레넬, 알파블렌드·애디티브 이펙트에 범용으로 사용할 수 있도록 제작한 4종 디졸브 셰이더 시리즈입니다. 파티클 시스템의 Custom Vertex Stream으로 머티리얼 복제 없이 개별 파티클의 디졸브·스무스니스·UV 스케일 및 컬러 그래프(HDR 사용 가능) 제어가 가능합니다.",
+        issue: "이펙트마다 블렌드 모드(Additive/AlphaBlend), 양면 렌더링, UV Clamp/Repeat, Fresnel 조합이 달라 셰이더와 머티리얼이 무분별하게 증가하고 드로우콜 부담이 커지는 문제가 있었습니다.",
+        fix: "Slash(Add/AlphaBlend)·Fresnel Add·RGB AlphaBlend 4종 모듈화 및 Custom Vertex Stream 제어 통합",
+        keyPoints: [
+          "<strong>4종 용도별 모듈화</strong>: Slash(Add/AlphaBlend) · Fresnel Add · RGB AlphaBlend(Emissive/Mask Invert) 세트로 범용 파티클 VFX 대응",
+          "<strong>Custom Vertex Stream 제어</strong>: 머티리얼 복제 없이 개별 파티클의 디졸브·스무스니스·UV 스케일·HDR 컬러 그래프를 실시간 제어",
+          "<strong>UV Wrap 전환</strong>: TEX_WRAPMODE_ON 토글로 검기·트레일 텍스처의 Clamp / Repeat 전환 지원"
+        ],
+        shaderPack: [
+          {
+            label: "Slash Add",
+            file: "fx_particle_dissolve_slash_add.shader",
+            shaderName: "_TA_shader/fx_dissolve_slash_add",
+            pipeline: "Built-in (ASE)",
+            blend: "SrcAlpha One (Additive)",
+            cull: "Cull Off (양면)",
+            summary: "검기·궤적 이펙트용 Additive 디졸브 셰이더. Custom Vertex Stream과 UV Wrap(Clamp/Repeat) 전환을 지원합니다.",
+            props: [
+              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_MainTex_color", "Color (HDR)", "메인 텍스처 HDR 컬러"],
+              ["_MainTex / _MaskTex", "2D Texture", "메인 텍스처 및 디졸브 마스크"],
+              ["Tex_WrapMode", "Toggle", "T=Clamp / F=Repeat UV 랩 모드"],
+              ["_U_size / _V_size", "Range (-5 ~ 10)", "UV 스케일 제어"],
+              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 경계 부드러움"]
+            ]
+          },
+          {
+            label: "Slash AlphaBlend",
+            file: "fx_particle_dissolve_slash_apb.shader",
+            shaderName: "_TA_shader/fx_dissolve_slash_apb",
+            pipeline: "Built-in (ASE)",
+            blend: "SrcAlpha OneMinusSrcAlpha",
+            cull: "Cull Off (양면)",
+            summary: "연기·묵직한 궤적 등 AlphaBlend 기반 검기·슬래시 디졸브 셰이더. Slash Add와 동일 파라미터 규격을 공유합니다.",
+            props: [
+              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_MainTex_color", "Color (HDR)", "메인 텍스처 HDR 컬러"],
+              ["_MainTex / _MaskTex", "2D Texture", "메인 텍스처 및 디졸브 마스크"],
+              ["Tex_WrapMode", "Toggle", "T=Clamp / F=Repeat UV 랩 모드"],
+              ["_U_size / _V_size", "Range (-5 ~ 10)", "UV 스케일 제어"],
+              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 경계 부드러움"]
+            ]
+          },
+          {
+            label: "Fresnel Add",
+            file: "fx_particle_dissolve_fresner_add.shader",
+            shaderName: "_TA_shader/fx_dissolve_fresnel_add",
+            pipeline: "Built-in (ASE)",
+            blend: "SrcAlpha One (Additive)",
+            cull: "Cull Back",
+            summary: "에너지 쉴드·오라·메시 파티클용 프레넬 외곽광 + 마스크 디졸브 Additive 셰이더입니다.",
+            props: [
+              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_fresnelcolor", "Color (HDR)", "프레넬 외곽광 HDR 컬러"],
+              ["_fresnelScale / _fresnelPower", "Float", "프레넬 강도 및 외곽 감쇠 지수"],
+              ["_MaskTex", "2D Texture", "디졸브 마스크 텍스처"],
+              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 경계 부드러움"]
+            ]
+          },
+          {
+            label: "RGB AlphaBlend",
+            file: "fx_particle_dissolve_rgb_apb.shader",
+            shaderName: "_TA_shader/fx_particle_dissolve_rgb_apb",
+            pipeline: "Built-in (ASE)",
+            blend: "SrcAlpha OneMinusSrcAlpha",
+            cull: "Cull Back",
+            summary: "알파 컷오프·마스크 반전·Emissive 발광을 조합한 범용 AlphaBlend 파티클 디졸브 셰이더입니다.",
+            props: [
+              ["_Cutoff", "Float (0.5)", "Mask Clip Value (알파 컷오프 기준)"],
+              ["_main_tex / _noise_tex", "2D Texture", "메인 텍스처 및 노이즈 마스크"],
+              ["_MaskTexInvent", "Toggle", "마스크 텍스처 반전 토글"],
+              ["_EmissiveVal / _EmissionColor", "Range / Color", "자체 발광 강도 및 발광 컬러"],
+              ["_EmissiveTexture", "2D Texture", "발광 영역 지정 텍스처"]
+            ]
+          }
+        ],
+        tags: ["Amplify Shader", "Particle Dissolve", "Custom Vertex Stream", "HDR Color"],
+        tools: ["unity", "ps"],
+        youtubeId: "",
+        thumb: "",
+        github: "https://github.com/ta-yeom/ta-scripts/tree/main/Shader/Unity3D",
+        blog: ""
+      },
+      {
+        mediaId: "09_shader_etoylab_pack",
+        title: "이토이랩 실무 셰이더 — Ocean Water & Fresnel Glitch (3종)",
+        category: "vfx",
+        nodeType: "eTOYLab VFX Shaders",
+        shaderBadge: "ASE SHADER · 3종",
+        shaderFlow: ["eTOYLab", "Ocean + Ripple", "Fresnel Glitch"],
+        summary: "이토이랩 실무 프로젝트에서 제작한 배경 워터 2종(Ocean Water, Ripple 변형)과 메시 홀로그램/글리치 이펙트 셰이더.",
+        overview: "이토이랩 실무 프로젝트에서 제작한 배경 워터 2종(Ocean Water, Ripple 변형)과 메시 홀로그램/글리치 이펙트 셰이더입니다. 모바일·저사양 제약에 대응하는 파도·파문 버텍스 변형 및 노이즈 기반 글리치 연출을 셰이더 단에서 경량 구현했습니다.",
+        issue: "해수면 파도·파문(Ripple)과 사이버/홀로그램 글리치 연출을 애니메이션이나 다수 이펙트로 처리할 경우 리소스 비용과 모바일 부하가 급증하는 문제가 있었습니다.",
+        fix: "Ocean Water/Ripple 버텍스 변형·Fake Depth와 단일 패스 Fresnel Glitch 셰이더로 경량화",
+        keyPoints: [
+          "<strong>Ocean Water &amp; Ripple 2종</strong>: 2중 노멀 스크롤·굴절·Edge Foam에 더해 지정 UV 중심(_RippleU/Vcenter) 파문 버텍스 변형 및 Alpha Texture 기반 Fake Depth 지원",
+          "<strong>Fresnel Glitch</strong>: 오브젝트 X/Y축 노이즈 기반 버텍스 글리치 이동 + HDR Fresnel 외곽광 + Dissolve 소멸 연출을 단일 패스로 통합",
+          "<strong>아티스트 친화적 파라미터</strong>: Custom Vertex Stream 및 파동 반경·밀도·주파수를 인스펙터에서 즉시 튜닝 가능"
+        ],
+        shaderPack: [
+          {
+            label: "Ocean Water",
+            file: "fx_Ocean_Water.shader",
+            shaderName: "_TA_shader/Ocean_Water",
+            pipeline: "Built-in Surface (ASE)",
+            blend: "Transparent / Surface",
+            cull: "Cull Off",
+            summary: "파도 버텍스 움직임, 노멀 스크롤, 해안선 Edge Foam, 굴절(Refract) 및 수심 색상을 표현하는 배경 오션 워터 셰이더입니다.",
+            props: [
+              ["_WaveStretch / _WaveTile / _WaveSpeed / _WaveHeight", "Vector / Float", "파도 방향·타일·속도·높이 제어"],
+              ["_WaterColour / _TopColour", "Color", "수심 및 표면 워터 컬러"],
+              ["_EdgeDistance / _EdgePower / _EdgeFoamTile", "Float / Range", "해안선 거품(Foam) 범위 및 강도"],
+              ["_NormalMap / _NormalSpeed / _NormalStrength", "2D / Float / Range", "수면 노멀 스크롤 및 굴곡 강도"],
+              ["_SeaFoam / _RefractAmount / _Depth", "2D / Float", "수면 포말·굴절량·수심 감쇠"]
+            ]
+          },
+          {
+            label: "Ocean Water Ripple",
+            file: "fx_Ocean_Water_Ripple.shader",
+            shaderName: "_TA_shader/Ocean_Water_Ripple",
+            pipeline: "Built-in Surface (ASE)",
+            blend: "Transparent / Surface",
+            cull: "Cull Off",
+            summary: "Ocean Water 기반에 지정 좌표 중심 동심원 파문(Ripple) 버텍스 변형과 Alpha Texture 기반 Fake Depth를 확장한 버전입니다.",
+            props: [
+              ["_RippleUcenter / _RippleVcenter", "Float", "동심원 파문(Ripple) 발생 UV 중심 좌표"],
+              ["_RippleDensity / _RippleFrequency / _RippleAmplitude", "Float", "파문 밀도·주파수·진폭 제어"],
+              ["_RippleEffectRadius / _RippleEdgeBlend", "Range", "파문 영향 반경 및 경계 블렌드"],
+              ["_Alpha_texture", "2D Texture", "Fake Depth 해안선 경계용 알파 텍스처"],
+              ["_WaveStretch / _NormalMap / _SeaFoam", "Vector / 2D", "기본 오션 파도·노멀·포말 파라미터"]
+            ]
+          },
+          {
+            label: "Fresnel Glitch",
+            file: "fx_mesh_glitch.shader",
+            shaderName: "_TA_shader/fresnel_glitch",
+            pipeline: "Built-in Unlit (ASE)",
+            blend: "Blend One One (Additive)",
+            cull: "Cull Off",
+            summary: "오브젝트 로컬 축 노이즈 기반 버텍스 글리치 이동과 HDR Fresnel 외곽광·Dissolve를 결합한 홀로그램/글리치 셰이더입니다.",
+            props: [
+              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_fresnelcolor1 / _fresnelScale1 / _fresnelPower1", "HDR Color / Float", "프레넬 외곽광 컬러·강도·감쇠"],
+              ["_noise_val", "Float", "노이즈 기반 버텍스 글리치(X/Y축 이동) 강도"],
+              ["_MaskTex / _Dissolve_value / _Smoothness_value", "2D / Range", "마스크 기반 홀로그램 소멸(Dissolve)"]
+            ]
+          }
+        ],
+        tags: ["eTOYLab", "Ocean Water", "Vertex Ripple", "Fresnel Glitch"],
+        tools: ["unity", "ps"],
+        youtubeId: "",
+        thumb: "",
+        github: "https://github.com/ta-yeom/ta-scripts/tree/main/Shader/Unity3D",
+        blog: ""
+      },
+      {
+        mediaId: "10_shader_action_pack",
+        title: "2D/3D 액션 프로젝트 실무 셰이더 — 2-Sided Dissolve & Sprite Overlay (2종)",
+        category: "vfx",
+        nodeType: "Action VFX & Sprite",
+        shaderBadge: "ASE SHADER · 2종",
+        shaderFlow: ["2-Pass Front/Back", "Dual UV Scroll", "Sprite Hit Flash"],
+        summary: "액션 프로젝트 실무에서 제작·운용한 2-Pass 양면 컬러 불투명 디졸브 셰이더와 피격 플래시용 커스텀 스프라이트 셰이더.",
+        overview: "액션 프로젝트 실무에서 제작·운용한 2-Pass 양면 컬러 불투명 디졸브 셰이더와 피격 플래시·상태이상 연출용 커스텀 스프라이트 셰이더입니다. 앞/뒷면이 동시에 보이는 회전형 메시 이펙트와 2D 캐릭터 피격 피드백을 저비용으로 처리합니다.",
+        issue: "회전하는 토네이도·망토형 메시 이펙트에서 앞면과 뒷면의 명암·색상 구분이 안 되어 입체감이 떨어졌고, 기본 Unity Sprite 셰이더는 단색 피격 플래시(흰색/붉은색 덮어쓰기) 표현에 한계가 있었습니다.",
+        fix: "2-Pass Cull Back/Front 독립 HDR 컬러 디졸브와 _OverlayColor 기반 스프라이트 플래시 셰이더 제작",
+        keyPoints: [
+          "<strong>2-Pass 양면 컬러 분리 (fx_2side_dissolve_opaque)</strong>: 1차 Pass(Cull Back · _Front_Color)와 2차 Pass(Cull Front · _Back_Color)로 앞·뒷면 HDR 색상을 독립 제어하고 Main/Mask UV를 별도 속도로 스크롤",
+          "<strong>스프라이트 오버레이 (Sprite_Default)</strong>: Unity 표준 Premultiplied Alpha·PixelSnap·External Alpha 구조를 유지하면서 _OverlayColor 블렌드로 피격 플래시·빙결·버프 색상을 즉시 연출"
+        ],
+        shaderPack: [
+          {
+            label: "2-Sided Opaque Dissolve",
+            file: "fx_2side_dissolve_opaque.shader",
+            shaderName: "_TA_shader/Test_hurricain",
+            pipeline: "Built-in 2-Pass Opaque (ASE)",
+            blend: "Blend Off (Opaque Cutout)",
+            cull: "Pass 1: Cull Back / Pass 2: Cull Front",
+            summary: "앞면과 뒷면에 서로 다른 HDR 컬러를 지정하고, Main 텍스처와 Mask 텍스처의 UV 스크롤을 독립 제어하는 양면 불투명 디졸브 셰이더입니다.",
+            props: [
+              ["_Front_Color / _Back_Color", "Color (HDR)", "앞면(Cull Back) · 뒷면(Cull Front) 독립 HDR 컬러"],
+              ["_MainTex / _MainTex_Tiling_Offset", "2D / Vector", "메인 텍스처 및 타일링·오프셋"],
+              ["_Main_U_Speed / _Main_V_Speed", "Float", "메인 텍스처 독립 UV 스크롤 속도"],
+              ["_MaskTex / _Mask_U_Speed / _Mask_V_Speed", "2D / Float", "디졸브 마스크 텍스처 및 독립 스크롤 속도"],
+              ["_Dissolve_value / _Smoothness_value / _range", "Range (0 ~ 1)", "디졸브 진행도·부드러움·범위"]
+            ]
+          },
+          {
+            label: "Sprite Default + Overlay",
+            file: "Sprite_default.shader",
+            shaderName: "_TA_shader/Sprite_Default",
+            pipeline: "Built-in Sprite (ASE)",
+            blend: "Blend One OneMinusSrcAlpha",
+            cull: "Cull Off",
+            summary: "Unity 기본 Sprite 셰이더 규격(Premultiplied Alpha, PixelSnap, External Alpha)에 단색 오버레이 컬러(_OverlayColor)를 추가해 피격/상태이상 연출을 지원합니다.",
+            props: [
+              ["_MainTex", "2D (PerRendererData)", "스프라이트 메인 텍스처"],
+              ["_Color", "Color", "스프라이트 기본 Tint 컬러"],
+              ["_OverlayColor", "Color", "피격 플래시·상태이상 덮어쓰기 오버레이 컬러"],
+              ["PixelSnap", "MaterialToggle", "픽셀 정렬(Pixel Snap) 토글"],
+              ["_AlphaTex", "2D (PerRendererData)", "외부 알파 분리 텍스처 지원"]
+            ]
+          }
+        ],
+        tags: ["2-Sided Opaque", "Dual HDR Color", "Sprite Overlay", "Hit Flash"],
+        tools: ["unity", "ps"],
+        youtubeId: "",
+        thumb: "",
+        github: "https://github.com/ta-yeom/ta-scripts/tree/main/Shader/Unity3D",
+        blog: ""
+      },
+      {
+        mediaId: "11_shader_impact_frame",
+        title: "2D Impact Frame Shader (1종)",
+        category: "vfx",
+        nodeType: "2D Post-Process ASE",
+        shaderBadge: "ASE SHADER · 1종",
+        shaderFlow: ["Procedural Noise", "Line Scale", "B&W Balance"],
+        summary: "강력한 타격·필살기 순간에 화면을 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더.",
+        overview: "강력한 타격·필살기 순간에 화면을 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더입니다. 노이즈 스케일·집중선 밀도·흑백 밸런스 조절만으로 텍스처 없이 강렬한 타격감을 연출합니다.",
+        issue: "필살기나 크리티컬 히트 순간의 흑백 임팩트 프레임을 시퀀스 이미지로 제작하면 해상도별 리소스 용량이 커지고, 타격 강도에 따른 밀도·속도 실시간 변주가 어려웠습니다.",
+        fix: "프로시저럴 노이즈·라인 노이즈 스케일과 흑백 밸런스 파라미터로 텍스처 없는 임팩트 프레임 구현",
+        keyPoints: [
+          "<strong>프로시저럴 집중선 &amp; 노이즈</strong>: _NoiseScale·_LineNoiseScale·_WaveSpeed 조합으로 텍스처 리소스 없이 실시간 임팩트 프레임 생성",
+          "<strong>즉시 컬러 커스터마이징</strong>: _ColorBlack·_ColorWhite·_Black_Whitebalance로 흑백 반전이나 크리티컬 컬러 연출까지 머티리얼 파라미터만으로 전환"
+        ],
+        shaderPack: [
+          {
+            label: "ImpactFrame 2D",
+            file: "pp_Impactframe_ASE.shader",
+            shaderName: "_TA_shader/ImpactFrame_2D[ASE]",
+            pipeline: "Built-in Unlit / Screen (ASE)",
+            blend: "Blend Off",
+            cull: "Cull Back",
+            summary: "타격 순간의 고대비 흑백 임팩트 프레임을 프로시저럴 노이즈와 라인 노이즈로 생성하는 2D 포스트프로세스/오버레이 셰이더입니다.",
+            props: [
+              ["_NoiseScale", "Float (100)", "기본 프로시저럴 노이즈 스케일"],
+              ["_LineNoiseScale", "Float (10)", "방사형 집중선(Line Noise) 밀도 스케일"],
+              ["_WaveSpeed", "Float (1)", "임팩트 프레임 웨이브 변화 속도"],
+              ["_ColorBlack / _ColorWhite", "Color", "어두운 영역 / 밝은 영역 커스텀 컬러"],
+              ["_Black_Whitebalance", "Range (0 ~ 1)", "흑백 대비 임계값(밸런스) 조절"]
+            ]
+          }
+        ],
+        tags: ["Impact Frame", "Amplify Shader", "Hit-Stop VFX", "Procedural Noise"],
+        tools: ["unity", "ae"],
+        youtubeId: "",
+        thumb: "",
+        github: "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/Unity3D/pp_Impactframe_ASE.shader",
+        blog: ""
+      },
+      {
+        mediaId: "12_direction_tool",
         title: "Unity Direction Tool (연출 프리뷰 툴)",
         category: "tools",
         nodeType: "UI Toolkit UPM Tool",
@@ -2471,6 +2854,7 @@
         blog: ""
       },
       {
+        mediaId: "13_renew_prefab",
         title: "Unity RenewPrefab Pipeline Tool",
         category: "tools",
         nodeType: "SerializedObject Tool",
@@ -2493,6 +2877,7 @@
         blog: ""
       },
       {
+        mediaId: "14_max_poiyomi_yeomtools",
         title: "3ds Max Poiyomi HLSL & _YEOMTOOLS Scripts",
         category: "tools",
         nodeType: "HLSL & MaxScript",
@@ -2528,12 +2913,65 @@
     const modalInfo = document.getElementById("modalInfo");
 
     // =========================================================================
-    // DUAL WORKSTATION THEME SWITCHER
+    // DUAL WORKSTATION THEME SWITCHER & MIDI BGM ENGINE
     // =========================================================================
+    const midiPlayer = window.WorkstationMidiPlayer ? new window.WorkstationMidiPlayer() : null;
+    const btnFramePlay = document.getElementById("btnFramePlay");
+    const btnUnityPlay = document.getElementById("btnUnityPlay");
+    const btnUnityPause = document.getElementById("btnUnityPause");
+    const btnUnityStep = document.getElementById("btnUnityStep");
+    const bgmStatusMax = document.getElementById("bgmStatusMax");
+    const bgmStatusUnity = document.getElementById("bgmStatusUnity");
+
+    function getCurrentTheme() {
+      return htmlEl.getAttribute("data-theme") === "unity" ? "unity" : "max";
+    }
+
+    function syncBgmUi(st) {
+      const playing = Boolean(st && st.playing);
+      const muted = Boolean(st && st.muted);
+      const label = playing
+        ? (muted ? `♪ Muted (${st.trackName})` : `♪ ${st.trackName}`)
+        : "♪ MIDI Off";
+
+      [bgmStatusMax, bgmStatusUnity].forEach(el => {
+        if (!el) return;
+        el.textContent = label;
+        el.classList.toggle("playing", playing && !muted);
+        el.classList.toggle("muted", playing && muted);
+      });
+
+      if (btnUnityPlay) btnUnityPlay.classList.toggle("active", playing);
+      if (btnUnityPause) btnUnityPause.classList.toggle("active", !playing && Boolean(midiPlayer && midiPlayer.ctx));
+      if (btnFramePlay) {
+        btnFramePlay.classList.toggle("playing", playing || Boolean(playTimer));
+        btnFramePlay.textContent = (playing || playTimer) ? "❚❚" : "▶";
+      }
+    }
+
+    if (midiPlayer) {
+      midiPlayer.onStateChange = syncBgmUi;
+    }
+
+    function stopAllPlayback() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        if (btnFramePlay) {
+          btnFramePlay.textContent = "▶";
+          btnFramePlay.classList.remove("playing");
+        }
+      }
+      if (midiPlayer && midiPlayer.playing) {
+        midiPlayer.stop();
+      }
+    }
+
     function setTheme(theme) {
       htmlEl.setAttribute("data-theme", theme);
       document.getElementById("btnThemeMax").classList.toggle("active", theme === "max");
       document.getElementById("btnThemeUnity").classList.toggle("active", theme === "unity");
+      if (midiPlayer) midiPlayer.setMode(theme);
       try { localStorage.setItem("ta_yeom_theme", theme); } catch (e) {}
     }
 
@@ -2584,13 +3022,30 @@
           : item.thumb;
 
         let thumbInner = "";
-        if (item.video) {
+        if (item.thumb) {
+          thumbInner = `<img src="${item.thumb}" alt="${item.title}" loading="lazy" />${(item.video || item.youtubeId) ? '<div class="play-overlay">▶</div>' : ''}`;
+        } else if (item.video) {
           thumbInner = `
             <span class="thumb-video-badge">REVIEW VIDEO</span>
             <video src="${item.video}#t=2" preload="metadata" muted playsinline></video>
             <div class="play-overlay">▶</div>`;
         } else if (thumbSrc) {
           thumbInner = `<img src="${thumbSrc}" alt="${item.title}" loading="lazy" />${item.youtubeId ? '<div class="play-overlay">▶</div>' : ''}`;
+        } else if (item.shaderPack && item.shaderPack.length) {
+          thumbInner = `
+            <div class="thumb-demo-preview">
+              <div class="tdp-top">
+                <span class="tdp-badge">${item.shaderBadge || `ASE SHADER · ${item.shaderPack.length}종`}</span>
+                <span class="tdp-meta">HLSL / ASE</span>
+              </div>
+              <div class="tdp-flow">
+                ${(item.shaderFlow || item.tags.slice(0, 3)).map((lbl, idx) => `<span class="tdp-node ${idx === 1 ? 'accent' : ''}">${lbl}</span>`).join("")}
+              </div>
+              <div class="tdp-foot">
+                <span>${item.nodeType}</span>
+                <span>Inspect Specs →</span>
+              </div>
+            </div>`;
         } else if (item.demoType === "constraint") {
           thumbInner = `
             <div class="thumb-demo-preview">
@@ -3166,6 +3621,82 @@
       renderStage();
     }
 
+    function mountShaderSpecModal(container, item) {
+      let activeIdx = 0;
+
+      function renderSpec() {
+        const sh = item.shaderPack[activeIdx];
+        const mediaSlotHtml = item.video
+          ? `<div class="shader-media-slot"><video src="${item.video}" controls autoplay playsinline></video></div>`
+          : (item.thumb
+              ? `<div class="shader-media-slot"><img src="${item.thumb}" alt="${item.title}" /></div>`
+              : "");
+
+        container.innerHTML = `
+          <div class="demo-wrap">
+            ${mediaSlotHtml}
+            <div class="demo-box">
+              <div class="demo-box-hdr">
+                <span>포함된 셰이더 선택 (${item.shaderPack.length}종)</span>
+                <span class="demo-box-sub">실제 .shader 코드 프로퍼티</span>
+              </div>
+              <div class="shader-tab-row">
+                ${item.shaderPack.map((s, i) => `
+                  <button type="button" class="dcc-btn ${i === activeIdx ? 'active' : ''}" data-sidx="${i}">${s.label}</button>`).join("")}
+              </div>
+            </div>
+
+            <div class="demo-stage-panel">
+              <div class="demo-stage-hdr">
+                <span style="color:var(--accent-bright);">Shader "${sh.shaderName}"</span>
+                <a class="dcc-btn active" href="${SHADER_GITHUB_BASE}${sh.file}" target="_blank" rel="noopener noreferrer">${sh.file} ↗</a>
+              </div>
+              <div style="font-size:12px; color:var(--text-main); line-height:1.55;">${sh.summary}</div>
+              <div class="shader-spec-meta">
+                <div class="shader-spec-kv">
+                  <div class="shader-spec-k">PIPELINE</div>
+                  <div class="shader-spec-v">${sh.pipeline}</div>
+                </div>
+                <div class="shader-spec-kv">
+                  <div class="shader-spec-k">BLEND MODE</div>
+                  <div class="shader-spec-v">${sh.blend}</div>
+                </div>
+                <div class="shader-spec-kv">
+                  <div class="shader-spec-k">CULL MODE</div>
+                  <div class="shader-spec-v">${sh.cull}</div>
+                </div>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="demo-table">
+                  <thead>
+                    <tr><th>Property</th><th>Type</th><th>Role</th></tr>
+                  </thead>
+                  <tbody>
+                    ${sh.props.map(([p, t, d]) => `
+                      <tr>
+                        <td style="font-weight:600;">${p}</td>
+                        <td style="color:var(--accent-bright); white-space:nowrap;">${t}</td>
+                        <td style="font-family:var(--font-sans); color:var(--text-sub);">${d}</td>
+                      </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>`;
+
+        const wrap = container.querySelector(".demo-wrap");
+        wrap.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-sidx]");
+          if (btn) {
+            activeIdx = Number(btn.dataset.sidx);
+            renderSpec();
+          }
+        });
+      }
+
+      renderSpec();
+    }
+
     // =========================================================================
     // DETAIL MODAL (3ds Max Dialog / Unity Inspector Popup)
     // =========================================================================
@@ -3174,15 +3705,21 @@
       if (!item) return;
 
       clearDemoTimer();
-      const isDemo = Boolean(item.demoType);
-      modalDialog.classList.toggle("is-demo", isDemo);
-      modalMedia.classList.toggle("is-demo-stage", isDemo);
+      // Pause MIDI BGM if opening video/YouTube so audio never overlaps
+      if (item.video || item.youtubeId) stopAllPlayback();
+
+      const hasShaderSpec = Boolean(item.shaderPack && item.shaderPack.length);
+      const isRichModal = Boolean(item.demoType || hasShaderSpec);
+      modalDialog.classList.toggle("is-demo", isRichModal);
+      modalMedia.classList.toggle("is-demo-stage", isRichModal);
       modalTitle.textContent = `[ ${item.nodeType} ] — ${item.title}`;
 
       if (item.demoType === "constraint") {
         mountConstraintDemo(modalMedia);
       } else if (item.demoType === "renew") {
         mountRenewDemo(modalMedia);
+      } else if (hasShaderSpec) {
+        mountShaderSpecModal(modalMedia, item);
       } else if (item.video) {
         modalMedia.innerHTML = `<video src="${item.video}" controls autoplay playsinline></video>`;
       } else if (item.youtubeId) {
@@ -3193,7 +3730,7 @@
         modalMedia.innerHTML = `
           <div class="showreel-empty">
             <div class="axes"><span class="ax">X</span> · <span class="ay">Y</span> · <span class="az">Z</span></div>
-            <div class="msg">[ ${item.nodeType} ]<br/>YouTube ID 또는 assets/ 썸네일 연결 대기 중</div>
+            <div class="msg">[ ${item.nodeType} ]<br/>assets/thumbs/${item.mediaId}.png 또는 assets/videos/${item.mediaId}.mp4 대기 중</div>
           </div>`;
       }
 
@@ -3233,6 +3770,19 @@
            </div>`
         : "";
 
+      const shaderLinksBlock = hasShaderSpec
+        ? `<div class="info-box">
+             <div class="info-label">Included Shaders (${item.shaderPack.length}개)</div>
+             <div class="shader-file-links">
+               ${item.shaderPack.map(s => `
+                 <a class="shader-file-link" href="${SHADER_GITHUB_BASE}${s.file}" target="_blank" rel="noopener noreferrer" title="${s.file}">
+                   <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.file}</span>
+                   <span style="color:var(--accent-bright); flex-shrink:0;">↗</span>
+                 </a>`).join("")}
+             </div>
+           </div>`
+        : "";
+
       modalInfo.innerHTML = `
         <div class="info-box">
           <div class="info-label">Overview</div>
@@ -3244,6 +3794,7 @@
         </div>
         ${solutionBlock}
         ${impactBlock}
+        ${shaderLinksBlock}
         ${modalToolChips ? `
         <div class="info-box">
           <div class="info-label">Tools Used</div>
@@ -3263,13 +3814,18 @@
 
     function openShowreel() {
       clearDemoTimer();
+      if (MAIN_SHOWREEL_YOUTUBE_ID || mainShowreelVideo) stopAllPlayback();
       modalDialog.classList.remove("is-demo");
       modalMedia.classList.remove("is-demo-stage");
       modalTitle.textContent = "VIEWPORT // MAIN SHOWREEL";
-      if (MAIN_SHOWREEL_YOUTUBE_ID) {
+      if (mainShowreelVideo) {
+        modalMedia.innerHTML = `<video src="${mainShowreelVideo}" controls autoplay playsinline></video>`;
+      } else if (MAIN_SHOWREEL_YOUTUBE_ID) {
         modalMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${MAIN_SHOWREEL_YOUTUBE_ID}?autoplay=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      } else if (mainShowreelThumb) {
+        modalMedia.innerHTML = `<img src="${mainShowreelThumb}" alt="Main Showreel" />`;
       } else {
-        modalMedia.innerHTML = `<div class="showreel-empty"><div class="msg">MAIN_SHOWREEL_YOUTUBE_ID에 유튜브 ID를 입력하면 바로 재생됩니다.</div></div>`;
+        modalMedia.innerHTML = `<div class="showreel-empty"><div class="msg">assets/videos/00_main_showreel.mp4 커밋 또는 MAIN_SHOWREEL_YOUTUBE_ID 입력 시 바로 재생됩니다.</div></div>`;
       }
       modalInfo.innerHTML = `
         <div class="info-box">
@@ -3311,16 +3867,128 @@
     document.getElementById("btnFrameEnd").addEventListener("click", () => updateFrame(100));
     document.getElementById("btnFramePrev").addEventListener("click", () => updateFrame(currentFrame - 1));
     document.getElementById("btnFrameNext").addEventListener("click", () => updateFrame(currentFrame + 1));
-    document.getElementById("btnFramePlay").addEventListener("click", (e) => {
-      if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-        e.currentTarget.textContent = "▶";
+    btnFramePlay.addEventListener("click", (e) => {
+      if (playTimer || (midiPlayer && midiPlayer.playing)) {
+        stopAllPlayback();
       } else {
         e.currentTarget.textContent = "❚❚";
+        e.currentTarget.classList.add("playing");
         playTimer = setInterval(() => updateFrame(currentFrame >= 100 ? 0 : currentFrame + 1), 60);
+        if (midiPlayer) midiPlayer.start("max");
       }
     });
+
+    // Unity Transport Play / Pause / Step -> MIDI BGM Controls
+    if (btnUnityPlay) {
+      btnUnityPlay.addEventListener("click", () => {
+        if (!midiPlayer) return;
+        if (midiPlayer.playing) {
+          midiPlayer.stop();
+        } else {
+          midiPlayer.start("unity");
+        }
+      });
+    }
+    if (btnUnityPause) {
+      btnUnityPause.addEventListener("click", () => {
+        if (midiPlayer) midiPlayer.stop();
+      });
+    }
+    if (btnUnityStep) {
+      btnUnityStep.addEventListener("click", () => {
+        if (midiPlayer) midiPlayer.stepOnce("unity");
+      });
+    }
+
+    [bgmStatusMax, bgmStatusUnity].forEach(el => {
+      if (!el) return;
+      el.addEventListener("click", () => {
+        if (!midiPlayer) return;
+        if (!midiPlayer.playing) {
+          midiPlayer.start(getCurrentTheme());
+        } else {
+          midiPlayer.toggleMute();
+        }
+      });
+    });
+
+    // =========================================================================
+    // AUTO-DISCOVER DROPPED MEDIA IN assets/thumbs/ AND assets/videos/
+    // =========================================================================
+    function refreshShowreelThumb() {
+      const box = document.getElementById("showreelBox");
+      if (!box) return;
+      const emptyEl = document.getElementById("showreelEmpty");
+      if (mainShowreelThumb || mainShowreelVideo || MAIN_SHOWREEL_YOUTUBE_ID) {
+        if (emptyEl) emptyEl.remove();
+        box.querySelectorAll("img, video, .play-overlay").forEach(el => el.remove());
+        if (mainShowreelThumb) {
+          box.insertAdjacentHTML("beforeend", `<img src="${mainShowreelThumb}" alt="Main Showreel" /><div class="play-overlay">▶</div>`);
+        } else if (mainShowreelVideo) {
+          box.insertAdjacentHTML("beforeend", `<video src="${mainShowreelVideo}#t=2" preload="metadata" muted playsinline style="width:100%;height:100%;object-fit:cover;"></video><div class="play-overlay">▶</div>`);
+        } else if (MAIN_SHOWREEL_YOUTUBE_ID) {
+          box.insertAdjacentHTML("beforeend", `
+            <img src="https://img.youtube.com/vi/${MAIN_SHOWREEL_YOUTUBE_ID}/maxresdefault.jpg"
+                 onerror="this.src='https://img.youtube.com/vi/${MAIN_SHOWREEL_YOUTUBE_ID}/hqdefault.jpg'" alt="Main Showreel" />
+            <div class="play-overlay">▶</div>`);
+        }
+      }
+    }
+
+    async function autoDiscoverRepoMedia() {
+      // Runs on GitHub Pages (single cached GitHub Tree lookup, 0 404 errors)
+      if (!location.hostname.endsWith("github.io")) return;
+      const cacheKey = "ta_yeom_media_tree_v1";
+      let paths = null;
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+        if (cached && (Date.now() - cached.ts) < 180000) paths = cached.paths;
+      } catch (e) {}
+
+      if (!paths) {
+        try {
+          const res = await fetch("https://api.github.com/repos/ta-yeom/ta-yeom.github.io/git/trees/main?recursive=1");
+          if (!res.ok) return;
+          const data = await res.json();
+          paths = (data.tree || [])
+            .filter(n => n.type === "blob" && (n.path.startsWith("assets/thumbs/") || n.path.startsWith("assets/videos/")))
+            .map(n => n.path);
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), paths })); } catch (e) {}
+        } catch (e) {
+          return;
+        }
+      }
+
+      const thumbExts = [".gif", ".webp", ".png", ".jpg", ".jpeg"];
+      const videoExts = [".mp4", ".webm"];
+      const findBest = (folder, baseId, exts) => {
+        for (const ext of exts) {
+          const target = `${folder}/${baseId}${ext}`.toLowerCase();
+          const hit = paths.find(p => p.toLowerCase() === target);
+          if (hit) return hit;
+        }
+        return "";
+      };
+
+      let changed = false;
+      const srVid = findBest("assets/videos", "00_main_showreel", videoExts);
+      const srImg = findBest("assets/thumbs", "00_main_showreel", thumbExts);
+      if (srVid && !mainShowreelVideo) { mainShowreelVideo = srVid; changed = true; }
+      if (srImg && !mainShowreelThumb) { mainShowreelThumb = srImg; changed = true; }
+
+      PROJECTS.forEach(p => {
+        if (!p.mediaId) return;
+        const vid = findBest("assets/videos", p.mediaId, videoExts);
+        const img = findBest("assets/thumbs", p.mediaId, thumbExts);
+        if (vid && !p.video) { p.video = vid; changed = true; }
+        if (img && !p.thumb) { p.thumb = img; changed = true; }
+      });
+
+      if (changed) {
+        refreshShowreelThumb();
+        renderAssets();
+      }
+    }
 
     // =========================================================================
     // EVENT BINDINGS & INIT
@@ -3353,15 +4021,12 @@
       hdr.addEventListener("click", () => hdr.closest(".rollout").classList.toggle("collapsed"));
     });
 
-    // Showreel thumbnail auto-init
-    if (MAIN_SHOWREEL_YOUTUBE_ID) {
-      const box = document.getElementById("showreelBox");
-      document.getElementById("showreelEmpty").remove();
-      box.insertAdjacentHTML("beforeend", `
-        <img src="https://img.youtube.com/vi/${MAIN_SHOWREEL_YOUTUBE_ID}/maxresdefault.jpg"
-             onerror="this.src='https://img.youtube.com/vi/${MAIN_SHOWREEL_YOUTUBE_ID}/hqdefault.jpg'" alt="Main Showreel" />
-        <div class="play-overlay">▶</div>
-      `);
+    refreshShowreelThumb();
+
+    // Update Unity Console count dynamically
+    const consoleCountEl = document.getElementById("unityConsoleCount");
+    if (consoleCountEl) {
+      consoleCountEl.textContent = `${PROJECTS.length} Portfolio Assets Loaded  |  Pipeline: 3ds Max -> Unity URP/Built-in`;
     }
 
     // Restore saved theme & render
@@ -3373,6 +4038,7 @@
     renderFilters();
     renderAssets();
     updateFrame(21);
+    autoDiscoverRepoMedia();
   </script>
 </body>
 </html>
