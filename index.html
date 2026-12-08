@@ -391,24 +391,32 @@
     /* Custom Dark Workstation Scrollbars */
     .viewport-pane,
     .dock-scroll,
-    .modal-info {
+    .modal-info,
+    .modal-media.is-demo-stage,
+    .demo-bone-list {
       scrollbar-width: thin;
       scrollbar-color: #52565e #222428;
     }
     .viewport-pane::-webkit-scrollbar,
     .dock-scroll::-webkit-scrollbar,
-    .modal-info::-webkit-scrollbar {
+    .modal-info::-webkit-scrollbar,
+    .modal-media.is-demo-stage::-webkit-scrollbar,
+    .demo-bone-list::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     .viewport-pane::-webkit-scrollbar-track,
     .dock-scroll::-webkit-scrollbar-track,
-    .modal-info::-webkit-scrollbar-track {
+    .modal-info::-webkit-scrollbar-track,
+    .modal-media.is-demo-stage::-webkit-scrollbar-track,
+    .demo-bone-list::-webkit-scrollbar-track {
       background: rgba(0, 0, 0, 0.2);
     }
     .viewport-pane::-webkit-scrollbar-thumb,
     .dock-scroll::-webkit-scrollbar-thumb,
-    .modal-info::-webkit-scrollbar-thumb {
+    .modal-info::-webkit-scrollbar-thumb,
+    .modal-media.is-demo-stage::-webkit-scrollbar-thumb,
+    .demo-bone-list::-webkit-scrollbar-thumb {
       background: #4e525a;
       border-radius: 4px;
       border: 2px solid transparent;
@@ -416,7 +424,9 @@
     }
     .viewport-pane::-webkit-scrollbar-thumb:hover,
     .dock-scroll::-webkit-scrollbar-thumb:hover,
-    .modal-info::-webkit-scrollbar-thumb:hover {
+    .modal-info::-webkit-scrollbar-thumb:hover,
+    .modal-media.is-demo-stage::-webkit-scrollbar-thumb:hover,
+    .demo-bone-list::-webkit-scrollbar-thumb:hover {
       background: #676c76;
       background-clip: padding-box;
     }
@@ -905,6 +915,76 @@
       color: var(--accent-bright);
     }
 
+    /* Interactive Demo Card Thumb Preview */
+    .thumb-demo-preview {
+      width: 100%;
+      height: 100%;
+      padding: 12px 14px;
+      background: radial-gradient(circle at 80% 20%, rgba(56, 117, 176, 0.22), transparent 55%),
+                  linear-gradient(160deg, #1b1f26 0%, #12151a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+    }
+    .tdp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tdp-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+    .tdp-meta {
+      font-size: 9.5px;
+      color: var(--text-dim);
+    }
+    .tdp-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+    .tdp-node {
+      font-size: 10px;
+      padding: 4px 7px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #dce3ec;
+    }
+    .tdp-node.accent {
+      background: rgba(56, 117, 176, 0.28);
+      border-color: rgba(74, 143, 212, 0.55);
+      color: #fff;
+    }
+    .tdp-node.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+    .tdp-arrow {
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .tdp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--accent-bright);
+    }
+
     .card-body {
       padding: 12px 13px;
       background: var(--card-body-bg);
@@ -1334,6 +1414,12 @@
       box-shadow: 0 22px 56px rgba(0,0,0,0.75);
       border-radius: var(--radius);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+    }
+    .modal-dialog.is-demo {
+      max-width: 1150px;
     }
 
     .modal-titlebar {
@@ -1347,6 +1433,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .modal-close {
@@ -1365,6 +1452,11 @@
       display: grid;
       grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
       align-items: stretch;
+      min-height: 0;
+      flex: 1;
+    }
+    .modal-dialog.is-demo .modal-split {
+      grid-template-columns: minmax(0, 1.52fr) minmax(310px, 0.72fr);
     }
 
     .modal-media {
@@ -1377,6 +1469,14 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+    .modal-media.is-demo-stage {
+      aspect-ratio: auto;
+      background: var(--well-bg);
+      display: block;
+      padding: 14px;
+      overflow-y: auto;
+      max-height: calc(92vh - 34px);
     }
     .modal-media iframe,
     .modal-media img {
@@ -1392,10 +1492,321 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      max-height: 75vh;
+      max-height: calc(92vh - 34px);
       overflow-y: auto;
       background: var(--card-body-bg);
     }
+
+    /* Interactive Unity Demo Styles inside Modal */
+    .demo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .demo-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .demo-box {
+      background: var(--card-body-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .demo-box-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .demo-box-sub {
+      font-weight: 400;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .demo-field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .demo-field-lbl {
+      color: var(--text-sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .demo-field-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 3px 7px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 62%;
+    }
+    .demo-select {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+      background: var(--well-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      padding: 3px 6px;
+      cursor: pointer;
+      max-width: 62%;
+    }
+    .demo-check-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    .demo-check-row input { accent-color: var(--accent-bright); cursor: pointer; }
+    .demo-btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+    .demo-btn-run {
+      flex: 1;
+      justify-content: center;
+      background: var(--accent);
+      border-color: #1b3b5c;
+      color: #fff;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+    .demo-btn-run:hover { background: var(--accent-bright); }
+    .demo-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .demo-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-sub);
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .demo-step-btn:hover { background: var(--btn-bg); color: var(--text-main); }
+    .demo-step-btn.active {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+      font-weight: 600;
+    }
+    .demo-stage-panel {
+      background: var(--card-body-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: demoFade 0.18s ease;
+    }
+    @keyframes demoFade {
+      from { opacity: 0; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .demo-stage-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .demo-status-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+    }
+    .demo-status-pill.ok { color: var(--fix-color); border-color: rgba(52,211,153,0.4); }
+    .demo-status-pill.warn { color: var(--issue-color); border-color: rgba(245,158,11,0.45); }
+    .demo-status-pill.info { color: var(--accent-bright); border-color: rgba(74,143,212,0.45); }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .demo-table th {
+      text-align: left;
+      color: var(--text-dim);
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 600;
+    }
+    .demo-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-main);
+    }
+    .demo-strike { color: var(--text-dim); text-decoration: line-through; }
+    .demo-ok { color: var(--fix-color); font-weight: 600; }
+    .demo-warn { color: var(--issue-color); font-weight: 600; }
+    .demo-err { color: #f87171; font-weight: 600; }
+
+    .demo-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .demo-tree-box {
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .demo-tree-title {
+      font-weight: 700;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .demo-rig-grid {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .demo-rig-svg-box {
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+    }
+    .demo-bone-list {
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 7px;
+      max-height: 245px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .demo-bone-item {
+      width: 100%;
+      text-align: left;
+      background: var(--card-body-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+      transition: border-color 0.1s, background 0.1s;
+    }
+    .demo-bone-item:hover { background: var(--btn-bg); }
+    .demo-bone-item.selected {
+      border-color: var(--accent-bright);
+      background: rgba(56, 117, 176, 0.25);
+    }
+    .demo-bone-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: center;
+    }
+    .demo-bone-sub {
+      font-size: 10px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .demo-dialog-mock {
+      max-width: 440px;
+      margin: 6px auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+    .demo-dialog-hdr {
+      background: var(--chrome-bg);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .demo-dialog-body {
+      padding: 13px 14px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .demo-kp-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.52;
+      color: var(--text-main);
+    }
+    .demo-impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .demo-impact-cell {
+      background: var(--card-body-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .demo-impact-k { font-size: 10px; color: var(--text-dim); margin-bottom: 2px; }
 
     .info-box {
       background: var(--well-bg);
@@ -1432,8 +1843,13 @@
       .max-bg-grid { display: none; }
       .hero-main-row { flex-direction: column; align-items: stretch; }
       .hero-showreel-col { width: 100%; max-width: 340px; }
-      .modal-split { grid-template-columns: 1fr; }
+      .modal-split,
+      .modal-dialog.is-demo .modal-split { grid-template-columns: 1fr; }
       .modal-media { border-right: none; border-bottom: 1px solid var(--border-dark); }
+      .modal-media.is-demo-stage { max-height: none; }
+      .demo-top-grid,
+      .demo-two-col,
+      .demo-rig-grid { grid-template-columns: 1fr; }
       .ws-label { display: none; }
     }
   </style>
@@ -1895,10 +2311,16 @@
         title: "FBX Constraint Tool & Prefab Variant Pipeline",
         category: "rigging",
         nodeType: "ModelImporter Tool",
-        summary: "ModelImporter 노멀/탄젠트 설정 표준화부터 체형별 트위스트 본 재배치·Constraint 자동 세팅 및 Variant 프리팹 공정.",
-        issue: "리깅 데이터 수정 시마다 프리팹 재생성 및 컴포넌트 재설치를 반복하며 발생하는 오프셋·노멀 오류",
-        fix: "자체 제작 Constraint_Tool + Prefab Variant 구조로 1회 세팅 후 리깅 갱신 자동화",
-        tags: ["Unity C#", "ModelImporter", "Constraint_Tool", "Prefab Variant"],
+        demoType: "constraint",
+        summary: "버츄얼 3D 아바타 실시간 트래킹 환경에서 Unity 특수 보조본 리깅·Constraint 세팅을 자동화하는 에디터 툴.",
+        overview: "버츄얼 3D 아바타 제작사(오버더핸드) 실무에서 제작한 Unity 리깅 자동화 툴입니다. 3ds Max·Maya·Blender에서 제작한 트위스트 본 및 각종 특수 컨스트레인트 본 애니메이션을 Bake해 쓸 수 없는 실시간 버츄얼 유튜브(VTuber) 환경에서, Unity 내 실시간 특수본이 구동되도록 리깅 세팅을 자동화합니다.",
+        issue: "신규 캐릭터·추가 복장 제작이나 기존 FBX 리깅(버텍스 웨이트 등) 수정이 발생할 때마다 보조본 설치와 Constraint 세팅을 매번 수작업으로 반복해야 했으며, 이로 인한 막대한 시간 소모와 휴먼 에러를 방지하기 위해 제작했습니다.",
+        fix: "체형 프리셋별 보조본 Constraint 자동 세팅 및 누락 본 에러 리포트 검증 자동화",
+        keyPoints: [
+          "<strong>체형별 리그 설정 규격화</strong>: 여성·남성 등 아바타 체형 프리셋에 맞춰 어깨·가슴·팔꿈치·골반·허벅지 보조본의 실시간 회전 연동(LookAt·Rotation Constraint)과 오프셋 값을 일괄 적용",
+          "<strong>에러 리포트</strong>: 누락 본 목록 수집 후 DisplayDialog 검증 및 임시 인스턴스 정리"
+        ],
+        tags: ["Unity C#", "Unity Constraint", "Constraint_Tool", "VTuber Rigging"],
         tools: ["max", "unity"],
         youtubeId: "",
         thumb: "",
@@ -1951,9 +2373,17 @@
         title: "Unity RenewPrefab Pipeline Tool",
         category: "tools",
         nodeType: "SerializedObject Tool",
+        demoType: "renew",
         summary: "캐릭터 FBX 갱신 시 기존 프리팹의 머티리얼, Magica Cloth, 콜라이더 및 내부 오브젝트 참조를 자동 복원하는 툴.",
-        issue: "FBX 재임포트마다 물리·콜라이더·컨스트레인 컴포넌트의 내부 오브젝트 참조가 끊어지는 병목",
+        overview: "캐릭터 FBX가 수정·재출력될 때, 기존 Reference Prefab에 세팅해 둔 머티리얼·Magica Cloth·콜라이더·Constraint와 내부 오브젝트 참조를 새 FBX 계층으로 무손실 이식하는 파이프라인 툴입니다.",
+        issue: "단순 컴포넌트 복사만으로는 Magica Cloth나 Constraint의 내부 ObjectReference가 여전히 구버전 프리팹 본을 가리켜 참조가 깨지는 치명적 병목이 발생했습니다.",
         fix: "2차 패스 SerializedObject 순회로 Transform·GameObject·Component 참조를 새 FBX 계층에 자동 재매핑",
+        keyPoints: [
+          "<strong>계층 동기화</strong>: FBX에 없는 Unity 추가 오브젝트(Magica·Collider)의 Local TRS·SiblingIndex 그대로 자동 재생성",
+          "<strong>단일 컴포넌트 보호</strong>: Animator/AudioSource는 중복 추가 대신 값 덮어쓰기(PasteComponentValues)",
+          "<strong>2-Pass 재매핑</strong>: SerializedProperty.Next() 전수 순회로 Transform·GameObject·동일 타입 다중 Component 인덱스까지 정밀 재연결"
+        ],
+        impact: { before: "30~60분 / 캐릭터", after: "1클릭 (수 초)" },
         tags: ["Unity C#", "SerializedObject", "Magica Cloth", "Pipeline"],
         tools: ["unity", "max"],
         youtubeId: "",
@@ -1983,6 +2413,7 @@
     let activeCat = "all";
     let currentFrame = 21;
     let playTimer = null;
+    let demoTimer = null;
 
     const htmlEl = document.documentElement;
     const topFilterBtns = document.getElementById("topFilterBtns");
@@ -1990,6 +2421,7 @@
     const heroSkillChain = document.getElementById("heroSkillChain");
     const assetGrid = document.getElementById("assetGrid");
     const detailModal = document.getElementById("detailModal");
+    const modalDialog = detailModal.querySelector(".modal-dialog");
     const modalTitle = document.getElementById("modalTitle");
     const modalMedia = document.getElementById("modalMedia");
     const modalInfo = document.getElementById("modalInfo");
@@ -2050,12 +2482,53 @@
           ? `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`
           : item.thumb;
 
-        const thumbInner = thumbSrc
-          ? `<img src="${thumbSrc}" alt="${item.title}" loading="lazy" />${item.youtubeId ? '<div class="play-overlay">▶</div>' : ''}`
-          : `<div class="thumb-mock">
+        let thumbInner = "";
+        if (thumbSrc) {
+          thumbInner = `<img src="${thumbSrc}" alt="${item.title}" loading="lazy" />${item.youtubeId ? '<div class="play-overlay">▶</div>' : ''}`;
+        } else if (item.demoType === "constraint") {
+          thumbInner = `
+            <div class="thumb-demo-preview">
+              <div class="tdp-top">
+                <span class="tdp-badge">INTERACTIVE DEMO</span>
+                <span class="tdp-meta">Constraint_Tool.cs</span>
+              </div>
+              <div class="tdp-flow">
+                <span class="tdp-node">FBX Rig</span>
+                <span class="tdp-arrow">→</span>
+                <span class="tdp-node accent">Type2 Preset</span>
+                <span class="tdp-arrow">→</span>
+                <span class="tdp-node ok">14 Constraints ✓</span>
+              </div>
+              <div class="tdp-foot">
+                <span>Tools &gt; Constraint Tool</span>
+                <span>▶ Click to Try →</span>
+              </div>
+            </div>`;
+        } else if (item.demoType === "renew") {
+          thumbInner = `
+            <div class="thumb-demo-preview">
+              <div class="tdp-top">
+                <span class="tdp-badge">INTERACTIVE DEMO</span>
+                <span class="tdp-meta">RenewPrefab.cs</span>
+              </div>
+              <div class="tdp-flow">
+                <span class="tdp-node">Ref v03</span>
+                <span class="tdp-arrow">+</span>
+                <span class="tdp-node accent">New FBX v04</span>
+                <span class="tdp-arrow">→</span>
+                <span class="tdp-node ok">2-Pass Remap ✓</span>
+              </div>
+              <div class="tdp-foot">
+                <span>Tools &gt; Renew Prefab</span>
+                <span>▶ Click to Try →</span>
+              </div>
+            </div>`;
+        } else {
+          thumbInner = `<div class="thumb-mock">
                <div class="thumb-mock-type">[ ${item.nodeType} ]</div>
                <div class="thumb-mock-cta">Click to Inspect →</div>
              </div>`;
+        }
 
         const toolBadges = renderToolBadges(item.tools);
         let extBtns = "";
@@ -2099,15 +2572,512 @@
     }
 
     // =========================================================================
+    // INTERACTIVE UNITY TOOL DEMOS (Constraint_Tool.cs & RenewPrefab.cs)
+    // =========================================================================
+    const CONSTRAINT_RULES = {
+      common: [
+        { id: "lThigh", name: "Bip001 LThighTwist", type: "LookAt", worldUp: "Bip001 Pelvis", src: "Bip001 L Calf", offset: "(-90, 90, 0)", x: 92, y: 205 },
+        { id: "rThigh", name: "Bip001 RThighTwist", type: "LookAt", worldUp: "Bip001 Pelvis", src: "Bip001 R Calf", offset: "(90, 90, 0)", x: 148, y: 205 }
+      ],
+      Type2FemaleM: [
+        { id: "lUpper", name: "Bone L UpperArm Twist", type: "LookAt", worldUp: "Bip001 Spine2", src: "Bip001 L Forearm", offset: "(103, 90, 0)", x: 64, y: 92 },
+        { id: "rUpper", name: "Bone R UpperArm Twist", type: "LookAt", worldUp: "Bip001 Spine2", src: "Bip001 R Forearm", offset: "(-103.2, 90, 0)", x: 176, y: 92 },
+        { id: "lChest", name: "Bone L Chest", type: "LookAt", worldUp: "Bip001 Spine2", src: "Point L Chest End", offset: "(70, 90, 0)", x: 102, y: 102 },
+        { id: "rChest", name: "Bone R Chest", type: "LookAt", worldUp: "Bip001 Spine2", src: "Point R Chest End", offset: "(106.5, 89.5, 0)", x: 138, y: 102 },
+        { id: "lElbow", name: "Bone L Elbow", type: "Rotation", worldUp: "-", src: "L UpperArm(1.0) + L Forearm(1.0)", offset: "(0, 0, 0)", x: 46, y: 132 },
+        { id: "rElbow", name: "Bone R Elbow", type: "Rotation", worldUp: "-", src: "R UpperArm(1.0) + R Forearm(1.0)", offset: "(0, 0, 0)", x: 194, y: 132 },
+        { id: "lHip", name: "Bone L Hip", type: "Rotation", worldUp: "-", src: "Point L Hip(0.7) + LThighTwist(1.0)", offset: "(0, 0, 0)", x: 96, y: 158 },
+        { id: "rHip", name: "Bone R Hip", type: "Rotation", worldUp: "-", src: "Point R Hip(0.7) + RThighTwist(1.0)", offset: "(0, 0, 0)", x: 144, y: 158 },
+        { id: "lSideHip", name: "Bone L sidehip", type: "LookAt", worldUp: "Bip001 Spine", src: "Point L side Thigh", offset: "(180, 90, 0)", x: 78, y: 168 },
+        { id: "rSideHip", name: "Bone R sidehip", type: "LookAt", worldUp: "Bip001 Spine", src: "Point R side Thigh", offset: "(0, 90, 0)", x: 162, y: 168 },
+        { id: "lSart", name: "Bone L Sartorius", type: "LookAt", worldUp: "Bip001 Spine", src: "Point L Thigh", offset: "(135, 90, 0)", x: 100, y: 182 },
+        { id: "rSart", name: "Bone R Sartorius", type: "LookAt", worldUp: "Bip001 Spine", src: "Point R Thigh", offset: "(-139, 90, 0)", x: 140, y: 182 }
+      ],
+      Type2MaleL: [
+        { id: "lUpper", name: "Bone L UpperArm Twist", type: "LookAt", worldUp: "Bip001 Spine2", src: "Bip001 L Forearm", offset: "(112.4, 90, 0)", x: 64, y: 92 },
+        { id: "rUpper", name: "Bone R UpperArm Twist", type: "LookAt", worldUp: "Bip001 Spine2", src: "Bip001 R Forearm", offset: "(-112.2, 90, 0)", x: 176, y: 92 },
+        { id: "lChest", name: "Bone L Chest", type: "LookAt", worldUp: "Bip001 Spine2", src: "Point L Chest End", offset: "(187, 90, 0)", x: 102, y: 102 },
+        { id: "rChest", name: "Bone R Chest", type: "LookAt", worldUp: "Bip001 Spine2", src: "Point R Chest End", offset: "(173, 90, 0)", x: 138, y: 102 }
+      ],
+      Type2FemaleL: []
+    };
+
+    function clearDemoTimer() {
+      if (demoTimer) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+      }
+    }
+
+    function mountConstraintDemo(container) {
+      let cStage = 3;
+      let selectedBoneId = "lChest";
+
+      container.innerHTML = `
+        <div class="demo-wrap">
+          <div class="demo-top-grid">
+            <div class="demo-box">
+              <div class="demo-box-hdr">
+                <span>FBX Constraint Processing Tool</span>
+                <span class="demo-box-sub">EditorWindow</span>
+              </div>
+              <div class="demo-field-row">
+                <span class="demo-field-lbl">Target FBX</span>
+                <span class="demo-field-val">CHR_Body_Rig_v03.fbx</span>
+              </div>
+              <div class="demo-field-row">
+                <span class="demo-field-lbl">Save Path</span>
+                <span class="demo-field-val">Assets/Prefabs/Char</span>
+              </div>
+              <div class="demo-field-row">
+                <label class="demo-field-lbl" for="demoCType">Process Type</label>
+                <select id="demoCType" class="demo-select">
+                  <option value="Type2FemaleM">Type2FemaleM (14개)</option>
+                  <option value="Type2MaleL">Type2MaleL (6개)</option>
+                  <option value="Type2FemaleL">Type2FemaleL (공통 2개)</option>
+                </select>
+              </div>
+              <label class="demo-check-row">
+                <input id="demoCMissing" type="checkbox" />
+                <span>누락 본 에러 테스트 (Bone R Chest 미존재)</span>
+              </label>
+              <div class="demo-btn-row">
+                <button type="button" class="dcc-btn demo-btn-run" id="btnDemoCRun">▶ Process FBX</button>
+                <button type="button" class="dcc-btn" id="btnDemoCReset">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="demo-box">
+              <div class="demo-box-hdr">
+                <span>실행 파이프라인</span>
+                <span class="demo-box-sub">단계 클릭 가능</span>
+              </div>
+              <div class="demo-step-list">
+                <button type="button" class="demo-step-btn" data-cstep="1">Step 1 · FBX 임포트(노멀·탄젠트·애니메이션) 표준화</button>
+                <button type="button" class="demo-step-btn" data-cstep="2">Step 2 · UpperArm Twist 본 Clavicle 재배치</button>
+                <button type="button" class="demo-step-btn" data-cstep="3">Step 3 · 체형별 보조본 Constraint 자동 세팅</button>
+                <button type="button" class="demo-step-btn" data-cstep="4">Step 4 · Prefab 저장 &amp; 에러 리포트 검증</button>
+              </div>
+            </div>
+          </div>
+          <div id="demoCCanvas"></div>
+        </div>
+      `;
+
+      const wrap = container.querySelector(".demo-wrap");
+      const typeSel = wrap.querySelector("#demoCType");
+      const missChk = wrap.querySelector("#demoCMissing");
+      const stageEl = wrap.querySelector("#demoCCanvas");
+
+      function getBones() {
+        const pType = typeSel.value;
+        const miss = missChk.checked;
+        return [...CONSTRAINT_RULES.common, ...(CONSTRAINT_RULES[pType] || [])].map(b => ({
+          ...b,
+          missing: miss && b.id === "rChest"
+        }));
+      }
+
+      function renderStage() {
+        container.querySelectorAll("[data-cstep]").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.cstep) === cStage);
+        });
+
+        const pType = typeSel.value;
+        const miss = missChk.checked;
+        const bones = getBones();
+        const sel = bones.find(b => b.id === selectedBoneId) || bones[0];
+
+        if (cStage === 0) {
+          stageEl.innerHTML = `
+            <div class="demo-stage-panel" style="align-items:center; text-align:center; padding:26px 14px;">
+              <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">READY — Target FBX · Save Path · Process Type 설정 완료</div>
+              <div style="font-size:12.5px; color:var(--text-main);">좌측 <strong>▶ Process FBX</strong> 버튼을 눌러 4단계 자동 세팅을 확인하세요.</div>
+            </div>`;
+          return;
+        }
+
+        if (cStage === 1) {
+          const rows = [
+            ["Import Cameras / Lights", "On / On", "Off / Off"],
+            ["Mesh Compression / Read-Write", "Low / Off", "Off / On"],
+            ["Weld Vertices", "On", "Off"],
+            ["Normals / BlendShape Normals", "Calculate / None", "Import / Import"],
+            ["Smoothing Angle / Tangents", "Default", "60° / Calculate MikkTSpace"],
+            ["Import Animation / Resample Curves", "On / On", "On / Off"]
+          ];
+          stageEl.innerHTML = `
+            <div class="demo-stage-panel">
+              <div class="demo-stage-hdr">
+                <span>Step 1 · FBX ModelImporter 옵션 자동 표준화 + Reimport</span>
+                <span class="demo-status-pill ok">6/6 Applied</span>
+              </div>
+              <table class="demo-table">
+                <thead>
+                  <tr><th>FBX Import Option</th><th>Default</th><th>Auto Applied</th></tr>
+                </thead>
+                <tbody>
+                  ${rows.map(([k, b, a]) => `
+                    <tr>
+                      <td>${k}</td>
+                      <td class="demo-strike">${b}</td>
+                      <td class="demo-ok">${a}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>`;
+          return;
+        }
+
+        if (cStage === 2) {
+          stageEl.innerHTML = `
+            <div class="demo-stage-panel">
+              <div class="demo-stage-hdr">
+                <span>Step 2 · Prefab Unpack &amp; UpperArm Twist 본 계층 재배치</span>
+                <span class="demo-status-pill ok">SetParent(Clavicle) · Index 0</span>
+              </div>
+              <div class="demo-two-col">
+                <div class="demo-tree-box">
+                  <div class="demo-tree-title demo-warn">Before (Raw FBX Hierarchy)</div>
+                  <div style="color:var(--text-dim)">Bip001 Spine2</div>
+                  <div style="padding-left:10px">├─ Bip001 L Clavicle</div>
+                  <div style="padding-left:20px">└─ Bip001 L UpperArm</div>
+                  <div style="padding-left:30px" class="demo-warn">└─ Bone L UpperArm Twist</div>
+                  <div style="padding-left:10px">└─ Bip001 R Clavicle</div>
+                  <div style="padding-left:20px">└─ Bip001 R UpperArm</div>
+                  <div style="padding-left:30px" class="demo-warn">└─ Bone R UpperArm Twist</div>
+                </div>
+                <div class="demo-tree-box">
+                  <div class="demo-tree-title demo-ok">After (Reparented under Clavicle)</div>
+                  <div style="color:var(--text-dim)">Bip001 Spine2</div>
+                  <div style="padding-left:10px">├─ Bip001 L Clavicle</div>
+                  <div style="padding-left:20px" class="demo-ok">├─ [0] Bone L UpperArm Twist ✓</div>
+                  <div style="padding-left:20px; color:var(--text-dim)">└─ [1] Bip001 L UpperArm</div>
+                  <div style="padding-left:10px">└─ Bip001 R Clavicle</div>
+                  <div style="padding-left:20px" class="demo-ok">├─ [0] Bone R UpperArm Twist ✓</div>
+                  <div style="padding-left:20px; color:var(--text-dim)">└─ [1] Bip001 R UpperArm</div>
+                </div>
+              </div>
+            </div>`;
+          return;
+        }
+
+        if (cStage === 3) {
+          const dots = bones.map(b => {
+            const isSel = sel && b.id === sel.id;
+            const fill = b.missing ? "#f87171" : (b.type === "Rotation" ? "#f59e0b" : "#38bdf8");
+            return `<circle cx="${b.x}" cy="${b.y}" r="${isSel ? 8 : 5.8}" fill="${fill}" stroke="${isSel ? '#ffffff' : '#181a1f'}" stroke-width="${isSel ? 2.2 : 1.4}" data-bone="${b.id}" style="cursor:pointer;"><title>${b.name} (${b.type}Constraint)</title></circle>`;
+          }).join("");
+
+          stageEl.innerHTML = `
+            <div class="demo-stage-panel">
+              <div class="demo-stage-hdr">
+                <span>Step 3 · 체형별 보조본 Constraint 자동 세팅 (${pType} · ${bones.length}개)</span>
+                <span style="display:flex; gap:10px; font-size:10.5px; font-weight:500;">
+                  <span style="color:#38bdf8;">● LookAt</span>
+                  <span style="color:#f59e0b;">● Rotation</span>
+                  ${miss ? '<span style="color:#f87171;">● Missing</span>' : ''}
+                </span>
+              </div>
+              <div class="demo-rig-grid">
+                <div class="demo-rig-svg-box">
+                  <svg viewBox="0 0 240 262" width="185" height="202" aria-label="Biped Constraint Map">
+                    <g stroke="#64748b" stroke-width="2.4" stroke-linecap="round" opacity="0.55" fill="none">
+                      <circle cx="120" cy="36" r="16"/>
+                      <line x1="120" y1="52" x2="120" y2="150"/>
+                      <line x1="72" y1="78" x2="168" y2="78"/>
+                      <line x1="72" y1="78" x2="46" y2="132"/>
+                      <line x1="46" y1="132" x2="36" y2="180"/>
+                      <line x1="168" y1="78" x2="194" y2="132"/>
+                      <line x1="194" y1="132" x2="204" y2="180"/>
+                      <line x1="92" y1="152" x2="148" y2="152"/>
+                      <line x1="92" y1="152" x2="90" y2="242"/>
+                      <line x1="148" y1="152" x2="150" y2="242"/>
+                    </g>
+                    ${dots}
+                    <text x="120" y="257" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">${pType} 보조본 적용 위치</text>
+                  </svg>
+                </div>
+                <div class="demo-bone-list">
+                  ${bones.map(b => {
+                    const isSel = sel && b.id === sel.id;
+                    return `
+                      <button type="button" class="demo-bone-item ${isSel ? 'selected' : ''}" data-bone="${b.id}">
+                        <div class="demo-bone-top">
+                          <span class="${b.missing ? 'demo-err demo-strike' : ''}" style="font-weight:600;">${b.name}</span>
+                          <span style="color:var(--text-sub); font-size:10px;">${b.missing ? 'MISSING' : `${b.type} · ${b.offset}`}</span>
+                        </div>
+                        ${isSel && !b.missing ? `<div class="demo-bone-sub">Src: ${b.src}${b.worldUp !== '-' ? ` · Up: ${b.worldUp}` : ''}</div>` : ''}
+                      </button>`;
+                  }).join("")}
+                </div>
+              </div>
+            </div>`;
+          return;
+        }
+
+        if (cStage === 4) {
+          const hasMissing = bones.some(b => b.missing);
+          stageEl.innerHTML = `
+            <div class="demo-stage-panel">
+              <div class="demo-stage-hdr">
+                <span>Step 4 · PrefabAsset 저장 + EditorUtility.DisplayDialog 에러 리포트</span>
+                <span class="demo-status-pill ${hasMissing ? 'warn' : 'ok'}">${hasMissing ? 'MISSING DETECTED' : 'SAVED OK'}</span>
+              </div>
+              <div class="demo-dialog-mock">
+                <div class="demo-dialog-hdr">
+                  <span>Constraint 적용 결과</span>
+                  <span style="color:var(--text-dim);">Unity Editor</span>
+                </div>
+                <div class="demo-dialog-body">
+                  <div class="${hasMissing ? 'demo-warn' : 'demo-ok'}">
+                    ${hasMissing
+                      ? '타겟 본 (Bone R Chest)이 존재하지 않아 constraint를 적용하지 못하였습니다.'
+                      : '프리팹 제작이 성공하였습니다.'}
+                  </div>
+                  <div style="background:var(--well-bg); border:1px solid var(--border-dark); padding:7px 9px; font-family:var(--font-mono); font-size:10.5px; color:var(--text-sub); line-height:1.6;">
+                    <div>Saved: <span style="color:var(--text-main);">Assets/Prefabs/Char/CHR_Body_Rig_v03.prefab</span></div>
+                    <div>Cleanup: <span style="color:var(--text-main);">DestroyImmediate(instance) ✓</span></div>
+                  </div>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="dcc-btn active" id="btnDemoCDlgOk">OK</button>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }
+      }
+
+      wrap.addEventListener("click", (e) => {
+        const stepBtn = e.target.closest("[data-cstep]");
+        if (stepBtn) {
+          clearDemoTimer();
+          cStage = Number(stepBtn.dataset.cstep);
+          renderStage();
+          return;
+        }
+        const boneEl = e.target.closest("[data-bone]");
+        if (boneEl) {
+          selectedBoneId = boneEl.dataset.bone;
+          renderStage();
+          return;
+        }
+        if (e.target.closest("#btnDemoCRun")) {
+          clearDemoTimer();
+          cStage = 1;
+          renderStage();
+          demoTimer = setInterval(() => {
+            if (cStage >= 4) { clearDemoTimer(); return; }
+            cStage++;
+            renderStage();
+          }, 950);
+          return;
+        }
+        if (e.target.closest("#btnDemoCReset")) {
+          clearDemoTimer();
+          cStage = 0;
+          renderStage();
+          return;
+        }
+        if (e.target.closest("#btnDemoCDlgOk")) {
+          cStage = 3;
+          renderStage();
+        }
+      });
+
+      typeSel.addEventListener("change", () => {
+        const bones = getBones();
+        if (!bones.find(b => b.id === selectedBoneId)) selectedBoneId = bones[0]?.id || null;
+        renderStage();
+      });
+      missChk.addEventListener("change", renderStage);
+
+      renderStage();
+    }
+
+    function mountRenewDemo(container) {
+      let rStage = 4;
+
+      container.innerHTML = `
+        <div class="demo-wrap">
+          <div class="demo-top-grid">
+            <div class="demo-box">
+              <div class="demo-box-hdr">
+                <span>Renew Prefab Tool</span>
+                <span class="demo-box-sub">EditorWindow</span>
+              </div>
+              <div class="demo-field-row">
+                <span class="demo-field-lbl">Target FBX</span>
+                <span class="demo-field-val">CHR_Hero_v04_New.fbx</span>
+              </div>
+              <div class="demo-field-row">
+                <span class="demo-field-lbl">Ref Prefab</span>
+                <span class="demo-field-val">CHR_Hero_v03_Setup.prefab</span>
+              </div>
+              <div class="demo-field-row">
+                <span class="demo-field-lbl">Save Path</span>
+                <span class="demo-field-val">Assets/Prefabs/Char</span>
+              </div>
+              <div class="demo-btn-row">
+                <button type="button" class="dcc-btn demo-btn-run" id="btnDemoRRun">▶ Renew Prefab Process</button>
+                <button type="button" class="dcc-btn" id="btnDemoRReset">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="demo-box">
+              <div class="demo-box-hdr">
+                <span>4단계 복원 &amp; 2-Pass 재매핑</span>
+                <span class="demo-box-sub">단계 클릭 가능</span>
+              </div>
+              <div class="demo-step-list">
+                <button type="button" class="demo-step-btn" data-rstep="1">Step 1 · ModelImporter + BuildBoneMap (O(1) 색인)</button>
+                <button type="button" class="demo-step-btn" data-rstep="2">Step 2 · SyncHierarchy (유니티 전용 노드 자동 생성)</button>
+                <button type="button" class="demo-step-btn" data-rstep="3">Step 3 · Pass 1: 머티리얼 &amp; 컴포넌트 일괄 복사</button>
+                <button type="button" class="demo-step-btn" data-rstep="4">Step 4 · Pass 2: SerializedObject 내부 참조 재매핑</button>
+              </div>
+            </div>
+          </div>
+          <div id="demoRCanvas"></div>
+        </div>
+      `;
+
+      const wrap = container.querySelector(".demo-wrap");
+      const stageEl = wrap.querySelector("#demoRCanvas");
+
+      function renderStage() {
+        container.querySelectorAll("[data-rstep]").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.rstep) === rStage);
+        });
+
+        const meta = {
+          0: { title: "Before · 신규 FBX(v04) 임포트 직후 — 기존 세팅이 없는 상태", badge: "WAITING", cls: "info" },
+          1: { title: "Step 1 · ModelImporter 표준화 & BuildBoneMap() O(1) 본 딕셔너리 색인", badge: "INDEXED", cls: "info" },
+          2: { title: "Step 2 · SyncHierarchyAndCreateMissing() — 유니티 전용 노드(Magica·Collider) 자동 생성", badge: "HIERARCHY SYNCED", cls: "info" },
+          3: { title: "Step 3 · Pass 1: 머티리얼 & 컴포넌트 복사 직후 (내부 참조가 아직 v03를 가리킴)", badge: "STALE REFS (v03)", cls: "warn" },
+          4: { title: "Step 4 · Pass 2: RemapSerializedReferences() — 모든 내부 참조를 v04로 재매핑 완료", badge: "ALL REMAPPED (v04)", cls: "ok" }
+        }[rStage];
+
+        const hasUnityNodes = rStage >= 2;
+        const hasComponents = rStage >= 3;
+        const isRemapped = rStage >= 4;
+
+        const refs = [
+          { comp: "MagicaCloth (Hair)", prop: "m_RootBones[0] (Transform)", oldVal: "v03 / Bip001 Head", newVal: "v04 / Bip001 Head" },
+          { comp: "MagicaCloth (Hair)", prop: "m_ColliderList[0] (Component #1)", oldVal: "v03 / Col_Spine2", newVal: "v04 / Col_Spine2" },
+          { comp: "LookAtConstraint", prop: "m_WorldUpObject (Transform)", oldVal: "v03 / Bip001 Spine2", newVal: "v04 / Bip001 Spine2" },
+          { comp: "ClothAnchor (Script)", prop: "m_TargetRoot (GameObject)", oldVal: "v03 / Magica_Hair_Root", newVal: "v04 / Magica_Hair_Root" }
+        ];
+
+        stageEl.innerHTML = `
+          <div class="demo-stage-panel">
+            <div class="demo-stage-hdr">
+              <span>${meta.title}</span>
+              <span class="demo-status-pill ${meta.cls}">${meta.badge}</span>
+            </div>
+
+            <div class="demo-two-col">
+              <div class="demo-tree-box">
+                <div class="demo-tree-title" style="color:var(--text-sub);">Reference Prefab (CHR_Hero_v03)</div>
+                <div>CHR_Hero_v03</div>
+                <div style="padding-left:10px">├─ Body_Mesh <span style="color:var(--accent-bright)">[SMR · 3 Mats]</span></div>
+                <div style="padding-left:10px">└─ Bip001 Pelvis</div>
+                <div style="padding-left:20px">└─ Bip001 Spine2</div>
+                <div style="padding-left:30px; color:var(--accent-bright)">├─ Col_Spine2 <span style="color:var(--text-dim)">[Collider]</span></div>
+                <div style="padding-left:30px">├─ Bip001 L Clavicle</div>
+                <div style="padding-left:40px">└─ UpperArm Twist <span style="color:var(--accent-bright)">[LookAt]</span></div>
+                <div style="padding-left:30px">└─ Bip001 Head</div>
+                <div style="padding-left:40px; color:var(--accent-bright)">└─ Magica_Hair_Root <span style="color:var(--text-dim)">[Magica]</span></div>
+              </div>
+
+              <div class="demo-tree-box">
+                <div class="demo-tree-title ${isRemapped ? 'demo-ok' : ''}">Target New FBX → Output (CHR_Hero_v04)</div>
+                <div>CHR_Hero_v04 ${rStage >= 1 ? '<span style="color:var(--accent-bright)">[BoneMap]</span>' : ''}</div>
+                <div style="padding-left:10px">├─ Body_Mesh ${hasComponents ? '<span class="demo-ok">[3 Mats 복원 ✓]</span>' : '<span style="color:var(--text-dim)">[Default Mat]</span>'}</div>
+                <div style="padding-left:10px">└─ Bip001 Pelvis</div>
+                <div style="padding-left:20px">└─ Bip001 Spine2</div>
+                ${hasUnityNodes
+                  ? `<div style="padding-left:30px" class="demo-ok">├─ + Col_Spine2 (자동 생성) ${hasComponents ? '[Collider ✓]' : ''}</div>`
+                  : `<div style="padding-left:30px; color:var(--text-dim); font-style:italic;">├─ (Col_Spine2 없음)</div>`}
+                <div style="padding-left:30px">├─ Bip001 L Clavicle</div>
+                <div style="padding-left:40px">└─ UpperArm Twist ${hasComponents ? (isRemapped ? '<span class="demo-ok">[→ v04 ✓]</span>' : '<span class="demo-warn">[→ v03!]</span>') : ''}</div>
+                <div style="padding-left:30px">└─ Bip001 Head</div>
+                ${hasUnityNodes
+                  ? `<div style="padding-left:40px" class="demo-ok">└─ + Magica_Hair_Root ${hasComponents ? (isRemapped ? '[→ v04 ✓]' : '<span class="demo-warn">[→ v03!]</span>') : '(자동 생성)'}</div>`
+                  : `<div style="padding-left:40px; color:var(--text-dim); font-style:italic;">└─ (Magica_Hair_Root 없음)</div>`}
+              </div>
+            </div>
+
+            <div class="demo-tree-box">
+              <div class="demo-tree-title" style="display:flex; justify-content:space-between;">
+                <span>SerializedObject Reference Remapping Inspector</span>
+                <span style="font-weight:400; color:var(--text-dim);">Transform · GameObject · Component</span>
+              </div>
+              ${!hasComponents
+                ? `<div style="color:var(--text-dim); padding:4px 0;">Step 3(컴포넌트 복사) 이후 내부 ObjectReference 상태가 여기에 표시됩니다.</div>`
+                : `<table class="demo-table">
+                     <thead><tr><th>Component</th><th>Property</th><th>ObjectReference Target</th></tr></thead>
+                     <tbody>
+                       ${refs.map(r => `
+                         <tr>
+                           <td>${r.comp}</td>
+                           <td style="color:var(--text-sub);">${r.prop}</td>
+                           <td class="${isRemapped ? 'demo-ok' : 'demo-warn'}">
+                             ${isRemapped ? `<span class="demo-strike" style="margin-right:6px;">${r.oldVal}</span>→ ${r.newVal} ✓` : `⚠ ${r.oldVal} (구 프리팹 참조 중)`}
+                           </td>
+                         </tr>`).join("")}
+                     </tbody>
+                   </table>`}
+            </div>
+          </div>`;
+      }
+
+      wrap.addEventListener("click", (e) => {
+        const stepBtn = e.target.closest("[data-rstep]");
+        if (stepBtn) {
+          clearDemoTimer();
+          rStage = Number(stepBtn.dataset.rstep);
+          renderStage();
+          return;
+        }
+        if (e.target.closest("#btnDemoRRun")) {
+          clearDemoTimer();
+          rStage = 1;
+          renderStage();
+          demoTimer = setInterval(() => {
+            if (rStage >= 4) { clearDemoTimer(); return; }
+            rStage++;
+            renderStage();
+          }, 950);
+          return;
+        }
+        if (e.target.closest("#btnDemoRReset")) {
+          clearDemoTimer();
+          rStage = 0;
+          renderStage();
+        }
+      });
+
+      renderStage();
+    }
+
+    // =========================================================================
     // DETAIL MODAL (3ds Max Dialog / Unity Inspector Popup)
     // =========================================================================
     function openModal(idx) {
       const item = PROJECTS[idx];
       if (!item) return;
 
+      clearDemoTimer();
+      const isDemo = Boolean(item.demoType);
+      modalDialog.classList.toggle("is-demo", isDemo);
+      modalMedia.classList.toggle("is-demo-stage", isDemo);
       modalTitle.textContent = `[ ${item.nodeType} ] — ${item.title}`;
 
-      if (item.youtubeId) {
+      if (item.demoType === "constraint") {
+        mountConstraintDemo(modalMedia);
+      } else if (item.demoType === "renew") {
+        mountRenewDemo(modalMedia);
+      } else if (item.youtubeId) {
         modalMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
       } else if (item.thumb) {
         modalMedia.innerHTML = `<img src="${item.thumb}" alt="${item.title}" />`;
@@ -2121,7 +3091,7 @@
 
       let links = "";
       if (item.youtubeId) links += `<a class="dcc-btn active" href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener noreferrer">YouTube</a>`;
-      if (item.github) links += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
+      if (item.github) links += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub Source</a>`;
       if (item.blog) links += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Detail Blog</a>`;
 
       const modalToolChips = (item.tools || [])
@@ -2129,19 +3099,43 @@
         .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
         .join("");
 
+      const solutionBlock = item.keyPoints
+        ? `<div class="info-box">
+             <div class="info-label fix">Key Technical Points</div>
+             <ul class="demo-kp-list">${item.keyPoints.map(pt => `<li>${pt}</li>`).join("")}</ul>
+           </div>`
+        : `<div class="info-box">
+             <div class="info-label fix">Fix (Technical Solution)</div>
+             <div class="info-text">${item.fix}</div>
+           </div>`;
+
+      const impactBlock = item.impact
+        ? `<div class="info-box">
+             <div class="info-label">Pipeline Impact</div>
+             <div class="demo-impact-grid">
+               <div class="demo-impact-cell">
+                 <div class="demo-impact-k">수동 재세팅</div>
+                 <div class="demo-warn">${item.impact.before}</div>
+               </div>
+               <div class="demo-impact-cell">
+                 <div class="demo-impact-k">RenewPrefab</div>
+                 <div class="demo-ok">${item.impact.after}</div>
+               </div>
+             </div>
+           </div>`
+        : "";
+
       modalInfo.innerHTML = `
         <div class="info-box">
           <div class="info-label">Overview</div>
-          <div class="info-text">${item.summary}</div>
+          <div class="info-text">${item.overview || item.summary}</div>
         </div>
         <div class="info-box">
           <div class="info-label issue">Issue (Root Cause)</div>
           <div class="info-text">${item.issue}</div>
         </div>
-        <div class="info-box">
-          <div class="info-label fix">Fix (Technical Solution)</div>
-          <div class="info-text">${item.fix}</div>
-        </div>
+        ${solutionBlock}
+        ${impactBlock}
         ${modalToolChips ? `
         <div class="info-box">
           <div class="info-label">Tools Used</div>
@@ -2160,6 +3154,9 @@
     }
 
     function openShowreel() {
+      clearDemoTimer();
+      modalDialog.classList.remove("is-demo");
+      modalMedia.classList.remove("is-demo-stage");
       modalTitle.textContent = "VIEWPORT // MAIN SHOWREEL";
       if (MAIN_SHOWREEL_YOUTUBE_ID) {
         modalMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${MAIN_SHOWREEL_YOUTUBE_ID}?autoplay=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
@@ -2176,7 +3173,10 @@
     }
 
     function closeModal() {
+      clearDemoTimer();
       detailModal.classList.remove("open");
+      modalDialog.classList.remove("is-demo");
+      modalMedia.classList.remove("is-demo-stage");
       modalMedia.innerHTML = "";
     }
 
