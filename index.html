@@ -41,6 +41,9 @@
       --text-main: #e4e4e4;
       --text-sub: #b4b4b4;
       --text-dim: #8a8a8a;
+      --inactive-text: #5b5b5b;
+      --inactive-bg: #313131;
+      --inactive-border: #252525;
       --radius: 2px;
       --card-bg: #3f3f3f;
       --card-body-bg: #363636;
@@ -65,6 +68,9 @@
       --text-main: #e2e6ec;
       --text-sub: #a3abb8;
       --text-dim: #737b88;
+      --inactive-text: #4c5058;
+      --inactive-bg: #222326;
+      --inactive-border: #1a1b1e;
       --radius: 4px;
       --card-bg: #24272e;
       --card-body-bg: #1e2127;
@@ -164,15 +170,12 @@
 
     .menu-item {
       font-size: 11.5px;
-      color: var(--text-sub);
+      color: var(--inactive-text);
       padding: 2px 7px;
       border-radius: 2px;
       white-space: nowrap;
-      transition: background 0.1s;
-    }
-    .menu-item:hover {
-      background: var(--accent);
-      color: #fff;
+      cursor: default;
+      user-select: none;
     }
 
     /* Main Toolbar */
@@ -208,31 +211,24 @@
     .tb-icon-btn {
       width: 26px;
       height: 26px;
-      background: var(--btn-bg);
-      border: 1px solid var(--border-dark);
-      box-shadow: inset 0 1px 0 var(--btn-top-hl);
+      background: var(--inactive-bg);
+      border: 1px solid var(--inactive-border);
+      box-shadow: none;
       border-radius: var(--radius);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-main);
-      transition: background 0.1s, border-color 0.1s;
-    }
-    .tb-icon-btn:hover { background: var(--btn-hover); }
-    .tb-icon-btn.active {
-      background: var(--accent);
-      border-color: #1c3d5e;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
-      color: #fff;
+      color: var(--inactive-text);
+      cursor: default;
     }
     .tb-icon-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Unity Centered Play/Pause/Step */
+    /* Unity Centered Play/Pause/Step (decorative inactive) */
     .unity-transport {
       display: flex;
       align-items: center;
-      background: var(--well-bg);
-      border: 1px solid var(--border-dark);
+      background: var(--inactive-bg);
+      border: 1px solid var(--inactive-border);
       border-radius: 3px;
       padding: 1px;
       gap: 1px;
@@ -242,10 +238,9 @@
       box-shadow: none;
       height: 24px;
       width: 30px;
-      background: #3a3a3a;
+      background: transparent;
+      color: var(--inactive-text);
     }
-    .unity-transport .tb-icon-btn:hover { background: #4a4a4a; }
-    .unity-transport .tb-icon-btn.active { background: var(--accent); }
 
     /* Prominent Dual Workstation Switcher */
     .workspace-switcher {
@@ -328,13 +323,10 @@
       height: 100%;
       display: inline-flex;
       align-items: center;
-      border-right: 1px solid rgba(0,0,0,0.25);
-      color: var(--text-sub);
-    }
-    .ribbon-tab.active {
-      background: var(--panel-bg);
-      color: #fff;
-      border-top: 2px solid var(--accent-bright);
+      border-right: 1px solid rgba(0,0,0,0.22);
+      color: var(--inactive-text);
+      cursor: default;
+      user-select: none;
     }
 
     .subbar-links {
@@ -345,9 +337,10 @@
       font-size: 11px;
     }
     .subbar-links a {
-      color: var(--text-sub);
-      padding: 2px 6px;
+      color: var(--text-main);
+      padding: 2px 7px;
       border-radius: 2px;
+      transition: background 0.12s, color 0.12s;
     }
     .subbar-links a:hover {
       background: var(--accent);
@@ -395,15 +388,47 @@
       opacity: 0.45;
     }
 
+    /* Custom Dark Workstation Scrollbars */
+    .viewport-pane,
+    .dock-scroll,
+    .modal-info {
+      scrollbar-width: thin;
+      scrollbar-color: #52565e #222428;
+    }
+    .viewport-pane::-webkit-scrollbar,
+    .dock-scroll::-webkit-scrollbar,
+    .modal-info::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .viewport-pane::-webkit-scrollbar-track,
+    .dock-scroll::-webkit-scrollbar-track,
+    .modal-info::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .viewport-pane::-webkit-scrollbar-thumb,
+    .dock-scroll::-webkit-scrollbar-thumb,
+    .modal-info::-webkit-scrollbar-thumb {
+      background: #4e525a;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    .viewport-pane::-webkit-scrollbar-thumb:hover,
+    .dock-scroll::-webkit-scrollbar-thumb:hover,
+    .modal-info::-webkit-scrollbar-thumb:hover {
+      background: #676c76;
+      background-clip: padding-box;
+    }
+
     /* Viewport Overlay HUD (Top-Left & Top-Right ViewCube) */
     .viewport-hud {
-      position: sticky;
-      top: 0;
-      z-index: 15;
+      position: relative;
+      z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 8px 14px 4px;
+      padding: 8px 14px 0;
       pointer-events: none;
     }
 
@@ -413,14 +438,15 @@
       flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: #d6dbe2;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      color: var(--inactive-text);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+      user-select: none;
     }
     .hud-bracket {
-      background: rgba(20, 22, 26, 0.55);
+      background: rgba(20, 22, 26, 0.35);
       padding: 1px 5px;
       border-radius: 2px;
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.04);
     }
 
     .viewcube-wrap {
@@ -440,25 +466,11 @@
     }
 
     /* =========================================================================
-       5. HERO SECTION (MASTER NODE / IDENTITY + MAIN SHOWREEL VIEWPORT)
+       5. HERO SECTION (UNIFIED FULL-WIDTH PROFILE + COMPACT SHOWREEL STRIP)
        ========================================================================= */
-    .hero-grid {
+    .hero-unified-wrap {
       position: relative;
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 20px;
-      margin-bottom: 24px;
-      align-items: stretch;
-    }
-
-    /* Unity ASE Glowing Bezier Noodle Wires between Hero panels */
-    .ase-hero-wires {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
+      margin-bottom: 18px;
     }
 
     .hero-panel {
@@ -474,10 +486,10 @@
     }
 
     .panel-titlebar {
-      height: 26px;
+      height: 27px;
       background: var(--panel-header);
       border-bottom: 1px solid var(--border-dark);
-      padding: 0 10px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -490,26 +502,64 @@
       background: linear-gradient(90deg, #0f766e, #115e59);
       color: #fff;
     }
-    [data-theme="unity"] .hero-showreel .panel-titlebar {
-      background: #2b303a;
-      color: #e2e8f0;
+
+    .hero-exp-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(56, 117, 176, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 1px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.03em;
+    }
+    [data-theme="unity"] .hero-exp-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .hero-body {
-      padding: 16px 18px;
+      padding: 16px 20px 14px;
       background: var(--card-body-bg);
-      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 14px;
     }
 
+    .hero-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .hero-identity-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
     .hero-name {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 3px;
+      line-height: 1.2;
+      color: #f1f5f9;
+    }
+    .hero-name-en {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-sub);
     }
 
     .hero-role {
@@ -517,30 +567,45 @@
       font-size: 12px;
       color: var(--accent-bright);
       font-weight: 600;
-      margin-bottom: 8px;
+      letter-spacing: 0.01em;
     }
 
     .hero-bio {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.58;
+      font-size: 13.5px;
+      color: #d0d5dd;
+      line-height: 1.62;
+      margin-top: 2px;
+      max-width: 720px;
+      word-break: keep-all;
     }
 
-    /* Interactive Skill Priority Chain */
+    /* Compact Integrated Showreel Monitor inside the unified panel */
+    .hero-showreel-col {
+      width: 244px;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Skill Priority Chain (Single horizontal strip) */
     .skill-chain-well {
       background: var(--well-bg);
       border: 1px solid var(--border-dark);
       border-radius: var(--radius);
-      padding: 9px 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .skill-chain-label {
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--text-dim);
-      margin-bottom: 6px;
+      white-space: nowrap;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .skill-chain {
@@ -555,7 +620,7 @@
       border: 1px solid var(--border-dark);
       box-shadow: inset 0 1px 0 var(--btn-top-hl);
       border-radius: var(--radius);
-      padding: 3px 8px;
+      padding: 3px 9px;
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-main);
@@ -573,18 +638,24 @@
       color: var(--text-dim);
     }
 
-    /* Showreel 16:9 Viewport */
+    /* Showreel Compact 16:9 Viewport Monitor */
     .showreel-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      flex: 1;
-      background: radial-gradient(circle at 50% 45%, #242830 0%, #131519 100%);
+      background: radial-gradient(circle at 50% 45%, #242830 0%, #121418 100%);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .showreel-box:hover {
+      border-color: var(--accent-bright);
     }
 
     .showreel-box img {
@@ -596,32 +667,51 @@
 
     .vp-corner {
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-color: rgba(255,255,255,0.28);
       border-style: solid;
       pointer-events: none;
     }
-    .vp-tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
-    .vp-tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
-    .vp-bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
-    .vp-br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+    .vp-tl { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+    .vp-tr { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+    .vp-bl { bottom: 6px; left: 6px; border-width: 0 0 1px 1px; }
+    .vp-br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+    .showreel-tag {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      background: rgba(12, 14, 18, 0.72);
+      padding: 1px 5px;
+      border-radius: 2px;
+      z-index: 2;
+      pointer-events: none;
+    }
 
     .showreel-empty {
       text-align: center;
-      padding: 18px;
+      padding: 10px 12px;
       font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
     }
-    .showreel-empty .axes { font-size: 11px; margin-bottom: 6px; }
+    .showreel-empty .axes { font-size: 10px; }
     .axes .ax { color: #f87171; }
     .axes .ay { color: #4ade80; }
     .axes .az { color: #60a5fa; }
     .showreel-empty .msg {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--text-sub);
       background: rgba(0,0,0,0.45);
       border: 1px dashed var(--border-light);
-      padding: 6px 12px;
+      padding: 4px 9px;
       border-radius: 2px;
     }
 
@@ -859,11 +949,72 @@
 
     .card-actions {
       display: flex;
-      gap: 5px;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 7px;
       border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card-tool-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tool-icon-badge {
+      width: 23px;
+      height: 23px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+      cursor: default;
+      flex-shrink: 0;
+    }
+    .tool-icon-badge:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.15);
+    }
+    .tool-icon-badge svg {
+      width: 23px;
+      height: 23px;
+      display: block;
+    }
+
+    .card-ext-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .modal-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .modal-tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      padding: 3px 8px 3px 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-main);
+    }
+    .modal-tool-chip svg {
+      width: 18px;
+      height: 18px;
+      display: block;
     }
 
     /* =========================================================================
@@ -890,19 +1041,20 @@
 
     .max-cmd-tab {
       height: 28px;
-      background: #3a3a3a;
+      background: var(--inactive-bg);
       border: 1px solid var(--border-dark);
       border-bottom: none;
       border-radius: 2px 2px 0 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-sub);
+      color: var(--inactive-text);
+      cursor: default;
     }
     .max-cmd-tab.active {
       background: var(--panel-bg);
-      color: #fff;
-      border-top: 2px solid var(--accent-bright);
+      color: var(--text-sub);
+      border-top: 2px solid var(--border-light);
     }
     .max-cmd-tab svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; }
 
@@ -944,6 +1096,7 @@
       border: 1px solid var(--border-dark);
       border-radius: var(--radius);
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .rollout-header {
@@ -1081,7 +1234,7 @@
       position: absolute;
       top: 1px;
       bottom: 1px;
-      left: 17%;
+      left: 21%;
       transform: translateX(-50%);
       min-width: 58px;
       background: var(--accent);
@@ -1104,11 +1257,11 @@
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 2px;
-      border: 1px solid var(--border-dark);
-      background: var(--btn-bg);
-      color: var(--text-main);
+      border: 1px solid var(--inactive-border);
+      background: var(--inactive-bg);
+      color: var(--inactive-text);
+      cursor: default;
     }
-    .key-badge.auto { background: #7f1d1d; border-color: #450a0a; color: #fecaca; }
 
     .transport-group {
       display: flex;
@@ -1210,16 +1363,20 @@
 
     .modal-split {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
+      align-items: stretch;
     }
 
     .modal-media {
       background: #0e1014;
+      width: 100%;
+      min-width: 0;
       aspect-ratio: 16 / 9;
       border-right: 1px solid var(--border-dark);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
     .modal-media iframe,
     .modal-media img {
@@ -1230,10 +1387,11 @@
     }
 
     .modal-info {
+      min-width: 0;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       max-height: 75vh;
       overflow-y: auto;
       background: var(--card-body-bg);
@@ -1272,7 +1430,8 @@
       .viewport-pane { border-right: none; border-bottom: 1px solid var(--border-dark); overflow: visible; }
       .right-dock { width: 100%; }
       .max-bg-grid { display: none; }
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-main-row { flex-direction: column; align-items: stretch; }
+      .hero-showreel-col { width: 100%; max-width: 340px; }
       .modal-split { grid-template-columns: 1fr; }
       .modal-media { border-right: none; border-bottom: 1px solid var(--border-dark); }
       .ws-label { display: none; }
@@ -1312,37 +1471,37 @@
     <div class="main-toolbar">
       <!-- 3ds Max Tool Icons -->
       <div class="toolbar-group max-only">
-        <button class="tb-icon-btn" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
-        <button class="tb-icon-btn" title="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
+        <button class="tb-icon-btn" title="Undo" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+        <button class="tb-icon-btn" title="Redo" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
         <span class="tb-sep"></span>
-        <button class="tb-icon-btn" title="Select Object"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-7 2-3 7z"/></svg></button>
-        <button class="tb-icon-btn active" title="Select and Move (W)"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg></button>
-        <button class="tb-icon-btn" title="Select and Rotate (E)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M20 12h-4"/></svg></button>
-        <button class="tb-icon-btn" title="Select and Uniform Scale (R)"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="10"/><path d="M14 4h6v6M20 4l-6 6"/></svg></button>
+        <button class="tb-icon-btn" title="Select Object" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-7 2-3 7z"/></svg></button>
+        <button class="tb-icon-btn" title="Select and Move (W)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg></button>
+        <button class="tb-icon-btn" title="Select and Rotate (E)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M20 12h-4"/></svg></button>
+        <button class="tb-icon-btn" title="Select and Uniform Scale (R)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="10"/><path d="M14 4h6v6M20 4l-6 6"/></svg></button>
         <span class="tb-sep"></span>
-        <button class="tb-icon-btn" title="Snaps Toggle (S)"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M4 4h4M16 4h4"/></svg></button>
-        <button class="tb-icon-btn" title="Angle Snap Toggle (A)"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L16 7"/><path d="M11 19a7 7 0 0 0-2-5"/></svg></button>
-        <button class="tb-icon-btn" title="Mirror"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 17l5-5-5-5zM20 17l-5-5 5-5z"/></svg></button>
-        <button class="tb-icon-btn" title="Align (Alt+A)"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 7h12v4H8zM8 14h8v4H8z"/></svg></button>
+        <button class="tb-icon-btn" title="Snaps Toggle (S)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M4 4h4M16 4h4"/></svg></button>
+        <button class="tb-icon-btn" title="Angle Snap Toggle (A)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L16 7"/><path d="M11 19a7 7 0 0 0-2-5"/></svg></button>
+        <button class="tb-icon-btn" title="Mirror" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 17l5-5-5-5zM20 17l-5-5 5-5z"/></svg></button>
+        <button class="tb-icon-btn" title="Align (Alt+A)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 7h12v4H8zM8 14h8v4H8z"/></svg></button>
         <span class="tb-sep"></span>
-        <button class="tb-icon-btn" title="Material Editor (M)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="10" cy="9" r="2"/></svg></button>
-        <button class="tb-icon-btn" title="Render Setup (F10)"><svg viewBox="0 0 24 24"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2M8 6h5"/></svg></button>
+        <button class="tb-icon-btn" title="Material Editor (M)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="10" cy="9" r="2"/></svg></button>
+        <button class="tb-icon-btn" title="Render Setup (F10)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2M8 6h5"/></svg></button>
       </div>
 
       <!-- Unity Transform Icons (Q W E R T) -->
       <div class="toolbar-group unity-only">
-        <button class="tb-icon-btn" title="View Tool (Q)"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8l2 5h8l2-6v-2z"/></svg></button>
-        <button class="tb-icon-btn active" title="Move Tool (W)"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3"/></svg></button>
-        <button class="tb-icon-btn" title="Rotate Tool (E)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4"/></svg></button>
-        <button class="tb-icon-btn" title="Scale Tool (R)"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="10"/><path d="M14 4h6v6"/></svg></button>
-        <button class="tb-icon-btn" title="Rect Tool (T)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="1.5"/></svg></button>
+        <button class="tb-icon-btn" title="View Tool (Q)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8l2 5h8l2-6v-2z"/></svg></button>
+        <button class="tb-icon-btn" title="Move Tool (W)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3"/></svg></button>
+        <button class="tb-icon-btn" title="Rotate Tool (E)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4"/></svg></button>
+        <button class="tb-icon-btn" title="Scale Tool (R)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="10"/><path d="M14 4h6v6"/></svg></button>
+        <button class="tb-icon-btn" title="Rect Tool (T)" disabled tabindex="-1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="1.5"/></svg></button>
       </div>
 
       <!-- Unity Centered Play / Pause / Step -->
       <div class="unity-transport unity-only">
-        <button class="tb-icon-btn active" title="Play"><svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></svg></button>
-        <button class="tb-icon-btn" title="Pause"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></svg></button>
-        <button class="tb-icon-btn" title="Step"><svg viewBox="0 0 24 24"><polygon points="6,5 15,12 6,19" fill="currentColor" stroke="none"/><rect x="16" y="5" width="2.5" height="14" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" title="Play" disabled tabindex="-1"><svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" title="Pause" disabled tabindex="-1"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" title="Step" disabled tabindex="-1"><svg viewBox="0 0 24 24"><polygon points="6,5 15,12 6,19" fill="currentColor" stroke="none"/><rect x="16" y="5" width="2.5" height="14" fill="currentColor" stroke="none"/></svg></button>
       </div>
 
       <!-- Dual Workstation Mode Switcher -->
@@ -1362,14 +1521,14 @@
     <!-- 4. Sub-Bar (Max Ribbon / Unity ASE Graph Bar) -->
     <div class="subbar">
       <div class="ribbon-tabs max-only">
-        <span class="ribbon-tab active">Modeling</span>
+        <span class="ribbon-tab">Modeling</span>
         <span class="ribbon-tab">Freeform</span>
         <span class="ribbon-tab">Selection</span>
         <span class="ribbon-tab">Object Paint</span>
         <span class="ribbon-tab">Populate</span>
       </div>
       <div class="ribbon-tabs unity-only">
-        <span class="ribbon-tab active">ASE Node Graph</span>
+        <span class="ribbon-tab">ASE Node Graph</span>
         <span class="ribbon-tab">URP / Built-in</span>
         <span class="ribbon-tab">Compile: OK</span>
       </div>
@@ -1434,33 +1593,44 @@
 
         <!-- Scrollable Portfolio Content -->
         <div class="viewport-content">
-          <!-- Hero Row: Identity / Master Output + Showreel Viewport -->
-          <div class="hero-grid">
-            <!-- Unity ASE Bezier Noodle Wires -->
-            <svg class="ase-hero-wires unity-only" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M 520 90 C 565 90, 565 110, 610 110" stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.7" />
-              <path d="M 520 155 C 565 155, 565 135, 610 135" stroke="#34d399" stroke-width="2.5" fill="none" opacity="0.6" />
-            </svg>
-
+          <!-- Unified Full-Width Hero Panel: Identity + Integrated Showreel + Skill Chain -->
+          <div class="hero-unified-wrap">
             <div class="hero-panel hero-identity">
               <div class="panel-titlebar">
-                <span class="max-only">▾ [TA_Profile] Active Scene Identity</span>
+                <span class="max-only">▾ [TA_Profile] Active Scene Identity // Main Showreel</span>
                 <span class="unity-only">MASTER OUTPUT // 3D ANIMATOR-BASED TA</span>
-                <span>17+ YRS</span>
+                <span class="hero-exp-badge">21년차 · 21 YRS</span>
               </div>
               <div class="hero-body">
-                <div>
-                  <h1 class="hero-name">염만호 (Manho Yeom · Ethan)</h1>
-                  <div class="hero-role">3D Animator-Based Technical Artist · VFX · Pipeline</div>
-                  <p class="hero-bio">
-                    17년 이상의 3D 애니메이션·리깅·이펙트 실무 노하우를 기반으로, 단순 이슈 리포팅을 넘어 원인을 끝까지 추적해 엔진과 파이프라인 단에서 구조적으로 고쳐내는 애니메이터 베이스 TA입니다.
-                  </p>
+                <div class="hero-main-row">
+                  <div class="hero-identity-col">
+                    <div class="hero-name-row">
+                      <h1 class="hero-name">염만호 <span class="hero-name-en">(Manho Yeom · Ethan)</span></h1>
+                    </div>
+                    <div class="hero-role">3D Animator-Based Technical Artist · VFX · Pipeline</div>
+                    <p class="hero-bio">
+                      3D 애니메이션과 하이퀄리티 리깅을 주력으로, 15년 이상의 Unity 실무 경험을 바탕으로 타임라인 연출과 이펙트까지 다루는 21년차 TA입니다.
+                    </p>
+                  </div>
+
+                  <div class="hero-showreel-col">
+                    <div class="showreel-box" id="showreelBox" title="Click to open Main Showreel">
+                      <span class="showreel-tag">MAIN SHOWREEL · 16:9</span>
+                      <span class="vp-corner vp-tl"></span><span class="vp-corner vp-tr"></span>
+                      <span class="vp-corner vp-bl"></span><span class="vp-corner vp-br"></span>
+                      <div class="showreel-empty" id="showreelEmpty">
+                        <div class="axes"><span class="ax">X</span> · <span class="ay">Y</span> · <span class="az">Z</span></div>
+                        <div class="msg">▶ Main Showreel</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
+
                 <div class="skill-chain-well">
                   <div class="skill-chain-label">
-                    <span>SKILL PRIORITY (Click to filter)</span>
-                    <span class="max-only">Modifier Stack</span>
-                    <span class="unity-only">Node Pipeline</span>
+                    <span>SKILL PRIORITY</span>
+                    <span class="max-only">· Click to filter</span>
+                    <span class="unity-only">· Node Pipeline</span>
                   </div>
                   <div class="skill-chain" id="heroSkillChain">
                     <button class="skill-chip" data-filter="anim">Animation</button><span class="skill-sep">&gt;</span>
@@ -1470,22 +1640,6 @@
                     <button class="skill-chip" data-filter="vfx">SNE Shader</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="tools">Scripts (AI-Assisted)</button>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-panel hero-showreel">
-              <div class="panel-titlebar">
-                <span class="max-only">▾ Viewport // Main Showreel</span>
-                <span class="unity-only">VIEWPORT // MAIN SHOWREEL</span>
-                <span>16:9</span>
-              </div>
-              <div class="showreel-box" id="showreelBox">
-                <span class="vp-corner vp-tl"></span><span class="vp-corner vp-tr"></span>
-                <span class="vp-corner vp-bl"></span><span class="vp-corner vp-br"></span>
-                <div class="showreel-empty" id="showreelEmpty">
-                  <div class="axes"><span class="ax">X</span> · <span class="ay">Y</span> · <span class="az">Z</span></div>
-                  <div class="msg">[ Main Showreel — Connect YouTube ID ]</div>
                 </div>
               </div>
             </div>
@@ -1565,10 +1719,10 @@
             </div>
           </div>
 
-          <!-- Rollout 4: Career History (17+ Yrs) -->
+          <!-- Rollout 4: Career History (21년차) -->
           <div class="rollout">
             <button class="rollout-header" type="button">
-              <span><span class="rollout-arrow">▾</span><span class="max-only">Career History (17+ Yrs)</span><span class="unity-only">Career_Log (ReadOnly)</span></span>
+              <span><span class="rollout-arrow">▾</span><span class="max-only">Career History (21년차)</span><span class="unity-only">Career_Log (21 Yrs)</span></span>
             </button>
             <div class="rollout-body">
               <div class="career-well">
@@ -1599,9 +1753,9 @@
     <footer class="bottom-bar">
       <!-- 3ds Max Time Slider -->
       <div class="timeline-track max-only" id="timelineTrack" title="Click to scrub frame">
-        <div class="timeline-scrubber" id="timelineScrubber">17 / 100</div>
+        <div class="timeline-scrubber" id="timelineScrubber">21 / 100</div>
       </div>
-      <span class="key-badge auto max-only">Auto Key</span>
+      <span class="key-badge max-only">Auto Key</span>
       <span class="key-badge max-only">Set Key</span>
       <div class="transport-group max-only">
         <button class="transport-btn" id="btnFrameStart" title="Go to Start">|&lt;</button>
@@ -1650,6 +1804,48 @@
       { id: "tools",   label: "TA Scripts & Tools" }
     ];
 
+    const TOOL_ICONS = {
+      max: {
+        label: "Autodesk 3ds Max",
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#062b2f" stroke="#14b8a6" stroke-width="1.5"/>
+                <text x="12" y="15.3" text-anchor="middle" fill="#2dd4bf" font-family="'Pretendard',sans-serif" font-size="9.2" font-weight="800" letter-spacing="-0.4">Max</text>
+              </svg>`
+      },
+      unity: {
+        label: "Unity 3D",
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#181c22" stroke="#64748b" stroke-width="1.5"/>
+                <g fill="none" stroke="#e2e8f0" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <polygon points="12,4.4 18.6,8.2 18.6,15.8 12,19.6 5.4,15.8 5.4,8.2"/>
+                  <path d="M12 4.4V12M18.6 15.8L12 12M5.4 15.8L12 12"/>
+                </g>
+              </svg>`
+      },
+      ps: {
+        label: "Adobe Photoshop",
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/>
+                <text x="12" y="16" text-anchor="middle" fill="#31A8FF" font-family="'Pretendard',sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Ps</text>
+              </svg>`
+      },
+      ae: {
+        label: "Adobe After Effects",
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#00005B" stroke="#9999FF" stroke-width="1.5"/>
+                <text x="12" y="16" text-anchor="middle" fill="#9999FF" font-family="'Pretendard',sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Ae</text>
+              </svg>`
+      }
+    };
+
+    function renderToolBadges(tools) {
+      if (!tools || !tools.length) return "";
+      return tools
+        .filter(k => TOOL_ICONS[k])
+        .map(k => `<span class="tool-icon-badge" title="${TOOL_ICONS[k].label}">${TOOL_ICONS[k].svg}</span>`)
+        .join("");
+    }
+
     const PROJECTS = [
       {
         title: "Unity Timeline Split-Screen Directing",
@@ -1659,6 +1855,7 @@
         issue: "복수 카메라 전환과 화면분할 연출 시 프레임 어긋남 및 이펙트 타이밍 제어 한계",
         fix: "타임라인 트랙 구조와 카메라 구성을 표준화해 인게임 실시간 연출 안정화",
         tags: ["Unity Timeline", "Split-Screen", "Camera", "Directing"],
+        tools: ["unity", "max"],
         youtubeId: "",
         thumb: "",
         github: "",
@@ -1672,6 +1869,7 @@
         issue: "소규모 공정에서 3D 퀄리티의 타격감과 2D 스프라이트 제작 효율을 동시에 확보해야 하는 병목",
         fix: "3D 리깅→셰이더 렌더→10fps 스프라이트 추출 및 자체 이펙트 파이프라인 구축",
         tags: ["3ds Max", "Unity", "VFX", "Sprite Pipeline"],
+        tools: ["max", "unity", "ps", "ae"],
         youtubeId: "",
         thumb: "",
         github: "",
@@ -1685,6 +1883,7 @@
         issue: "기존 Unity 파이프라인에서는 트위스트 본에 키값을 Bake해서만 사용해야 했던 구조적 한계",
         fix: "Rig Builder와 Unity Constraint 조합으로 엔진 씬 내 실시간 어깨·겨드랑이 변형 리깅 구현",
         tags: ["3ds Max", "Unity Rig Builder", "Unity Constraint", "Rigging"],
+        tools: ["max", "unity"],
         youtubeId: "",
         thumb: "",
         github: "",
@@ -1698,9 +1897,10 @@
         issue: "리깅 데이터 수정 시마다 프리팹 재생성 및 컴포넌트 재설치를 반복하며 발생하는 오프셋·노멀 오류",
         fix: "자체 제작 Constraint_Tool + Prefab Variant 구조로 1회 세팅 후 리깅 갱신 자동화",
         tags: ["Unity C#", "ModelImporter", "Constraint_Tool", "Prefab Variant"],
+        tools: ["max", "unity"],
         youtubeId: "",
         thumb: "",
-        github: "https://github.com/ta-yeom",
+        github: "https://github.com/ta-yeom/ta-scripts/blob/main/Unity3D_Scripts/Constraint_Tool.cs",
         blog: "https://yeomgun.tistory.com/7"
       },
       {
@@ -1711,6 +1911,7 @@
         issue: "Spout2 송출 시 Outline 투명화(Built-in ASE 버그) 및 흰색 근접 HSV 변환 시 색 깨짐 아티팩트 발생",
         fix: "Outline 알파 강제 코드·Premultiplied 블렌드 적용 및 RGB-to-HSV 노드 연산 구조 전면 교체",
         tags: ["Amplify Shader", "Toon Shader", "Built-in", "Reverse Engineering"],
+        tools: ["unity", "ps"],
         youtubeId: "",
         thumb: "",
         github: "",
@@ -1724,6 +1925,7 @@
         issue: "프로젝트 타겟이 OpenGL ES 3.0이라 CameraDepth 텍스처를 사용할 수 없는 제약",
         fix: "파도 경계 영역을 Alpha Texture로 설계한 Fake Depth 워터 셰이더 제작으로 우회 해결",
         tags: ["Amplify Shader", "OpenGL ES 3.0", "Fake Depth", "Water Shader"],
+        tools: ["unity", "ps"],
         youtubeId: "",
         thumb: "",
         github: "",
@@ -1737,6 +1939,7 @@
         issue: "파티클 머티리얼 증가로 인한 드로우콜 부담과 셰이더 파라미터 개별 제어의 번거로움",
         fix: "Custom Vertex Stream(Dissolve, Smoothness, U/V Size, HDR Color) + 아틀라스 텍스처로 최적화",
         tags: ["Unity Particle", "Amplify Shader", "Custom Vertex Stream", "URP / Built-in"],
+        tools: ["unity", "ps", "ae"],
         youtubeId: "",
         thumb: "",
         github: "",
@@ -1750,9 +1953,10 @@
         issue: "FBX 재임포트마다 물리·콜라이더·컨스트레인 컴포넌트의 내부 오브젝트 참조가 끊어지는 병목",
         fix: "2차 패스 SerializedObject 순회로 Transform·GameObject·Component 참조를 새 FBX 계층에 자동 재매핑",
         tags: ["Unity C#", "SerializedObject", "Magica Cloth", "Pipeline"],
+        tools: ["unity", "max"],
         youtubeId: "",
         thumb: "",
-        github: "https://github.com/ta-yeom",
+        github: "https://github.com/ta-yeom/ta-scripts/blob/main/Unity3D_Scripts/RenewPrefab.cs",
         blog: ""
       },
       {
@@ -1763,9 +1967,10 @@
         issue: "3ds Max에서 Vertex Alpha 아웃라인 확인 불가 및 블렌더/VRM 연동 시 불필요한 Custom Attributes 누적",
         fix: "뷰포트용 HLSL(.fx) + Vertex Alpha Pallet + remove_Attributes·Key Sequence Deleter 스크립트 제작",
         tags: ["3ds Max", "HLSL", "MaxScript", "_YEOMTOOLS"],
+        tools: ["max", "unity", "ae"],
         youtubeId: "",
         thumb: "",
-        github: "https://github.com/ta-yeom",
+        github: "https://github.com/ta-yeom/ta-scripts",
         blog: ""
       }
     ];
@@ -1774,7 +1979,7 @@
     // STATE & DOM REFERENCES
     // =========================================================================
     let activeCat = "all";
-    let currentFrame = 17;
+    let currentFrame = 21;
     let playTimer = null;
 
     const htmlEl = document.documentElement;
@@ -1850,9 +2055,16 @@
                <div class="thumb-mock-cta">Click to Inspect →</div>
              </div>`;
 
-        let btns = `<button class="dcc-btn" data-inspect="${item._idx}">Inspect</button>`;
-        if (item.github) btns += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
-        if (item.blog) btns += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Blog</a>`;
+        const toolBadges = renderToolBadges(item.tools);
+        let extBtns = "";
+        if (item.github) extBtns += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
+        if (item.blog) extBtns += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Blog</a>`;
+
+        const actionsHtml = `
+          <button class="dcc-btn" data-inspect="${item._idx}">Inspect</button>
+          ${toolBadges ? `<div class="card-tool-icons" aria-label="Tools Used">${toolBadges}</div>` : ""}
+          ${extBtns ? `<div class="card-ext-links">${extBtns}</div>` : ""}
+        `;
 
         return `
           <article class="asset-card" data-cat="${item.category}">
@@ -1877,7 +2089,7 @@
               <div class="card-tags">
                 ${item.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
               </div>
-              <div class="card-actions">${btns}</div>
+              <div class="card-actions">${actionsHtml}</div>
             </div>
           </article>
         `;
@@ -1910,6 +2122,11 @@
       if (item.github) links += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
       if (item.blog) links += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Detail Blog</a>`;
 
+      const modalToolChips = (item.tools || [])
+        .filter(k => TOOL_ICONS[k])
+        .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
+        .join("");
+
       modalInfo.innerHTML = `
         <div class="info-box">
           <div class="info-label">Overview</div>
@@ -1923,6 +2140,11 @@
           <div class="info-label fix">Fix (Technical Solution)</div>
           <div class="info-text">${item.fix}</div>
         </div>
+        ${modalToolChips ? `
+        <div class="info-box">
+          <div class="info-label">Tools Used</div>
+          <div class="modal-tools-row">${modalToolChips}</div>
+        </div>` : ""}
         <div class="info-box">
           <div class="info-label">Tech Stack</div>
           <div class="card-tags" style="margin-top:4px;">
@@ -1945,7 +2167,7 @@
       modalInfo.innerHTML = `
         <div class="info-box">
           <div class="info-label">Showreel Summary</div>
-          <div class="info-text">17년 이상의 3D 애니메이션·리깅·이펙트·TA 파이프라인 대표 작업물 통합 쇼릴입니다.</div>
+          <div class="info-text">21년차 3D 애니메이션·리깅·이펙트·TA 파이프라인 대표 작업물 통합 쇼릴입니다.</div>
         </div>
       `;
       detailModal.classList.add("open");
@@ -2039,7 +2261,7 @@
 
     renderFilters();
     renderAssets();
-    updateFrame(17);
+    updateFrame(21);
   </script>
 </body>
 </html>
