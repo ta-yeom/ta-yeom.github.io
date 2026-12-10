@@ -3016,6 +3016,252 @@
     ];
 
     // =========================================================================
+    // ENGLISH TRANSLATIONS FOR ALL DETAIL MODALS (KEYED BY mediaId)
+    // =========================================================================
+    const MODAL_EN = {
+      "02_2d_beatemup": {
+        title: "2026 Works — 2D/3D Action Hybrid Pipeline",
+        overview: "A 2026 action prototype integrating 3ds Max rigging & animation, an AI-assisted sprite retouching pipeline, and custom Unity VFX.",
+        issue: "Owned the entire pipeline from concept art to final build for an illustration-style 2D sprite action game (non-pixel art). Converted 3D sequence renders into sprites to eliminate visual inconsistency from AI art."
+      },
+      "01_timeline_split": {
+        title: "2022–2024 Unity3D Timeline Work",
+        overview: "Unity Timeline split-screen directing — animation, camera work, and VFX production.",
+        issue: "Introduced split-screen cinematography and comic-book-style staging inside Unity Timeline."
+      },
+      "15_smash_legends_anim": {
+        title: "2020–2021 Works — Smash Legends Animation",
+        overview: "3D character animation and out-game directing (gacha box sequence) for Smash Legends at 5MINLAB (2020–2021). Copyright © 5MINLAB."
+      },
+      "16_vfx_etoylab_2022_2024": {
+        title: "2022–2024 Effect Works (eTOYLab)",
+        overview: "Collection of combat and skill VFX created at eTOYLab. For the final ultimate-skill cinematic sequence, character animation was done by the team and I was solely responsible for all VFX."
+      },
+      "17_vfx_sunnyside_2017_2018": {
+        title: "Effect Works (2017–2018 · SunnySide Games)",
+        overview: "Collection of VFX works produced at SunnySide Games (2017–2018). Created all VFX assets, textures, and particle effects directly, excluding 3D character modeling."
+      },
+      "03_shoulder_rig": {
+        title: "Unity Realtime Shoulder & Armpit Rigging",
+        overview: "Implemented real-time Unity scene-driven helper bone constraints for shoulders and armpits that previously worked only inside 3D DCC tools.",
+        issue: "Structural limitation in legacy Unity pipelines requiring twist/helper bone animations to be baked into keyframes.",
+        fix: "Combined Unity Rig Builder and Constraint components to drive real-time shoulder and armpit deformation directly inside the engine."
+      },
+      "04_constraint_tool": {
+        title: "FBX Constraint Tool & Prefab Variant Pipeline",
+        overview: "A Unity rigging automation tool developed in production at OverTheHand (virtual 3D avatar studio). Automates real-time Unity special helper-bone rigging setups for VTuber live-tracking environments where twist and constraint bone animations from 3ds Max, Maya, or Blender cannot be baked.",
+        issue: "Built to eliminate massive manual setup time and human error whenever helper bones and constraints had to be rebuilt for new characters, additional outfits, or updated FBX rigging (e.g., vertex weight edits).",
+        keyPoints: [
+          "<strong>Standardized Body-Type Rig Presets</strong>: Batch-applies real-time rotation links (LookAt &amp; Rotation Constraints) and offsets for shoulder, chest, elbow, hip, and thigh helper bones matched to female/male avatar body presets.",
+          "<strong>Error Report</strong>: Collects any missing bones for DisplayDialog verification and cleans up temporary scene instances safely."
+        ]
+      },
+      "05_toon_shader_fix": {
+        title: "Avatar Toon Shader Reverse Engineering & Fix",
+        overview: "Root-cause investigation and full fix for broadcast outline transparency bugs and HSV color artifacts in an outsourced avatar Toon shader.",
+        issue: "Outlines turned transparent during Spout2 broadcast output (Built-in ASE bug), and near-white colors broke with artifacts during RGB-to-HSV conversion.",
+        fix: "Applied forced outline alpha with Premultiplied blending and replaced the RGB-to-HSV node math pipeline completely."
+      },
+      "06_fake_depth_water": {
+        title: "OpenGL ES 3.0 Fake Depth Water Shader",
+        overview: "Custom mobile water shader implementing shoreline waves and foam boundaries under OpenGL ES 3.0 hardware constraints.",
+        issue: "CameraDepth texture was unavailable because the project targeted OpenGL ES 3.0 mobile devices.",
+        fix: "Solved the limitation by designing a Fake Depth water shader driven by an Alpha Texture shoreline mask."
+      },
+      "07_dissolve_particle": {
+        title: "Amplify Dissolve Particle Shader",
+        overview: "Atlas-texture-optimized dissolve particle shader built for both URP and Built-in render pipelines.",
+        issue: "Draw-call overhead from multiplying particle materials and tedious per-material parameter management.",
+        fix: "Optimized with Custom Vertex Streams (Dissolve, Smoothness, U/V Size, HDR Color) combined with atlas textures."
+      },
+      "08_shader_dissolve_pack": {
+        title: "Particle Dissolve VFX Series (4 Shaders)",
+        overview: "A versatile 4-shader dissolve series built for particle sword slashes, Fresnel auras, and AlphaBlend/Additive effects. Uses Unity Particle System Custom Vertex Streams to control per-particle dissolve, smoothness, UV scale, and HDR color gradients without duplicating materials.",
+        issue: "Varying combinations of blend modes (Additive/AlphaBlend), two-sided rendering, UV Clamp/Repeat, and Fresnel caused shader/material proliferation and heavy draw-call overhead.",
+        keyPoints: [
+          "<strong>4 Modular Variants</strong>: Covers general particle VFX with Slash (Add / AlphaBlend), Fresnel Add, and RGB AlphaBlend (Emissive / Mask Invert).",
+          "<strong>Custom Vertex Stream Control</strong>: Drives dissolve, smoothness, UV scale, and HDR color graphs per particle in real time without duplicating materials.",
+          "<strong>UV Wrap Switching</strong>: Supports Clamp / Repeat UV switching for slash and trail textures via the TEX_WRAPMODE_ON toggle."
+        ],
+        shaderPack: [
+          {
+            cull: "Cull Off (2-Sided)",
+            summary: "Additive dissolve shader for sword slashes and trail VFX. Supports Custom Vertex Streams and UV Wrap (Clamp/Repeat) toggling.",
+            props: [
+              "Toggle Custom Vertex Stream control",
+              "Main texture HDR color tint",
+              "Main texture and dissolve mask",
+              "UV wrap mode toggle (T=Clamp / F=Repeat)",
+              "UV scale control",
+              "Dissolve progress and edge softness"
+            ]
+          },
+          {
+            cull: "Cull Off (2-Sided)",
+            summary: "AlphaBlend slash & trail dissolve shader for smoke or solid strokes. Shares the exact parameter layout with Slash Add.",
+            props: [
+              "Toggle Custom Vertex Stream control",
+              "Main texture HDR color tint",
+              "Main texture and dissolve mask",
+              "UV wrap mode toggle (T=Clamp / F=Repeat)",
+              "UV scale control",
+              "Dissolve progress and edge softness"
+            ]
+          },
+          {
+            cull: "Cull Back",
+            summary: "Additive Fresnel rim-glow + mask dissolve shader designed for energy shields, auras, and mesh particles.",
+            props: [
+              "Toggle Custom Vertex Stream control",
+              "Fresnel rim-glow HDR color",
+              "Fresnel intensity scale and falloff power",
+              "Dissolve mask texture",
+              "Dissolve progress and edge softness"
+            ]
+          },
+          {
+            cull: "Cull Back",
+            summary: "General-purpose AlphaBlend particle dissolve shader combining alpha cutoff, mask inversion, and emissive glow.",
+            props: [
+              "Mask clip threshold (alpha cutoff)",
+              "Main texture and noise mask",
+              "Invert dissolve mask toggle",
+              "Emissive intensity and glow color",
+              "Emissive mask texture"
+            ]
+          }
+        ]
+      },
+      "09_shader_etoylab_pack": {
+        title: "eTOYLab Production Shaders — Ocean Water & Fresnel Glitch (3 Shaders)",
+        overview: "Production shaders built at eTOYLab: two environment water shaders (Ocean Water & Ripple variant) and a mesh hologram/glitch VFX shader. Lightweight shader-driven vertex waves, ripples, and noise glitches built for mobile/low-spec targets.",
+        issue: "Implementing ocean waves, concentric ripples, and cyber/hologram glitches with skeletal animations or multiple particle systems caused high asset costs and mobile performance spikes.",
+        keyPoints: [
+          "<strong>Ocean Water &amp; Ripple (2 Variants)</strong>: Dual normal scrolling, refraction, and edge foam, plus UV-centered (_RippleU/Vcenter) concentric vertex ripples and Alpha Texture Fake Depth.",
+          "<strong>Fresnel Glitch</strong>: Combines local X/Y-axis noise vertex glitch displacement, HDR Fresnel rim glow, and mask dissolve in a single pass.",
+          "<strong>Artist-Friendly Controls</strong>: Custom Vertex Stream support with instant inspector tuning for ripple radius, density, and frequency."
+        ],
+        shaderPack: [
+          {
+            cull: "Cull Off",
+            summary: "Environment ocean water shader featuring vertex wave motion, normal scrolling, shoreline edge foam, refraction, and depth tinting.",
+            props: [
+              "Wave direction, tiling, speed, and height",
+              "Deep water and surface tint colors",
+              "Shoreline foam distance, power, and tiling",
+              "Surface normal scrolling and strength",
+              "Surface sea foam, refraction, and depth fade"
+            ]
+          },
+          {
+            cull: "Cull Off",
+            summary: "Extended Ocean Water shader adding UV-centered concentric vertex ripples and Alpha Texture-based Fake Depth.",
+            props: [
+              "Concentric ripple center UV coordinates",
+              "Ripple density, frequency, and amplitude",
+              "Ripple effect radius and edge blend",
+              "Alpha texture for Fake Depth shoreline boundary",
+              "Base ocean wave, normal, and sea foam parameters"
+            ]
+          },
+          {
+            cull: "Cull Off",
+            summary: "Hologram & glitch shader combining local-axis noise vertex displacement, HDR Fresnel rim glow, and mask dissolve.",
+            props: [
+              "Toggle Custom Vertex Stream control",
+              "Fresnel rim color, intensity scale, and falloff",
+              "Noise-driven X/Y vertex glitch displacement strength",
+              "Mask-based hologram dissolve progress and softness"
+            ]
+          }
+        ]
+      },
+      "10_shader_action_pack": {
+        title: "2D/3D Action Production Shaders — 2-Sided Dissolve & Sprite Overlay (2 Shaders)",
+        overview: "Production shaders built for an action project: a 2-Pass two-sided dual-color opaque dissolve shader and a custom sprite shader for hit-flash/status overlays. Delivers readable rotating mesh VFX and 2D hit feedback at minimal cost.",
+        issue: "Rotating tornado and cape-style mesh VFX lacked depth when front and back faces shared identical shading, while Unity's default Sprite shader could not render solid color hit-flashes.",
+        keyPoints: [
+          "<strong>2-Pass Dual-Color Opaque Dissolve (fx_2side_dissolve_opaque)</strong>: Independent HDR colors for Pass 1 (Cull Back · _Front_Color) and Pass 2 (Cull Front · _Back_Color) with separate Main/Mask UV scroll speeds.",
+          "<strong>Sprite Overlay (Sprite_Default)</strong>: Preserves standard Unity Premultiplied Alpha, PixelSnap, and External Alpha while adding _OverlayColor blending for instant hit-flash, freeze, and buff feedback."
+        ],
+        shaderPack: [
+          {
+            cull: "Pass 1: Cull Back / Pass 2: Cull Front",
+            summary: "Two-sided opaque dissolve shader with independent front/back HDR colors and separate UV scroll speeds for Main and Mask textures.",
+            props: [
+              "Independent front (Cull Back) & back (Cull Front) HDR colors",
+              "Main texture and tiling/offset",
+              "Independent main texture UV scroll speeds",
+              "Dissolve mask texture and independent scroll speeds",
+              "Dissolve progress, edge smoothness, and range"
+            ]
+          },
+          {
+            cull: "Cull Off",
+            summary: "Extends Unity's standard Sprite shader (Premultiplied Alpha, PixelSnap, External Alpha) with an _OverlayColor override for hit-flash and status effects.",
+            props: [
+              "Main sprite texture",
+              "Base sprite tint color",
+              "Solid overlay color for hit-flash / status effects",
+              "Pixel Snap alignment toggle",
+              "External split alpha texture support"
+            ]
+          }
+        ]
+      },
+      "11_shader_impact_frame": {
+        title: "2D Impact Frame Shader (1 Shader)",
+        overview: "Anime-style 2D impact-frame shader that flashes the screen into high-contrast black-and-white speed lines on heavy hits or ultimates. Creates punchy hit-stop visuals procedurally with zero textures via noise scale, line density, and B&W balance.",
+        issue: "Authoring black-and-white impact frames as image sequences inflated texture memory across resolutions and prevented real-time speed/density tuning per hit strength.",
+        keyPoints: [
+          "<strong>Procedural Speed Lines &amp; Noise</strong>: Combines _NoiseScale, _LineNoiseScale, and _WaveSpeed to generate real-time impact frames with zero texture assets.",
+          "<strong>Instant Color Styling</strong>: Switch between B&amp;W inversion and critical-hit accent colors via _ColorBlack, _ColorWhite, and _Black_Whitebalance material parameters."
+        ],
+        shaderPack: [
+          {
+            cull: "Cull Back",
+            summary: "2D post-process/overlay shader generating high-contrast anime impact frames using procedural noise and radial line noise.",
+            props: [
+              "Base procedural noise scale",
+              "Radial speed-line (line noise) density scale",
+              "Impact frame wave animation speed",
+              "Custom dark / bright area colors",
+              "Black-and-white contrast threshold balance"
+            ]
+          }
+        ]
+      },
+      "12_direction_tool": {
+        title: "Unity3D - Direction Tool [Directing Preview Tool]",
+        overview: "A zero-dependency Unity Editor UPM package for editing and verifying Animation, VFX, Sound, and hit/hurtbox timings frame-by-frame inside an isolated preview scene without entering Play Mode.",
+        issue: "Built to remove the repetitive cost of entering Play Mode just to align attack animations, VFX triggers, audio cues, and hitboxes, while preventing accidental edits to production scenes and prefabs.",
+        keyPoints: [
+          "<strong>UI Toolkit Editor UI</strong>: Clean UXML (layout), USS (styling), and C# (binding) separation with native PropertyDrawers.",
+          "<strong>Isolated Preview Scene &amp; Frame Scrub</strong>: Clones only visuals, particles, and colliders into PreviewRenderUtility for forward/backward frame scrubbing without Awake side effects.",
+          "<strong>Aspect Presets &amp; JSON Exchange</strong>: Supports 16:9 / 19.5:9 aspect presets, unified ScriptableObject profiles, and GUID+FileID JSON Export/Import.",
+          "<strong>Built-in 1-Click Procedural Demo</strong>: Includes a zero-asset demo generator and EditMode unit tests for instant testing."
+        ]
+      },
+      "13_renew_prefab": {
+        title: "Unity RenewPrefab Pipeline Tool",
+        overview: "A pipeline tool that losslessly migrates materials, Magica Cloth, colliders, constraints, and internal object references from an existing Reference Prefab onto a newly re-exported character FBX hierarchy.",
+        issue: "Simple component copying left internal ObjectReferences (such as Magica Cloth or Constraints) pointing to stale bones on the old prefab, causing broken setups on every FBX update.",
+        keyPoints: [
+          "<strong>Hierarchy Synchronization</strong>: Automatically recreates Unity-only child objects (Magica Cloth, Colliders) missing from the FBX with identical Local TRS and SiblingIndex.",
+          "<strong>Singleton Component Protection</strong>: Overwrites values via PasteComponentValues for Animator/AudioSource instead of duplicating components.",
+          "<strong>2-Pass Reference Remapping</strong>: Traverses every property via SerializedProperty.Next() to accurately remap Transform, GameObject, and multi-component indices to the new FBX."
+        ],
+        impact: { beforeLabel: "Manual Re-setup", before: "30–60 min / char", after: "1-Click (Seconds)" }
+      },
+      "14_max_poiyomi_yeomtools": {
+        title: "3ds Max Poiyomi HLSL & _YEOMTOOLS Scripts",
+        overview: "A collection of production MaxScripts and an HLSL viewport shader for previewing Poiyomi Vertex Alpha outlines directly inside 3ds Max.",
+        issue: "Unable to preview Vertex Alpha outlines inside 3ds Max, plus unwanted Custom Attributes accumulating during Blender/VRM pipeline transfers.",
+        fix: "Created a viewport HLSL (.fx) shader, Vertex Alpha Pallet, remove_Attributes cleaner, and Key Sequence Deleter MaxScripts."
+      }
+    };
+
+    // =========================================================================
     // STATE & DOM REFERENCES
     // =========================================================================
     let activeCat = "all";
@@ -3745,24 +3991,37 @@
       renderStage();
     }
 
-    function mountShaderSpecModal(container, item) {
-      let activeIdx = 0;
+    let activeShaderSpecCtx = null;
+
+    function mountShaderSpecModal(container, item, initialIdx = 0) {
+      let activeIdx = initialIdx;
 
       function renderSpec() {
+        const isEn = modalLang === "en";
+        const enItem = isEn ? MODAL_EN[item.mediaId] : null;
         const sh = item.shaderPack[activeIdx];
+        const enSh = (enItem && enItem.shaderPack && enItem.shaderPack[activeIdx]) ? enItem.shaderPack[activeIdx] : null;
+
         const mediaSlotHtml = item.video
           ? `<div class="shader-media-slot"><video src="${item.video}" controls autoplay playsinline></video></div>`
           : (item.thumb
               ? `<div class="shader-media-slot"><img src="${item.thumb}" alt="${item.title}" /></div>`
               : "");
 
+        const hdrTitle = isEn
+          ? `Select Included Shader (${item.shaderPack.length})`
+          : `포함된 셰이더 선택 (${item.shaderPack.length}종)`;
+        const hdrSub = isEn ? "Actual .shader Properties" : "실제 .shader 코드 프로퍼티";
+        const shSummary = (enSh && enSh.summary) ? enSh.summary : sh.summary;
+        const shCull = (enSh && enSh.cull) ? enSh.cull : sh.cull;
+
         container.innerHTML = `
           <div class="demo-wrap">
             ${mediaSlotHtml}
             <div class="demo-box">
               <div class="demo-box-hdr">
-                <span>포함된 셰이더 선택 (${item.shaderPack.length}종)</span>
-                <span class="demo-box-sub">실제 .shader 코드 프로퍼티</span>
+                <span>${hdrTitle}</span>
+                <span class="demo-box-sub">${hdrSub}</span>
               </div>
               <div class="shader-tab-row">
                 ${item.shaderPack.map((s, i) => `
@@ -3775,7 +4034,7 @@
                 <span style="color:var(--accent-bright);">Shader "${sh.shaderName}"</span>
                 <a class="dcc-btn active" href="${SHADER_GITHUB_BASE}${sh.file}" target="_blank" rel="noopener noreferrer">${sh.file} ↗</a>
               </div>
-              <div style="font-size:12px; color:var(--text-main); line-height:1.55;">${sh.summary}</div>
+              <div style="font-size:12px; color:var(--text-main); line-height:1.55;">${shSummary}</div>
               <div class="shader-spec-meta">
                 <div class="shader-spec-kv">
                   <div class="shader-spec-k">PIPELINE</div>
@@ -3787,7 +4046,7 @@
                 </div>
                 <div class="shader-spec-kv">
                   <div class="shader-spec-k">CULL MODE</div>
-                  <div class="shader-spec-v">${sh.cull}</div>
+                  <div class="shader-spec-v">${shCull}</div>
                 </div>
               </div>
               <div style="overflow-x:auto;">
@@ -3796,12 +4055,15 @@
                     <tr><th>Property</th><th>Type</th><th>Role</th></tr>
                   </thead>
                   <tbody>
-                    ${sh.props.map(([p, t, d]) => `
+                    ${sh.props.map(([p, t, d], pIdx) => {
+                      const desc = (enSh && enSh.props && enSh.props[pIdx]) ? enSh.props[pIdx] : d;
+                      return `
                       <tr>
                         <td style="font-weight:600;">${p}</td>
                         <td style="color:var(--accent-bright); white-space:nowrap;">${t}</td>
-                        <td style="font-family:var(--font-sans); color:var(--text-sub);">${d}</td>
-                      </tr>`).join("")}
+                        <td style="font-family:var(--font-sans); color:var(--text-sub);">${desc}</td>
+                      </tr>`;
+                    }).join("")}
                   </tbody>
                 </table>
               </div>
@@ -3818,17 +4080,151 @@
         });
       }
 
+      activeShaderSpecCtx = { render: renderSpec, getIdx: () => activeIdx };
       renderSpec();
     }
 
     // =========================================================================
     // DETAIL MODAL (3ds Max Dialog / Unity Inspector Popup)
     // =========================================================================
+    let modalLang = "ko";
+    let activeModalProjectIdx = null;
+
+    function buildLangToggleHtml() {
+      const isEn = modalLang === "en";
+      return `
+        <div class="lang-toggle-group" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-toggle-btn ${!isEn ? "active" : ""}" data-setlang="ko">한글</button>
+          <button type="button" class="lang-toggle-btn ${isEn ? "active" : ""}" data-setlang="en">EN</button>
+        </div>`;
+    }
+
+    function bindModalLangToggle(onChanged) {
+      modalInfo.querySelectorAll("[data-setlang]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.setlang;
+          if (modalLang !== next) {
+            modalLang = next;
+            onChanged();
+          }
+        });
+      });
+    }
+
+    function renderProjectModalInfo(item) {
+      const isEn = modalLang === "en";
+      const en = isEn ? (MODAL_EN[item.mediaId] || {}) : {};
+      const hasShaderSpec = Boolean(item.shaderPack && item.shaderPack.length);
+
+      const displayTitle = en.title || item.title;
+      modalTitle.textContent = `[ ${item.nodeType} ] — ${displayTitle}`;
+
+      const overviewText = en.overview || item.overview || item.summary;
+      const issueText = item.issue ? (en.issue || item.issue) : "";
+      const fixText = item.fix ? (en.fix || item.fix) : "";
+      const keyPoints = item.keyPoints ? (en.keyPoints || item.keyPoints) : null;
+
+      let links = "";
+      if (item.youtubeId) links += `<a class="dcc-btn active" href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener noreferrer">YouTube</a>`;
+      if (item.github) links += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub Source</a>`;
+      if (item.blog) links += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Detail Blog</a>`;
+
+      const modalToolChips = (item.tools || [])
+        .filter(k => TOOL_ICONS[k])
+        .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
+        .join("");
+
+      const solutionBlock = keyPoints
+        ? `<div class="info-box">
+             <div class="info-label fix">Key Technical Points</div>
+             <ul class="demo-kp-list">${keyPoints.map(pt => `<li>${pt}</li>`).join("")}</ul>
+           </div>`
+        : fixText
+          ? `<div class="info-box">
+               <div class="info-label fix">Fix (Technical Solution)</div>
+               <div class="info-text">${fixText}</div>
+             </div>`
+          : "";
+
+      const impactBlock = item.impact
+        ? `<div class="info-box">
+             <div class="info-label">Pipeline Impact</div>
+             <div class="demo-impact-grid">
+               <div class="demo-impact-cell">
+                 <div class="demo-impact-k">${(en.impact && en.impact.beforeLabel) || "수동 재세팅"}</div>
+                 <div class="demo-warn">${(en.impact && en.impact.before) || item.impact.before}</div>
+               </div>
+               <div class="demo-impact-cell">
+                 <div class="demo-impact-k">RenewPrefab</div>
+                 <div class="demo-ok">${(en.impact && en.impact.after) || item.impact.after}</div>
+               </div>
+             </div>
+           </div>`
+        : "";
+
+      const shaderLinksLabel = isEn
+        ? `Included Shaders (${item.shaderPack ? item.shaderPack.length : 0})`
+        : `Included Shaders (${item.shaderPack ? item.shaderPack.length : 0}개)`;
+
+      const shaderLinksBlock = hasShaderSpec
+        ? `<div class="info-box">
+             <div class="info-label">${shaderLinksLabel}</div>
+             <div class="shader-file-links">
+               ${item.shaderPack.map(s => `
+                 <a class="shader-file-link" href="${SHADER_GITHUB_BASE}${s.file}" target="_blank" rel="noopener noreferrer" title="${s.file}">
+                   <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.file}</span>
+                   <span style="color:var(--accent-bright); flex-shrink:0;">↗</span>
+                 </a>`).join("")}
+             </div>
+           </div>`
+        : "";
+
+      modalInfo.innerHTML = `
+        <div class="info-box">
+          <div class="info-label-row">
+            <div class="info-label">Overview</div>
+            ${buildLangToggleHtml()}
+          </div>
+          <div class="info-text">${overviewText}</div>
+        </div>
+        ${issueText ? `
+        <div class="info-box">
+          <div class="info-label issue">Issue (Root Cause)</div>
+          <div class="info-text">${issueText}</div>
+        </div>` : ""}
+        ${solutionBlock}
+        ${impactBlock}
+        ${shaderLinksBlock}
+        ${modalToolChips ? `
+        <div class="info-box">
+          <div class="info-label">Tools Used</div>
+          <div class="modal-tools-row">${modalToolChips}</div>
+        </div>` : ""}
+        <div class="info-box">
+          <div class="info-label">Tech Stack</div>
+          <div class="card-tags" style="margin-top:4px;">
+            ${item.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
+          </div>
+        </div>
+        ${links ? `<div style="display:flex; gap:6px; flex-wrap:wrap;">${links}</div>` : ""}
+      `;
+
+      bindModalLangToggle(() => {
+        renderProjectModalInfo(item);
+        if (hasShaderSpec && activeShaderSpecCtx && !item.video) {
+          activeShaderSpecCtx.render();
+        }
+      });
+    }
+
     function openModal(idx) {
       const item = PROJECTS[idx];
       if (!item) return;
 
       clearDemoTimer();
+      activeModalProjectIdx = idx;
+      activeShaderSpecCtx = null;
+
       // Pause MIDI BGM if opening video/YouTube so audio never overlaps
       if (item.video || item.youtubeId) stopAllPlayback();
 
@@ -3836,7 +4232,6 @@
       const isRichModal = Boolean(item.demoType || hasShaderSpec);
       modalDialog.classList.toggle("is-demo", isRichModal);
       modalMedia.classList.toggle("is-demo-stage", isRichModal);
-      modalTitle.textContent = `[ ${item.nodeType} ] — ${item.title}`;
 
       if (item.demoType === "constraint") {
         mountConstraintDemo(modalMedia);
@@ -3858,91 +4253,12 @@
           </div>`;
       }
 
-      let links = "";
-      if (item.youtubeId) links += `<a class="dcc-btn active" href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener noreferrer">YouTube</a>`;
-      if (item.github) links += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub Source</a>`;
-      if (item.blog) links += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Detail Blog</a>`;
-
-      const modalToolChips = (item.tools || [])
-        .filter(k => TOOL_ICONS[k])
-        .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
-        .join("");
-
-      const solutionBlock = item.keyPoints
-        ? `<div class="info-box">
-             <div class="info-label fix">Key Technical Points</div>
-             <ul class="demo-kp-list">${item.keyPoints.map(pt => `<li>${pt}</li>`).join("")}</ul>
-           </div>`
-        : item.fix
-          ? `<div class="info-box">
-               <div class="info-label fix">Fix (Technical Solution)</div>
-               <div class="info-text">${item.fix}</div>
-             </div>`
-          : "";
-
-      const impactBlock = item.impact
-        ? `<div class="info-box">
-             <div class="info-label">Pipeline Impact</div>
-             <div class="demo-impact-grid">
-               <div class="demo-impact-cell">
-                 <div class="demo-impact-k">수동 재세팅</div>
-                 <div class="demo-warn">${item.impact.before}</div>
-               </div>
-               <div class="demo-impact-cell">
-                 <div class="demo-impact-k">RenewPrefab</div>
-                 <div class="demo-ok">${item.impact.after}</div>
-               </div>
-             </div>
-           </div>`
-        : "";
-
-      const shaderLinksBlock = hasShaderSpec
-        ? `<div class="info-box">
-             <div class="info-label">Included Shaders (${item.shaderPack.length}개)</div>
-             <div class="shader-file-links">
-               ${item.shaderPack.map(s => `
-                 <a class="shader-file-link" href="${SHADER_GITHUB_BASE}${s.file}" target="_blank" rel="noopener noreferrer" title="${s.file}">
-                   <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.file}</span>
-                   <span style="color:var(--accent-bright); flex-shrink:0;">↗</span>
-                 </a>`).join("")}
-             </div>
-           </div>`
-        : "";
-
-      modalInfo.innerHTML = `
-        <div class="info-box">
-          <div class="info-label">Overview</div>
-          <div class="info-text">${item.overview || item.summary}</div>
-        </div>
-        ${item.issue ? `
-        <div class="info-box">
-          <div class="info-label issue">Issue (Root Cause)</div>
-          <div class="info-text">${item.issue}</div>
-        </div>` : ""}
-        ${solutionBlock}
-        ${impactBlock}
-        ${shaderLinksBlock}
-        ${modalToolChips ? `
-        <div class="info-box">
-          <div class="info-label">Tools Used</div>
-          <div class="modal-tools-row">${modalToolChips}</div>
-        </div>` : ""}
-        <div class="info-box">
-          <div class="info-label">Tech Stack</div>
-          <div class="card-tags" style="margin-top:4px;">
-            ${item.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
-          </div>
-        </div>
-        ${links ? `<div style="display:flex; gap:6px; flex-wrap:wrap;">${links}</div>` : ""}
-      `;
-
+      renderProjectModalInfo(item);
       detailModal.classList.add("open");
     }
 
-    let showreelLang = "ko";
-
     function renderShowreelInfo() {
-      const isEn = showreelLang === "en";
+      const isEn = modalLang === "en";
       const showreelToolChips = ["unity", "max", "ps", "ae", "ai"]
         .filter(k => TOOL_ICONS[k])
         .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
@@ -3978,10 +4294,7 @@
         <div class="info-box">
           <div class="info-label-row">
             <div class="info-label">Showreel Summary</div>
-            <div class="lang-toggle-group" role="group" aria-label="Language toggle">
-              <button type="button" class="lang-toggle-btn ${!isEn ? "active" : ""}" id="btnShowreelKo">한글</button>
-              <button type="button" class="lang-toggle-btn ${isEn ? "active" : ""}" id="btnShowreelEn">EN</button>
-            </div>
+            ${buildLangToggleHtml()}
           </div>
           <div class="info-text showreel-summary-body">${bodyHtml}</div>
         </div>
@@ -3992,10 +4305,7 @@
         ${ytBtn}
       `;
 
-      const btnKo = document.getElementById("btnShowreelKo");
-      const btnEn = document.getElementById("btnShowreelEn");
-      if (btnKo) btnKo.addEventListener("click", () => { if (showreelLang !== "ko") { showreelLang = "ko"; renderShowreelInfo(); } });
-      if (btnEn) btnEn.addEventListener("click", () => { if (showreelLang !== "en") { showreelLang = "en"; renderShowreelInfo(); } });
+      bindModalLangToggle(() => renderShowreelInfo());
     }
 
     function openShowreel() {
