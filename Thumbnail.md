@@ -21,9 +21,9 @@
 
 ---
 
-## 2. 전체 미디어 준비 현황 (총 15개)
+## 2. 전체 미디어 준비 현황 (총 18개)
 
-- ✅ **연결 완료 (4개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `12_direction_tool`
+- ✅ **연결 완료 (7개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube)
 - ⚡ **인터랙티브 데모 적용 (2개)**: `04_constraint_tool`, `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
 - ⬜ **미디어 준비 필요 (5개)**: `03`, `05`, `06`, `07`, `14`
@@ -37,11 +37,18 @@
 | :---: | --- | --- | --- | --- |
 | ✅ | **Main Showreel** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/00_main_showreel.jpg`)* | ✅ YouTube `5ovMl8-rQaE` *(반영 완료)* | 2026 TA 포트폴리오 쇼릴 연결 완료 |
 
-### [Animation & Timeline] (2개)
+### [Animation] (3개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
+| ✅ | **2026 Works — 2D/3D Action Hybrid Pipeline** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/02_2d_beatemup.jpg`)* | ✅ YouTube `5ovMl8-rQaE` *(반영 완료)* | 3D→2D 하이브리드 액션 파이프라인 쇼릴 연결 완료 |
 | ✅ | **2022-2024 Unity3d timeline work** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/01_timeline_split.png`)* | ✅ YouTube `WfTcy1jBMyE` *(반영 완료)* | Unity Timeline 화면분할·만화적 연출 영상 연결 완료 |
-| ✅ | **2D Action Beat 'Em Up Prototype** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/02_2d_beatemup.jpg`)* | ✅ YouTube `5ovMl8-rQaE` *(반영 완료)* | 3D→2D 하이브리드 액션 파이프라인 쇼릴 연결 완료 |
+| ✅ | **2020–2021 Works — Smash Legends Animation** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/15_smash_legends_anim.png`)* | ✅ YouTube `SyWvdqA1cZo` *(반영 완료)* | 5MINLAB Smash Legends 애니메이션 & 가챠 연출 |
+
+### [VFX] (2개)
+| 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
+| :---: | --- | --- | --- | --- |
+| ✅ | **2022–2024 Effect Works (이토이랩)** | *(YouTube `maxresdefault` 자동 표시)* | ✅ YouTube `vuvK8IEFags` *(반영 완료)* | 이토이랩 전투·스킬·궁극기 이펙트 모음 |
+| ✅ | **Effect Works (2017–2018 · 써니사이드게임즈)** | *(YouTube `maxresdefault` 자동 표시)* | ✅ YouTube `e5VazF0aEQ8` *(반영 완료)* | 써니사이드게임즈 이펙트 전 공정 작업 모음 |
 
 ### [Rigging & Constraint] (2개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
@@ -49,7 +56,7 @@
 | ⬜ | **Unity Realtime Shoulder & Armpit Rigging** | `assets/thumbs/03_shoulder_rig.gif` *(또는 `.png`)* | `assets/videos/03_shoulder_rig.mp4` | 팔 회전 시 어깨·겨드랑이 실시간 보조본 변형 비교 |
 | ⚡ | **FBX Constraint Tool & Prefab Variant Pipeline** | `assets/thumbs/04_constraint_tool.png` *(선택)* | `assets/videos/04_constraint_tool.mp4` *(선택)* | 현재 인터랙티브 데모 적용됨 (실제 Unity 실행 녹화 선택 추가) |
 
-### [VFX & SNE Shader] (7개)
+### [Shader] (7개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
 | ⬜ | **Avatar Toon Shader Reverse Engineering & Fix** | `assets/thumbs/05_toon_shader_fix.png` | `assets/videos/05_toon_shader_fix.mp4` | Spout2 아웃라인·HSV 수정 전/후(Before/After) 비교 스샷 |
