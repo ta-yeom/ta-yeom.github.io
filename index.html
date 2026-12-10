@@ -1992,26 +1992,41 @@
     .info-label-row .info-label {
       margin-bottom: 0;
     }
-    .lang-toggle-btn {
+    .lang-toggle-group {
       display: inline-flex;
       align-items: center;
       gap: 3px;
+    }
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 2px 7px;
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
       color: var(--text-dim);
       background: var(--bg-input);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border-dark);
       border-radius: 3px;
       cursor: pointer;
-      transition: border-color 0.14s, color 0.14s;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
     .lang-toggle-btn:hover {
+      border-color: var(--border-light);
+      color: var(--text-main);
+    }
+    .lang-toggle-btn.active {
+      color: #fff;
+      background: var(--accent);
       border-color: var(--accent-bright);
     }
-    .lang-toggle-btn .lang-opt.active {
-      color: var(--accent-bright);
+    .showreel-summary-body {
+      min-height: 208px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: keep-all;
     }
     .showreel-meta-list {
       margin: 8px 0;
@@ -2372,7 +2387,7 @@
 
                 <div class="career-subhdr">외주 · 강의 (Freelance &amp; Lecture)</div>
                 <div class="career-entry">
-                  <div class="ce-top"><span class="ce-company">SBS 게임아카데미</span><span class="ce-period">2026</span></div>
+                  <div class="ce-top"><span class="ce-company">SBS 게임아카데미</span><span class="ce-period">2026~</span></div>
                   <div class="ce-role">시네마틱 강사 (외주 출강)</div>
                 </div>
                 <div class="career-entry">
@@ -2385,7 +2400,7 @@
                 <div class="career-entry">
                   <div class="ce-top">
                     <span class="ce-company">인천국제공항 전통문화 미디어<a class="ce-link" href="https://youtu.be/yu7TqSDGyE0" target="_blank" rel="noopener noreferrer" title="공식 미디어 영상 보기">영상 ↗</a></span>
-                    <span class="ce-period">2021</span>
+                    <span class="ce-period">2022</span>
                   </div>
                   <div class="ce-role">투명 미디어 LED 활용 3D 애니메이션 제작 (인천국제공항 · 한국문화재단)</div>
                 </div>
@@ -2513,6 +2528,21 @@
 
     const PROJECTS = [
       {
+        mediaId: "02_2d_beatemup",
+        title: "2026 Works — 2D/3D Action Hybrid Pipeline",
+        category: "anim",
+        nodeType: "2026 Works",
+        summary: "3ds Max 리깅·애니메이션과 Unity 커스텀 셰이더 렌더를 스프라이트 공정으로 통합하고 자체 VFX를 결합한 2026 액션 프로토타입.",
+        issue: "소규모 공정에서 3D 퀄리티의 타격감과 2D 스프라이트 제작 효율을 동시에 확보해야 하는 병목",
+        fix: "3D 리깅→셰이더 렌더→10fps 스프라이트 추출 및 자체 이펙트 파이프라인 구축",
+        tags: ["3ds Max", "Unity", "VFX", "Sprite Pipeline"],
+        tools: ["max", "unity", "ps", "ae", "ai"],
+        youtubeId: "5ovMl8-rQaE",
+        thumb: "",
+        github: "",
+        blog: ""
+      },
+      {
         mediaId: "01_timeline_split",
         title: "Unity Timeline Split-Screen Directing",
         category: "anim",
@@ -2523,21 +2553,6 @@
         tags: ["Unity Timeline", "Split-Screen", "Camera", "Directing"],
         tools: ["unity", "max"],
         youtubeId: "",
-        thumb: "",
-        github: "",
-        blog: ""
-      },
-      {
-        mediaId: "02_2d_beatemup",
-        title: "2D Action Beat 'Em Up Prototype",
-        category: "anim",
-        nodeType: "Hybrid Pipeline",
-        summary: "3ds Max 리깅·애니메이션과 Unity 커스텀 셰이더 렌더를 스프라이트 공정으로 통합하고 자체 VFX를 결합한 액션 프로토타입.",
-        issue: "소규모 공정에서 3D 퀄리티의 타격감과 2D 스프라이트 제작 효율을 동시에 확보해야 하는 병목",
-        fix: "3D 리깅→셰이더 렌더→10fps 스프라이트 추출 및 자체 이펙트 파이프라인 구축",
-        tags: ["3ds Max", "Unity", "VFX", "Sprite Pipeline"],
-        tools: ["max", "unity", "ps", "ae"],
-        youtubeId: "5ovMl8-rQaE",
         thumb: "",
         github: "",
         blog: ""
@@ -2884,9 +2899,9 @@
       },
       {
         mediaId: "12_direction_tool",
-        title: "Unity Direction Tool (연출 프리뷰 툴)",
+        title: "Unity3d - Direction tool [ 연출 프리뷰 툴 ]",
         category: "tools",
-        nodeType: "UI Toolkit UPM Tool",
+        nodeType: "Unity3d - Direction tool",
         summary: "게임 실행 없이 독립 프리뷰 씬에서 Animation·VFX·Sound 연출 타이밍을 프레임 단위로 편집·검증하는 Unity UPM 에디터 툴.",
         overview: "Animation · VFX · Sound 연출 타이밍과 히트/피격 영역을 게임 플레이 없이 독립된 프리뷰 씬에서 즉시 편집·검증할 수 있는 무종속성(Zero-Dependency) Unity Editor UPM 패키지입니다.",
         issue: "캐릭터 공격·스킬의 애니메이션 프레임, VFX 발생 시점, 사운드, 히트/피격 영역을 맞추기 위해 매번 게임을 실행해야 하는 반복 비용과 원본 씬·프리팹 오염 위험을 해결하기 위해 제작했습니다.",
@@ -3876,23 +3891,23 @@
 
       const bodyHtml = isEn
         ? `
-          <div>2026 Showreel by Manho Yeom, a 3D Animation-Based Technical Artist with 21 years of experience.</div>
+          <div>2026 Showreel by Manho Yeom,<br/>3D Animation-Based TA (21 Yrs Exp).</div>
           <div class="showreel-meta-list">
             <div><strong>Base Project</strong> : Beat 'Em Up - Game Template 3D</div>
             <div><strong>Engine</strong> : Unity3D 6000.3.11f1</div>
             <div><strong>DCC Tools</strong> : 3ds Max, Photoshop, After Effects</div>
           </div>
-          <div>AI was used for illustrations, the elf cut-in sequence, and image retouching.<br/>All animations, VFX, and Unity engine work were created directly by hand.</div>
+          <div>AI was used for illustrations, the elf cut-in,<br/>and retouching. All animation, VFX, and<br/>Unity engine work were crafted by hand.</div>
           <div class="showreel-copy">Copyright © G-Excel.</div>
         `
         : `
-          <div>21년차 3D Animation 베이스 TA 염만호의 2026 쇼릴입니다.</div>
+          <div>21년차 3D Animation 베이스 TA<br/>염만호의 2026 쇼릴입니다.</div>
           <div class="showreel-meta-list">
             <div><strong>원본 프로젝트</strong> : Beat 'Em Up - Game Template 3D</div>
             <div><strong>사용 엔진</strong> : Unity3D 6000.3.11f1</div>
             <div><strong>사용 DCC</strong> : 3ds Max, Photoshop, After Effects</div>
           </div>
-          <div>일러스트와 엘프 컷인 시퀀스 및 이미지 리터칭은 AI를 사용하였고,<br/>모든 애니메이션, 이펙트 및 유니티 작업은 직접 하였습니다.</div>
+          <div>일러스트, 엘프 컷인 시퀀스 및 이미지 리터칭은<br/>AI를 사용하였고, 모든 애니메이션·이펙트 및<br/>유니티 작업은 직접 하였습니다.</div>
           <div class="showreel-copy">저작권은 G-Excel에 있습니다.</div>
         `;
 
@@ -3904,11 +3919,12 @@
         <div class="info-box">
           <div class="info-label-row">
             <div class="info-label">Showreel Summary</div>
-            <button type="button" class="lang-toggle-btn" id="showreelLangToggle" title="한글 / English 전환">
-              <span class="lang-opt ${!isEn ? "active" : ""}">한</span><span>/</span><span class="lang-opt ${isEn ? "active" : ""}">E</span>
-            </button>
+            <div class="lang-toggle-group" role="group" aria-label="Language toggle">
+              <button type="button" class="lang-toggle-btn ${!isEn ? "active" : ""}" id="btnShowreelKo">한글</button>
+              <button type="button" class="lang-toggle-btn ${isEn ? "active" : ""}" id="btnShowreelEn">EN</button>
+            </div>
           </div>
-          <div class="info-text">${bodyHtml}</div>
+          <div class="info-text showreel-summary-body">${bodyHtml}</div>
         </div>
         <div class="info-box">
           <div class="info-label">Tools Used</div>
@@ -3917,13 +3933,10 @@
         ${ytBtn}
       `;
 
-      const langBtn = document.getElementById("showreelLangToggle");
-      if (langBtn) {
-        langBtn.addEventListener("click", () => {
-          showreelLang = showreelLang === "ko" ? "en" : "ko";
-          renderShowreelInfo();
-        });
-      }
+      const btnKo = document.getElementById("btnShowreelKo");
+      const btnEn = document.getElementById("btnShowreelEn");
+      if (btnKo) btnKo.addEventListener("click", () => { if (showreelLang !== "ko") { showreelLang = "ko"; renderShowreelInfo(); } });
+      if (btnEn) btnEn.addEventListener("click", () => { if (showreelLang !== "en") { showreelLang = "en"; renderShowreelInfo(); } });
     }
 
     function openShowreel() {
