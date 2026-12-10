@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>염만호 (Manho Yeom · Ethan) | 3D Animator-Based Technical Artist</title>
+  <title>염만호 (Manho Yeom · Ethan) — Technical Artist | 3D Animation &amp; VFX</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2238,8 +2238,7 @@
             <div class="hero-panel hero-identity">
               <div class="panel-titlebar">
                 <span class="max-only">▾ [TA_Profile] Active Scene Identity // Main Showreel</span>
-                <span class="unity-only">MASTER OUTPUT // 3D ANIMATOR-BASED TA</span>
-                <span class="hero-exp-badge">21년차 · 21 YRS</span>
+                <span class="unity-only">MASTER OUTPUT // TECHNICAL ARTIST | 3D ANIMATION &amp; VFX</span>
               </div>
               <div class="hero-body">
                 <div class="hero-main-row">
@@ -2247,7 +2246,7 @@
                     <div class="hero-name-row">
                       <h1 class="hero-name">염만호 <span class="hero-name-en">(Manho Yeom · Ethan)</span></h1>
                     </div>
-                    <div class="hero-role">3D Animator-Based Technical Artist · VFX · Pipeline</div>
+                    <div class="hero-role">Technical Artist | 3D Animation &amp; VFX</div>
                     <p class="hero-bio">
                       3D 애니메이션과 하이퀄리티 리깅을 주력으로, 15년 이상의 Unity 실무 경험을 바탕으로 타임라인 연출과 이펙트까지 다루는 21년차 TA입니다.
                     </p>
@@ -2324,7 +2323,7 @@
             </button>
             <div class="rollout-body">
               <div class="prop-row"><span class="prop-k">Name</span><span class="prop-v">염만호 (Ethan)</span></div>
-              <div class="prop-row"><span class="prop-k">Base</span><span class="prop-v">3D Animator TA</span></div>
+              <div class="prop-row"><span class="prop-k">Role</span><span class="prop-v" title="Technical Artist | 3D Animation &amp; VFX">TA | 3D Animation &amp; VFX</span></div>
               <div class="prop-row"><span class="prop-k">Domain</span><span class="prop-v">ta-yeom.github.io</span></div>
               <div class="max-btn-grid" style="margin-top:4px;">
                 <a class="dcc-btn" href="https://github.com/ta-yeom" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -2389,6 +2388,10 @@
                 <div class="career-entry">
                   <div class="ce-top"><span class="ce-company">SBS 게임아카데미</span><span class="ce-period">2026~</span></div>
                   <div class="ce-role">시네마틱 강사 (외주 출강)</div>
+                </div>
+                <div class="career-entry">
+                  <div class="ce-top"><span class="ce-company">지-엑셀</span><span class="ce-period">2026</span></div>
+                  <div class="ce-role">던젼앤트래져 project — 연출 Technical Artist</div>
                 </div>
                 <div class="career-entry">
                   <div class="ce-top">
@@ -2532,9 +2535,9 @@
         title: "2026 Works — 2D/3D Action Hybrid Pipeline",
         category: "anim",
         nodeType: "2026 Works",
-        summary: "3ds Max 리깅·애니메이션과 Unity 커스텀 셰이더 렌더를 스프라이트 공정으로 통합하고 자체 VFX를 결합한 2026 액션 프로토타입.",
-        issue: "소규모 공정에서 3D 퀄리티의 타격감과 2D 스프라이트 제작 효율을 동시에 확보해야 하는 병목",
-        fix: "3D 리깅→셰이더 렌더→10fps 스프라이트 추출 및 자체 이펙트 파이프라인 구축",
+        summary: "3ds Max 리깅·애니메이션과 AI 스프라이트 수정 공정을 통합하고 자체 VFX를 결합한 2026 액션 프로토타입.",
+        issue: "도트아트가 아닌 일러스트에 가까운 2D 스프라이트 액션 게임 제작을 컨셉아트부터 최종 제작까지 모두 전담, AI 아트의 비일관성을 배제하기 위해 기존의 3D 시퀀스 렌더링을 스프라이트화하였음.",
+        fix: "",
         tags: ["3ds Max", "Unity", "VFX", "Sprite Pipeline"],
         tools: ["max", "unity", "ps", "ae", "ai"],
         youtubeId: "5ovMl8-rQaE",
@@ -3817,10 +3820,12 @@
              <div class="info-label fix">Key Technical Points</div>
              <ul class="demo-kp-list">${item.keyPoints.map(pt => `<li>${pt}</li>`).join("")}</ul>
            </div>`
-        : `<div class="info-box">
-             <div class="info-label fix">Fix (Technical Solution)</div>
-             <div class="info-text">${item.fix}</div>
-           </div>`;
+        : item.fix
+          ? `<div class="info-box">
+               <div class="info-label fix">Fix (Technical Solution)</div>
+               <div class="info-text">${item.fix}</div>
+             </div>`
+          : "";
 
       const impactBlock = item.impact
         ? `<div class="info-box">
@@ -3891,7 +3896,7 @@
 
       const bodyHtml = isEn
         ? `
-          <div>2026 Showreel by Manho Yeom,<br/>3D Animation-Based TA (21 Yrs Exp).</div>
+          <div>2026 Showreel by Manho Yeom,<br/>Technical Artist | 3D Animation &amp; VFX.</div>
           <div class="showreel-meta-list">
             <div><strong>Base Project</strong> : Beat 'Em Up - Game Template 3D</div>
             <div><strong>Engine</strong> : Unity3D 6000.3.11f1</div>
@@ -3901,7 +3906,7 @@
           <div class="showreel-copy">Copyright © G-Excel.</div>
         `
         : `
-          <div>21년차 3D Animation 베이스 TA<br/>염만호의 2026 쇼릴입니다.</div>
+          <div>Technical Artist | 3D Animation &amp; VFX<br/>염만호의 2026 쇼릴입니다.</div>
           <div class="showreel-meta-list">
             <div><strong>원본 프로젝트</strong> : Beat 'Em Up - Game Template 3D</div>
             <div><strong>사용 엔진</strong> : Unity3D 6000.3.11f1</div>
