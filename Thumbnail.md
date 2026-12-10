@@ -23,10 +23,10 @@
 
 ## 2. 전체 미디어 준비 현황 (총 15개)
 
-- ✅ **연결 완료 (3개)**: `00_main_showreel` (YouTube), `02_2d_beatemup` (YouTube), `12_direction_tool`
+- ✅ **연결 완료 (4개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `12_direction_tool`
 - ⚡ **인터랙티브 데모 적용 (2개)**: `04_constraint_tool`, `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
-- ⬜ **미디어 준비 필요 (6개)**: `01`, `03`, `05`, `06`, `07`, `14`
+- ⬜ **미디어 준비 필요 (5개)**: `03`, `05`, `06`, `07`, `14`
 
 ---
 
@@ -40,7 +40,7 @@
 ### [Animation & Timeline] (2개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
-| ⬜ | **Unity Timeline Split-Screen Directing** | `assets/thumbs/01_timeline_split.png` | `assets/videos/01_timeline_split.mp4` | 화면분할 멀티카메라 타임라인 연출 10~20초 |
+| ✅ | **2022-2024 Unity3d timeline work** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/01_timeline_split.png`)* | ✅ YouTube `WfTcy1jBMyE` *(반영 완료)* | Unity Timeline 화면분할·만화적 연출 영상 연결 완료 |
 | ✅ | **2D Action Beat 'Em Up Prototype** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/02_2d_beatemup.jpg`)* | ✅ YouTube `5ovMl8-rQaE` *(반영 완료)* | 3D→2D 하이브리드 액션 파이프라인 쇼릴 연결 완료 |
 
 ### [Rigging & Constraint] (2개)

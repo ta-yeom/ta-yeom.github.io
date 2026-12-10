@@ -871,8 +871,9 @@
 
     /* Unity ASE Colored Node Headers */
     [data-theme="unity"] .asset-card[data-cat="anim"] .card-header { background: linear-gradient(90deg, #b45309, #92400e); color: #fff; }
-    [data-theme="unity"] .asset-card[data-cat="rigging"] .card-header { background: linear-gradient(90deg, #0284c7, #0369a1); color: #fff; }
     [data-theme="unity"] .asset-card[data-cat="vfx"] .card-header { background: linear-gradient(90deg, #059669, #047857); color: #fff; }
+    [data-theme="unity"] .asset-card[data-cat="rigging"] .card-header { background: linear-gradient(90deg, #0284c7, #0369a1); color: #fff; }
+    [data-theme="unity"] .asset-card[data-cat="shader"] .card-header { background: linear-gradient(90deg, #0d9488, #0f766e); color: #fff; }
     [data-theme="unity"] .asset-card[data-cat="tools"] .card-header { background: linear-gradient(90deg, #6d28d9, #5b21b6); color: #fff; }
 
     .card-header-right {
@@ -2276,7 +2277,7 @@
                     <button class="skill-chip" data-filter="rigging">Rigging</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="vfx">Unity Particle</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="rigging">Unity Constraint + Rigging</button><span class="skill-sep">&gt;</span>
-                    <button class="skill-chip" data-filter="vfx">SNE Shader</button><span class="skill-sep">&gt;</span>
+                    <button class="skill-chip" data-filter="shader">SNE Shader</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="tools">Scripts (AI-Assisted)</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="anim">Unreal Sequencer</button>
                   </div>
@@ -2470,11 +2471,12 @@
     const SHADER_GITHUB_BASE = "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/Unity3D/";
 
     const CATEGORIES = [
-      { id: "all",     label: "All" },
-      { id: "anim",    label: "Animation & Timeline" },
-      { id: "rigging", label: "Rigging & Constraint" },
-      { id: "vfx",     label: "VFX & SNE Shader" },
-      { id: "tools",   label: "TA Scripts & Tools" }
+      { id: "all",     label: "All",       short: "All Assets" },
+      { id: "anim",    label: "Animation", short: "Animation" },
+      { id: "vfx",     label: "VFX",       short: "VFX" },
+      { id: "rigging", label: "Rigging",   short: "Rigging" },
+      { id: "shader",  label: "Shader",    short: "Shader" },
+      { id: "tools",   label: "Scripts",   short: "Scripts" }
     ];
 
     const TOOL_ICONS = {
@@ -2547,15 +2549,15 @@
       },
       {
         mediaId: "01_timeline_split",
-        title: "Unity Timeline Split-Screen Directing",
+        title: "2022-2024 Unity3d timeline work",
         category: "anim",
         nodeType: "Timeline Sequence",
-        summary: "Unity Timeline 기반 화면분할 연출 및 멀티 카메라·이펙트·애니메이션 동기화 시퀀스.",
-        issue: "복수 카메라 전환과 화면분할 연출 시 프레임 어긋남 및 이펙트 타이밍 제어 한계",
-        fix: "타임라인 트랙 구조와 카메라 구성을 표준화해 인게임 실시간 연출 안정화",
-        tags: ["Unity Timeline", "Split-Screen", "Camera", "Directing"],
+        summary: "Unity Timeline 화면 분할 연출 — 애니메이션, 카메라, 이펙트 작업.",
+        issue: "화면 분할 연출을 도입, 만화적 연출 도입.",
+        fix: "",
+        tags: ["Unity Timeline", "3D Animation", "Rigging", "VFX", "Camera", "Directing"],
         tools: ["unity", "max"],
-        youtubeId: "",
+        youtubeId: "WfTcy1jBMyE",
         thumb: "",
         github: "",
         blog: ""
@@ -2599,7 +2601,7 @@
       {
         mediaId: "05_toon_shader_fix",
         title: "Avatar Toon Shader Reverse Engineering & Fix",
-        category: "vfx",
+        category: "shader",
         nodeType: "ASE Surface Fix",
         summary: "외주 제작 프로젝트 아바타 Toon 셰이더의 방송 송출 아웃라인 투명 버그와 HSV 컬러 아티팩트 원인 추적 및 전면 수정.",
         issue: "Spout2 송출 시 Outline 투명화(Built-in ASE 버그) 및 흰색 근접 HSV 변환 시 색 깨짐 아티팩트 발생",
@@ -2614,7 +2616,7 @@
       {
         mediaId: "06_fake_depth_water",
         title: "OpenGL ES 3.0 Fake Depth Water Shader",
-        category: "vfx",
+        category: "shader",
         nodeType: "ASE Water Shader",
         summary: "모바일 OpenGL ES 3.0 제약 환경에서 해변 파도와 폼(Foam) 경계를 구현한 커스텀 워터 셰이더.",
         issue: "프로젝트 타겟이 OpenGL ES 3.0이라 CameraDepth 텍스처를 사용할 수 없는 제약",
@@ -2735,7 +2737,7 @@
       {
         mediaId: "09_shader_etoylab_pack",
         title: "이토이랩 실무 셰이더 — Ocean Water & Fresnel Glitch (3종)",
-        category: "vfx",
+        category: "shader",
         nodeType: "eTOYLab VFX Shaders",
         shaderBadge: "ASE SHADER · 3종",
         shaderFlow: ["eTOYLab", "Ocean + Ripple", "Fresnel Glitch"],
@@ -2807,7 +2809,7 @@
       {
         mediaId: "10_shader_action_pack",
         title: "2D/3D 액션 프로젝트 실무 셰이더 — 2-Sided Dissolve & Sprite Overlay (2종)",
-        category: "vfx",
+        category: "shader",
         nodeType: "Action VFX & Sprite",
         shaderBadge: "ASE SHADER · 2종",
         shaderFlow: ["2-Pass Front/Back", "Dual UV Scroll", "Sprite Hit Flash"],
@@ -3069,8 +3071,9 @@
 
       const sideHtml = CATEGORIES.map(c => {
         const count = c.id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.category === c.id).length;
-        const shortLabel = c.id === "all" ? "All Assets" : c.label.split("&")[0].trim();
-        return `<button class="dcc-btn ${c.id === "all" ? "full" : ""} ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">
+        const shortLabel = c.short || c.label;
+        const spanFull = c.id === "all" || c.id === "tools";
+        return `<button class="dcc-btn ${spanFull ? "full" : ""} ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">
                   ${shortLabel} (${count})
                 </button>`;
       }).join("");
