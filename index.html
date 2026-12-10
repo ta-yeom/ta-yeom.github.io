@@ -653,6 +653,12 @@
       color: #fff;
       border-color: #1b3b5c;
     }
+    .skill-chip.is-inactive {
+      color: var(--text-dim);
+      opacity: 0.58;
+      cursor: default;
+      pointer-events: none;
+    }
     .skill-sep {
       font-family: var(--font-mono);
       font-size: 10px;
@@ -2281,7 +2287,7 @@
                     <button class="skill-chip" data-filter="rigging">Unity Constraint + Rigging</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="shader">SNE Shader</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="tools">Scripts (AI-Assisted)</button><span class="skill-sep">&gt;</span>
-                    <button class="skill-chip" data-filter="anim">Unreal Sequencer</button>
+                    <span class="skill-chip is-inactive" title="연결된 게시물 준비 중">Unreal Sequencer</span>
                   </div>
                 </div>
               </div>
@@ -4094,7 +4100,7 @@
       const isEn = modalLang === "en";
       return `
         <div class="lang-toggle-group" role="group" aria-label="Language toggle">
-          <button type="button" class="lang-toggle-btn ${!isEn ? "active" : ""}" data-setlang="ko">한글</button>
+          <button type="button" class="lang-toggle-btn ${!isEn ? "active" : ""}" data-setlang="ko">한</button>
           <button type="button" class="lang-toggle-btn ${isEn ? "active" : ""}" data-setlang="en">EN</button>
         </div>`;
     }
