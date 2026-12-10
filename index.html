@@ -2394,7 +2394,7 @@
     // =========================================================================
     // CONFIGURATION — EDIT YOUTUBE IDs & LOCAL THUMBNAIL PATHS HERE
     // =========================================================================
-    const MAIN_SHOWREEL_YOUTUBE_ID = "";
+    const MAIN_SHOWREEL_YOUTUBE_ID = "5ovMl8-rQaE";
     let mainShowreelVideo = "";
     let mainShowreelThumb = "";
     const SHADER_GITHUB_BASE = "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/Unity3D/";
@@ -2485,7 +2485,7 @@
         fix: "3D 리깅→셰이더 렌더→10fps 스프라이트 추출 및 자체 이펙트 파이프라인 구축",
         tags: ["3ds Max", "Unity", "VFX", "Sprite Pipeline"],
         tools: ["max", "unity", "ps", "ae"],
-        youtubeId: "",
+        youtubeId: "5ovMl8-rQaE",
         thumb: "",
         github: "",
         blog: ""
@@ -3018,7 +3018,7 @@
 
       assetGrid.innerHTML = list.map(item => {
         const thumbSrc = item.youtubeId
-          ? `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`
+          ? `https://img.youtube.com/vi/${item.youtubeId}/maxresdefault.jpg`
           : item.thumb;
 
         let thumbInner = "";
@@ -3030,7 +3030,8 @@
             <video src="${item.video}#t=2" preload="metadata" muted playsinline></video>
             <div class="play-overlay">▶</div>`;
         } else if (thumbSrc) {
-          thumbInner = `<img src="${thumbSrc}" alt="${item.title}" loading="lazy" />${item.youtubeId ? '<div class="play-overlay">▶</div>' : ''}`;
+          const ytFallback = item.youtubeId ? ` onerror="this.src='https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg'"` : "";
+          thumbInner = `<img src="${thumbSrc}"${ytFallback} alt="${item.title}" loading="lazy" />${item.youtubeId ? '<div class="play-overlay">▶</div>' : ''}`;
         } else if (item.shaderPack && item.shaderPack.length) {
           thumbInner = `
             <div class="thumb-demo-preview">
