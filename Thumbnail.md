@@ -23,10 +23,10 @@
 
 ## 2. 전체 미디어 준비 현황 (총 18개)
 
-- ✅ **연결 완료 (7개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube)
+- ✅ **연결 완료 (8개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube)
 - ⚡ **인터랙티브 데모 적용 (2개)**: `04_constraint_tool`, `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
-- ⬜ **미디어 준비 필요 (5개)**: `03`, `05`, `06`, `07`, `14`
+- ⬜ **미디어 준비 필요 (4개)**: `05`, `06`, `07`, `14`
 
 ---
 
@@ -53,7 +53,7 @@
 ### [Rigging & Constraint] (2개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
-| ⬜ | **Unity Realtime Shoulder & Armpit Rigging** | `assets/thumbs/03_shoulder_rig.gif` *(또는 `.png`)* | `assets/videos/03_shoulder_rig.mp4` | 팔 회전 시 어깨·겨드랑이 실시간 보조본 변형 비교 |
+| ✅ | **Unity Realtime Shoulder & Armpit Rigging** | ✅ `assets/thumbs/03_shoulder_rig.jpg` *(반영 완료)* | ✅ `assets/videos/03_shoulder_rig_*.mp4` *(4종 클립 갤러리 반영 완료)* | Unity 실시간 변형·와이어프레임·보조본 4-탭 갤러리 완료 |
 | ⚡ | **FBX Constraint Tool & Prefab Variant Pipeline** | `assets/thumbs/04_constraint_tool.png` *(선택)* | `assets/videos/04_constraint_tool.mp4` *(선택)* | 현재 인터랙티브 데모 적용됨 (실제 Unity 실행 녹화 선택 추가) |
 
 ### [Shader] (7개)

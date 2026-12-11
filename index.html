@@ -2633,7 +2633,37 @@
         tags: ["3ds Max", "Unity Rig Builder", "Unity Constraint", "Rigging"],
         tools: ["max", "unity"],
         youtubeId: "",
-        thumb: "",
+        thumb: "assets/thumbs/03_shoulder_rig.jpg",
+        mediaGallery: [
+          {
+            label: "01 · Unity Realtime Full",
+            src: "assets/videos/03_shoulder_rig_unity_full.mp4",
+            loop: false,
+            captionKo: "Unity Game View에서 실시간으로 구동되는 어깨·겨드랑이·팔꿈치 Constraint 변형 풀 테스트 영상입니다.",
+            captionEn: "Full Unity Game View test showing real-time shoulder, armpit, and elbow Constraint deformation."
+          },
+          {
+            label: "02 · Unity Deformation",
+            src: "assets/videos/03_shoulder_rig_unity_loop.mp4",
+            loop: true,
+            captionKo: "Unity 셰이더 적용 상태에서 팔을 들어 올릴 때 어깨·가슴·겨드랑이 볼륨이 자연스럽게 유지되는 실시간 루프입니다.",
+            captionEn: "Shaded Unity real-time arm elevation loop preserving natural shoulder, chest, and armpit volume."
+          },
+          {
+            label: "03 · Wireframe Topology",
+            src: "assets/videos/03_shoulder_rig_wire_loop.mp4",
+            loop: true,
+            captionKo: "3ds Max 와이어프레임 뷰 — 팔을 최대 각도로 들어 올릴 때도 어깨·겨드랑이 토폴로지 꺾임 없이 엣지 플로우가 유지됩니다.",
+            captionEn: "3ds Max wireframe view — verifying clean shoulder and armpit edge flow with zero pinching at full arm elevation."
+          },
+          {
+            label: "04 · Helper Bone Rig",
+            src: "assets/videos/03_shoulder_rig_bones_loop.mp4",
+            loop: true,
+            captionKo: "3ds Max 보조본 구조 — 대흉근·어깨·겨드랑이 보조본(흰색 박스 본)이 팔 회전에 실시간 연동되는 Constraint 세팅입니다.",
+            captionEn: "3ds Max helper-bone rig — showing the pectoralis, shoulder, and armpit helper bones driven live by arm rotation constraints."
+          }
+        ],
         github: "",
         blog: ""
       },
@@ -3402,7 +3432,8 @@
 
         let thumbInner = "";
         if (item.thumb) {
-          thumbInner = `<img src="${item.thumb}" alt="${item.title}" loading="lazy" />${(item.video || item.youtubeId) ? '<div class="play-overlay">▶</div>' : ''}`;
+          const hasPlayable = Boolean(item.video || item.youtubeId || (item.mediaGallery && item.mediaGallery.length));
+          thumbInner = `<img src="${item.thumb}" alt="${item.title}" loading="lazy" />${hasPlayable ? '<div class="play-overlay">▶</div>' : ''}`;
         } else if (item.video) {
           thumbInner = `
             <span class="thumb-video-badge">REVIEW VIDEO</span>
@@ -4002,6 +4033,59 @@
     }
 
     let activeShaderSpecCtx = null;
+    let activeGalleryCtx = null;
+
+    function mountMediaGalleryModal(container, item) {
+      let activeIdx = 0;
+
+      function updateCaptionOnly() {
+        const capEl = container.querySelector("#galleryCaption");
+        const hdrEl = container.querySelector("#galleryHdrTitle");
+        const subEl = container.querySelector("#galleryHdrSub");
+        const cur = item.mediaGallery[activeIdx];
+        const isEn = modalLang === "en";
+        if (capEl) capEl.textContent = isEn ? cur.captionEn : cur.captionKo;
+        if (hdrEl) hdrEl.textContent = isEn ? `Media Breakdown (${item.mediaGallery.length} Clips)` : `리깅 검증 클립 선택 (${item.mediaGallery.length}종)`;
+        if (subEl) subEl.textContent = isEn ? "3ds Max Rig → Unity Realtime" : "3ds Max 리깅 → Unity 실시간 검증";
+      }
+
+      function renderClip() {
+        const cur = item.mediaGallery[activeIdx];
+        const isEn = modalLang === "en";
+        container.innerHTML = `
+          <div class="demo-wrap">
+            <div class="shader-media-slot">
+              <video src="${cur.src}" controls autoplay ${cur.loop ? "loop muted" : ""} playsinline></video>
+            </div>
+            <div class="demo-box">
+              <div class="demo-box-hdr">
+                <span id="galleryHdrTitle">${isEn ? `Media Breakdown (${item.mediaGallery.length} Clips)` : `리깅 검증 클립 선택 (${item.mediaGallery.length}종)`}</span>
+                <span class="demo-box-sub" id="galleryHdrSub">${isEn ? "3ds Max Rig → Unity Realtime" : "3ds Max 리깅 → Unity 실시간 검증"}</span>
+              </div>
+              <div class="shader-tab-row">
+                ${item.mediaGallery.map((m, i) => `
+                  <button type="button" class="dcc-btn ${i === activeIdx ? 'active' : ''}" data-gidx="${i}">${m.label}</button>`).join("")}
+              </div>
+              <div id="galleryCaption" style="font-size:12px; color:var(--text-sub); line-height:1.5; margin-top:2px;">${isEn ? cur.captionEn : cur.captionKo}</div>
+            </div>
+          </div>`;
+
+        const wrap = container.querySelector(".demo-wrap");
+        wrap.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-gidx]");
+          if (btn) {
+            const nextIdx = Number(btn.dataset.gidx);
+            if (nextIdx !== activeIdx) {
+              activeIdx = nextIdx;
+              renderClip();
+            }
+          }
+        });
+      }
+
+      activeGalleryCtx = { updateCaption: updateCaptionOnly };
+      renderClip();
+    }
 
     function mountShaderSpecModal(container, item, initialIdx = 0) {
       let activeIdx = initialIdx;
@@ -4224,6 +4308,9 @@
         if (hasShaderSpec && activeShaderSpecCtx && !item.video) {
           activeShaderSpecCtx.render();
         }
+        if (activeGalleryCtx) {
+          activeGalleryCtx.updateCaption();
+        }
       });
     }
 
@@ -4234,12 +4321,14 @@
       clearDemoTimer();
       activeModalProjectIdx = idx;
       activeShaderSpecCtx = null;
+      activeGalleryCtx = null;
 
-      // Pause MIDI BGM if opening video/YouTube so audio never overlaps
-      if (item.video || item.youtubeId) stopAllPlayback();
+      const hasGallery = Boolean(item.mediaGallery && item.mediaGallery.length);
+      // Pause MIDI BGM if opening video/YouTube/gallery so audio never overlaps
+      if (item.video || item.youtubeId || hasGallery) stopAllPlayback();
 
       const hasShaderSpec = Boolean(item.shaderPack && item.shaderPack.length);
-      const isRichModal = Boolean(item.demoType || hasShaderSpec);
+      const isRichModal = Boolean(item.demoType || hasShaderSpec || hasGallery);
       modalDialog.classList.toggle("is-demo", isRichModal);
       modalMedia.classList.toggle("is-demo-stage", isRichModal);
 
@@ -4249,6 +4338,8 @@
         mountRenewDemo(modalMedia);
       } else if (hasShaderSpec) {
         mountShaderSpecModal(modalMedia, item);
+      } else if (hasGallery) {
+        mountMediaGalleryModal(modalMedia, item);
       } else if (item.video) {
         modalMedia.innerHTML = `<video src="${item.video}" controls autoplay playsinline></video>`;
       } else if (item.youtubeId) {
