@@ -21,12 +21,12 @@
 
 ---
 
-## 2. 전체 미디어 준비 현황 (총 18개)
+## 2. 전체 미디어 준비 현황 (총 16개)
 
-- ✅ **연결 완료 (9개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4)
-- ⚡ **인터랙티브 데모 적용 (2개)**: `04_constraint_tool`, `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
+- ✅ **연결 완료 (10개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `04_constraint_tool` (전/후 비교 스샷 + 데모), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4)
+- ⚡ **인터랙티브 데모 적용 (1개)**: `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
-- ⬜ **미디어 준비 필요 (3개)**: `06`, `07`, `14`
+- ⬜ **미디어 준비 필요 (1개)**: `14_max_poiyomi_yeomtools`
 
 ---
 
@@ -57,12 +57,10 @@
 | ✅ | **Unity Realtime Shoulder & Armpit Rigging** | ✅ `assets/thumbs/03_shoulder_rig.jpg` *(반영 완료)* | ✅ `assets/videos/03_shoulder_rig_*.mp4` *(4종 클립 갤러리 반영 완료)* | Unity 실시간 변형·와이어프레임·보조본 4-탭 갤러리 완료 |
 | ✅ | **FBX Constraint Tool & Renew prefab Tool** | ✅ `assets/thumbs/04_constraint_tool.jpg` + `_compare.png` *(반영 완료)* | *(선택: 실제 Unity 녹화 영상 추가 가능)* | 실제 Unity 전/후 본 계층 비교 스샷 + 인터랙티브 데모 적용 완료 |
 
-### [Shader] (6개)
+### [Shader] (4개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
-| ⬜ | **OpenGL ES 3.0 Fake Depth Water Shader** | `assets/thumbs/06_fake_depth_water.gif` *(또는 `.png`)* | `assets/videos/06_fake_depth_water.mp4` | 해변 파도·Foam 경계 알파 텍스처 워터 5~10초 |
-| ⬜ | **Amplify Dissolve Particle Shader** | `assets/thumbs/07_dissolve_particle.gif` *(또는 `.png`)* | `assets/videos/07_dissolve_particle.mp4` | 아틀라스 + Custom Vertex Stream 파티클 디졸브 연출 |
-| 📋 | **Particle Dissolve VFX Series (4종)** | `assets/thumbs/08_shader_dissolve_pack.gif` *(또는 `.png`)* | `assets/videos/08_shader_dissolve_pack.mp4` | 검기(Slash Add/Apb)·Fresnel·RGB 디졸브 4종 시연 (5~15초) |
+| 📋 | **Particle Dissolve VFX Series (4종)** | `assets/thumbs/08_shader_dissolve_pack.gif` *(또는 `.png`)* | `assets/videos/08_shader_dissolve_pack.mp4` | 검기(Slash Add/Apb)·Fresnel·RGB 디졸브 4종 시연 (5-15초) |
 | 📋 | **이토이랩 실무 셰이더 — Ocean Water & Fresnel Glitch (3종)** | `assets/thumbs/09_shader_etoylab_pack.gif` *(또는 `.png`)* | `assets/videos/09_shader_etoylab_pack.mp4` | Ocean Water·Ripple 파문 + Fresnel Glitch 시연 |
 | 📋 | **2D/3D 액션 프로젝트 실무 셰이더 — 2-Sided Dissolve & Sprite Overlay (2종)** | `assets/thumbs/10_shader_action_pack.gif` *(또는 `.png`)* | `assets/videos/10_shader_action_pack.mp4` | 양면 컬러 불투명 디졸브 + 스프라이트 피격 플래시 시연 |
 | 📋 | **2D Impact Frame Shader (1종)** | `assets/thumbs/11_shader_impact_frame.gif` *(또는 `.png`)* | `assets/videos/11_shader_impact_frame.mp4` | 타격 순간 흑백 임팩트 프레임 발동 3~5초 |

@@ -2286,8 +2286,8 @@
                     <button class="skill-chip" data-filter="anim">Animation</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="rigging">Rigging</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="vfx">Unity Particle</button><span class="skill-sep">&gt;</span>
-                    <button class="skill-chip" data-filter="rigging">Unity Constraint + Rigging</button><span class="skill-sep">&gt;</span>
-                    <button class="skill-chip" data-filter="shader">SNE Shader</button><span class="skill-sep">&gt;</span>
+                    <button class="skill-chip" data-filter="rigging">Runtime Rigging</button><span class="skill-sep">&gt;</span>
+                    <button class="skill-chip" data-filter="shader">Shader Node</button><span class="skill-sep">&gt;</span>
                     <button class="skill-chip" data-filter="tools">Scripts (AI-Assisted)</button><span class="skill-sep">&gt;</span>
                     <span class="skill-chip is-inactive" title="연결된 게시물 준비 중">Unreal Sequencer</span>
                   </div>
@@ -2364,8 +2364,8 @@
               <div class="prop-row"><span class="prop-k">01 · Core</span><span class="prop-v">Animation</span></div>
               <div class="prop-row"><span class="prop-k">02 · Rig</span><span class="prop-v">3ds Max Rigging</span></div>
               <div class="prop-row"><span class="prop-k">03 · VFX</span><span class="prop-v">Unity Particle</span></div>
-              <div class="prop-row"><span class="prop-k">04 · Eng</span><span class="prop-v" title="Unity Constraint + Rigging">Unity Constraint + Rigging</span></div>
-              <div class="prop-row"><span class="prop-k">05 · SNE</span><span class="prop-v">Amplify Shader</span></div>
+              <div class="prop-row"><span class="prop-k">04 · Eng</span><span class="prop-v" title="Runtime Rigging">Runtime Rigging</span></div>
+              <div class="prop-row"><span class="prop-k">05 · Node</span><span class="prop-v">Shader Node</span></div>
               <div class="prop-row"><span class="prop-k">06 · Auto</span><span class="prop-v">Scripts (AI)</span></div>
               <div class="prop-row"><span class="prop-k">07 · UE</span><span class="prop-v">Unreal Sequencer</span></div>
             </div>
@@ -2537,10 +2537,19 @@
       }
     };
 
-    function renderToolBadges(tools) {
-      if (!tools || !tools.length) return "";
-      return tools
+    const TOOL_ORDER = ["max", "unity", "ps", "ae", "ai"];
+
+    function sortTools(tools) {
+      if (!tools || !tools.length) return [];
+      return [...new Set(tools)]
         .filter(k => TOOL_ICONS[k])
+        .sort((a, b) => TOOL_ORDER.indexOf(a) - TOOL_ORDER.indexOf(b));
+    }
+
+    function renderToolBadges(tools) {
+      const ordered = sortTools(tools);
+      if (!ordered.length) return "";
+      return ordered
         .map(k => `<span class="tool-icon-badge" title="${TOOL_ICONS[k].label}">${TOOL_ICONS[k].svg}</span>`)
         .join("");
     }
@@ -2725,96 +2734,67 @@
         blog: "https://yeomgun.tistory.com/7"
       },
       {
-        mediaId: "06_fake_depth_water",
-        title: "OpenGL ES 3.0 Fake Depth Water Shader",
-        categories: ["shader"],
-        nodeType: "ASE Water Shader",
-        summary: "모바일 OpenGL ES 3.0 제약 환경에서 해변 파도와 폼(Foam) 경계를 구현한 커스텀 워터 셰이더.",
-        issue: "프로젝트 타겟이 OpenGL ES 3.0이라 CameraDepth 텍스처를 사용할 수 없는 제약",
-        fix: "파도 경계 영역을 Alpha Texture로 설계한 Fake Depth 워터 셰이더 제작으로 우회 해결",
-        tags: ["Amplify Shader", "OpenGL ES 3.0", "Fake Depth", "Water Shader"],
-        tools: ["unity", "ps"],
-        youtubeId: "",
-        thumb: "",
-        github: "",
-        blog: ""
-      },
-      {
-        mediaId: "07_dissolve_particle",
-        title: "Amplify Dissolve Particle Shader",
-        categories: ["shader"],
-        nodeType: "Custom Vertex Stream",
-        summary: "아틀라스 텍스처 기반 최적화를 고려해 URP 및 Built-in 파이프라인에 모두 대응하도록 제작한 디졸브 파티클 셰이더.",
-        issue: "파티클 머티리얼 증가로 인한 드로우콜 부담과 셰이더 파라미터 개별 제어의 번거로움",
-        fix: "Custom Vertex Stream(Dissolve, Smoothness, U/V Size, HDR Color) + 아틀라스 텍스처로 최적화",
-        tags: ["Unity Particle", "Amplify Shader", "Custom Vertex Stream", "URP / Built-in"],
-        tools: ["unity", "ps", "ae"],
-        youtubeId: "",
-        thumb: "",
-        github: "",
-        blog: ""
-      },
-      {
         mediaId: "08_shader_dissolve_pack",
         title: "Particle Dissolve VFX Series (4종)",
         categories: ["shader"],
         nodeType: "ASE Particle Pack",
         shaderBadge: "ASE SHADER · 4종",
         shaderFlow: ["Custom Vertex Stream", "HDR Color", "4 Variants"],
-        summary: "파티클 검기(Slash), 프레넬, 알파블렌드·애디티브 이펙트에 범용으로 사용할 수 있는 4종 디졸브 셰이더 시리즈.",
-        overview: "파티클 검기(Slash), 프레넬, 알파블렌드·애디티브 이펙트에 범용으로 사용할 수 있도록 제작한 4종 디졸브 셰이더 시리즈입니다. 파티클 시스템의 Custom Vertex Stream으로 머티리얼 복제 없이 개별 파티클의 디졸브·스무스니스·UV 스케일 및 컬러 그래프(HDR 사용 가능) 제어가 가능합니다.",
-        issue: "이펙트마다 블렌드 모드(Additive/AlphaBlend), 양면 렌더링, UV Clamp/Repeat, Fresnel 조합이 달라 셰이더와 머티리얼이 무분별하게 증가하고 드로우콜 부담이 커지는 문제가 있었습니다.",
-        fix: "Slash(Add/AlphaBlend)·Fresnel Add·RGB AlphaBlend 4종 모듈화 및 Custom Vertex Stream 제어 통합",
+        summary: "검기(Slash Add/AlphaBlend), 프레넬, RGB 알파블렌드 파티클에 범용으로 쓰는 4종 디졸브 셰이더 시리즈.",
+        overview: "파티클 검기(Slash), 프레넬, 알파블렌드·애디티브 이펙트에 범용으로 사용할 수 있도록 Amplify Shader Editor로 제작한 4종 디졸브 셰이더 시리즈입니다. 파티클 시스템의 Custom Vertex Stream으로 머티리얼 복제 없이 개별 파티클의 디졸브·스무스니스·UV 스케일 및 HDR 컬러를 제어할 수 있습니다.",
+        issue: "이펙트마다 블렌드 모드(Additive/AlphaBlend), 양면 렌더링, UV Clamp/Repeat, Fresnel 조합이 달라 셰이더와 머티리얼이 불필요하게 늘어나고 관리가 번거로웠습니다.",
+        fix: "",
         keyPoints: [
-          "<strong>4종 용도별 모듈화</strong>: Slash(Add/AlphaBlend) · Fresnel Add · RGB AlphaBlend(Emissive/Mask Invert) 세트로 범용 파티클 VFX 대응",
-          "<strong>Custom Vertex Stream 제어</strong>: 머티리얼 복제 없이 개별 파티클의 디졸브·스무스니스·UV 스케일·HDR 컬러 그래프를 실시간 제어",
-          "<strong>UV Wrap 전환</strong>: TEX_WRAPMODE_ON 토글로 검기·트레일 텍스처의 Clamp / Repeat 전환 지원"
+          "<strong>4종 용도별 모듈화</strong>: 검기용 Slash 2종(Add / AlphaBlend), 에너지·쉴드용 Fresnel Add, 발광·알파컷오프 지원 RGB AlphaBlend 4종으로 범용 파티클 이펙트를 통합 대응합니다.",
+          "<strong>Custom Vertex Stream 실시간 제어</strong>: _customvertex_on 토글 활성화 시 파티클 시스템의 Custom Data에서 디졸브 진행도, 경계 부드러움(Smoothness), UV 스케일, HDR 컬러를 머티리얼 복제 없이 개별 제어합니다.",
+          "<strong>UV Wrap 전환 &amp; GPU Instancing</strong>: Slash 2종은 TEX_WRAPMODE_ON으로 Clamp / Repeat 전환을 지원하며, 3종(Slash·Fresnel) 모두 multi_compile_instancing과 ZWrite Off로 파티클 렌더링에 맞춰 구성했습니다.",
+          "<strong>파티클 알파 컷오프 (RGB AlphaBlend)</strong>: 파티클 Vertex Color Alpha를 [-0.6, 0.6] 범위로 매핑해 _Cutoff 기준 알파 컷오프를 처리하고, 마스크 반전(_MaskTexInvent)과 자체 발광(_EmissiveTexture)을 함께 지원합니다."
         ],
         shaderPack: [
           {
             label: "Slash Add",
             file: "fx_particle_dissolve_slash_add.shader",
             shaderName: "_TA_shader/fx_dissolve_slash_add",
-            pipeline: "Built-in (ASE)",
-            blend: "SrcAlpha One (Additive)",
+            pipeline: "Unlit Transparent (SM 3.0 · Instancing)",
+            blend: "SrcAlpha One (Additive · ZWrite Off)",
             cull: "Cull Off (양면)",
-            summary: "검기·궤적 이펙트용 Additive 디졸브 셰이더. Custom Vertex Stream과 UV Wrap(Clamp/Repeat) 전환을 지원합니다.",
+            summary: "검기·궤적 이펙트용 Additive 디졸브 셰이더. smoothstep 기반 마스크 디졸브, Custom Vertex Stream, Clamp/Repeat UV 전환을 지원합니다.",
             props: [
-              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_customvertex_on", "Toggle", "커스텀 버텍스 스트림 사용 전환"],
               ["_MainTex_color", "Color (HDR)", "메인 텍스처 HDR 컬러"],
-              ["_MainTex / _MaskTex", "2D Texture", "메인 텍스처 및 디졸브 마스크"],
-              ["Tex_WrapMode", "Toggle", "T=Clamp / F=Repeat UV 랩 모드"],
+              ["_MainTex / _MaskTex", "2D Texture", "메인 텍스처 및 디졸브 마스크 (1 - R채널)"],
+              ["Tex_WrapMode", "Toggle", "T=Clamp / F=Repeat UV 랩 모드 전환"],
               ["_U_size / _V_size", "Range (-5 ~ 10)", "UV 스케일 제어"],
-              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 경계 부드러움"]
+              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 smoothstep 경계 부드러움"]
             ]
           },
           {
             label: "Slash AlphaBlend",
             file: "fx_particle_dissolve_slash_apb.shader",
             shaderName: "_TA_shader/fx_dissolve_slash_apb",
-            pipeline: "Built-in (ASE)",
-            blend: "SrcAlpha OneMinusSrcAlpha",
+            pipeline: "Unlit Transparent (SM 3.0 · Instancing)",
+            blend: "SrcAlpha OneMinusSrcAlpha (ZWrite Off)",
             cull: "Cull Off (양면)",
-            summary: "연기·묵직한 궤적 등 AlphaBlend 기반 검기·슬래시 디졸브 셰이더. Slash Add와 동일 파라미터 규격을 공유합니다.",
+            summary: "연기·불투명감 있는 궤적에 쓰는 AlphaBlend 기반 검기 디졸브 셰이더. Slash Add와 동일한 파라미터 규격으로 머티리얼 전환이 간편합니다.",
             props: [
-              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_customvertex_on", "Toggle", "커스텀 버텍스 스트림 사용 전환"],
               ["_MainTex_color", "Color (HDR)", "메인 텍스처 HDR 컬러"],
-              ["_MainTex / _MaskTex", "2D Texture", "메인 텍스처 및 디졸브 마스크"],
-              ["Tex_WrapMode", "Toggle", "T=Clamp / F=Repeat UV 랩 모드"],
+              ["_MainTex / _MaskTex", "2D Texture", "메인 텍스처 및 디졸브 마스크 (1 - R채널)"],
+              ["Tex_WrapMode", "Toggle", "T=Clamp / F=Repeat UV 랩 모드 전환"],
               ["_U_size / _V_size", "Range (-5 ~ 10)", "UV 스케일 제어"],
-              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 경계 부드러움"]
+              ["_Dissolve_value / _Smoothness_value", "Range (0 ~ 1)", "디졸브 진행도 및 smoothstep 경계 부드러움"]
             ]
           },
           {
             label: "Fresnel Add",
             file: "fx_particle_dissolve_fresner_add.shader",
             shaderName: "_TA_shader/fx_dissolve_fresnel_add",
-            pipeline: "Built-in (ASE)",
-            blend: "SrcAlpha One (Additive)",
+            pipeline: "Unlit Additive (SM 3.0 · Instancing)",
+            blend: "SrcAlpha One (Additive · ZWrite Off)",
             cull: "Cull Back",
             summary: "에너지 쉴드·오라·메시 파티클용 프레넬 외곽광 + 마스크 디졸브 Additive 셰이더입니다.",
             props: [
-              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_customvertex_on", "Toggle", "커스텀 버텍스 스트림 사용 전환"],
               ["_fresnelcolor", "Color (HDR)", "프레넬 외곽광 HDR 컬러"],
               ["_fresnelScale / _fresnelPower", "Float", "프레넬 강도 및 외곽 감쇠 지수"],
               ["_MaskTex", "2D Texture", "디졸브 마스크 텍스처"],
@@ -2825,12 +2805,12 @@
             label: "RGB AlphaBlend",
             file: "fx_particle_dissolve_rgb_apb.shader",
             shaderName: "_TA_shader/fx_particle_dissolve_rgb_apb",
-            pipeline: "Built-in (ASE)",
+            pipeline: "Surface Unlit Transparent (SM 3.0)",
             blend: "SrcAlpha OneMinusSrcAlpha",
             cull: "Cull Back",
-            summary: "알파 컷오프·마스크 반전·Emissive 발광을 조합한 범용 AlphaBlend 파티클 디졸브 셰이더입니다.",
+            summary: "파티클 Vertex Alpha 연동 알파 컷오프(_Cutoff), 마스크 반전(_MaskTexInvent), Emissive 발광을 조합한 AlphaBlend 디졸브 셰이더입니다.",
             props: [
-              ["_Cutoff", "Float (0.5)", "Mask Clip Value (알파 컷오프 기준)"],
+              ["_Cutoff", "Float (0.5)", "Mask Clip Value (Vertex Alpha 연동 컷오프 기준)"],
               ["_main_tex / _noise_tex", "2D Texture", "메인 텍스처 및 노이즈 마스크"],
               ["_MaskTexInvent", "Toggle", "마스크 텍스처 반전 토글"],
               ["_EmissiveVal / _EmissionColor", "Range / Color", "자체 발광 강도 및 발광 컬러"],
@@ -2843,7 +2823,7 @@
         youtubeId: "",
         thumb: "",
         github: "https://github.com/ta-yeom/ta-scripts/tree/main/Shader/Unity3D",
-        blog: ""
+        blog: "https://dirand.tistory.com/39"
       },
       {
         mediaId: "09_shader_etoylab_pack",
@@ -2851,71 +2831,72 @@
         categories: ["shader"],
         nodeType: "eTOYLab VFX Shaders",
         shaderBadge: "ASE SHADER · 3종",
-        shaderFlow: ["eTOYLab", "Ocean + Ripple", "Fresnel Glitch"],
-        summary: "이토이랩 실무 프로젝트에서 제작한 배경 워터 2종(Ocean Water, Ripple 변형)과 메시 홀로그램/글리치 이펙트 셰이더.",
-        overview: "이토이랩 실무 프로젝트에서 제작한 배경 워터 2종(Ocean Water, Ripple 변형)과 메시 홀로그램/글리치 이펙트 셰이더입니다. 모바일·저사양 제약에 대응하는 파도·파문 버텍스 변형 및 노이즈 기반 글리치 연출을 셰이더 단에서 경량 구현했습니다.",
-        issue: "해수면 파도·파문(Ripple)과 사이버/홀로그램 글리치 연출을 애니메이션이나 다수 이펙트로 처리할 경우 리소스 비용과 모바일 부하가 급증하는 문제가 있었습니다.",
-        fix: "Ocean Water/Ripple 버텍스 변형·Fake Depth와 단일 패스 Fresnel Glitch 셰이더로 경량화",
+        shaderFlow: ["Ocean Depth", "Mobile Alpha Ripple", "3-Axis Glitch"],
+        summary: "이토이랩 실무에서 제작한 바다 셰이더 2종(CameraDepth / 모바일 OpenGL ES 3.0 알파 경계 + 동심원 파문)과 3축 버텍스 글리치 셰이더.",
+        overview: "이토이랩 실무 프로젝트에서 연출용으로 제작한 바다 셰이더 2종(fx_Ocean_Water, fx_Ocean_Water_Ripple)과 메시 홀로그램/글리치 셰이더(fx_mesh_glitch)입니다. PC/연출용 CameraDepth 바다 셰이더에서 출발해, 모바일 OpenGL ES 3.0에서 CameraDepth를 쓸 수 없는 제약에 맞춰 지형 Top View 기반 알파 텍스처 경계와 동심원 파문(Ripple) 버전으로 확장 제작했습니다.",
+        issue: "처음에는 CameraDepth로 수심과 해안선 거품을 표현했으나, 모바일 빌드(OpenGL ES 3.0) 환경에서 CameraDepth를 사용할 수 없는 문제가 발생했습니다. 또한 사이버·홀로그램 글리치를 애니메이션으로 처리하지 않고 셰이더 단에서 가볍게 구현할 필요가 있었습니다.",
+        fix: "",
         keyPoints: [
-          "<strong>Ocean Water &amp; Ripple 2종</strong>: 2중 노멀 스크롤·굴절·Edge Foam에 더해 지정 UV 중심(_RippleU/Vcenter) 파문 버텍스 변형 및 Alpha Texture 기반 Fake Depth 지원",
-          "<strong>Fresnel Glitch</strong>: 오브젝트 X/Y축 노이즈 기반 버텍스 글리치 이동 + HDR Fresnel 외곽광 + Dissolve 소멸 연출을 단일 패스로 통합",
-          "<strong>아티스트 친화적 파라미터</strong>: Custom Vertex Stream 및 파동 반경·밀도·주파수를 인스펙터에서 즉시 튜닝 가능"
+          "<strong>연출용 바다 (fx_Ocean_Water)</strong>: WorldSpace XZ 좌표 기반 Simplex 2D Noise 2중 파도 버텍스(_WaveHeight), 2중 노멀 스크롤, GrabPass 굴절, CameraDepth 기반 수심 색상(_Depth)·해안선 거품(_EdgeDistance)·경계 알파(_EdgeAlphaDistance)를 구현했습니다.",
+          "<strong>모바일 OpenGL ES 3.0 바다 + 파문 (fx_Ocean_Water_Ripple)</strong>: CameraDepth 없이 물과 해변 경계를 자연스럽게 빼기 위해 지형을 Top View 등고선처럼 찍어 변환한 알파 텍스처(_Alpha_texture)로 경계 투명도와 애니메이션을 구현했고, 지정 UV 중심(_RippleU/Vcenter)에서 sin() 동심원 파문이 퍼지는 버텍스 변형을 추가했습니다.",
+          "<strong>3축 버텍스 글리치 (fx_mesh_glitch)</strong>: 기본 Fresnel 외곽광에 오브젝트 X · Y · Z 3축 각각의 최소/최대 이동량과 시간 속도(_Glitch_X/Y/Z_val) 및 Voronoi 노이즈 기반 버텍스 글리치와 마스크 디졸브를 결합했습니다."
         ],
         shaderPack: [
           {
             label: "Ocean Water",
             file: "fx_Ocean_Water.shader",
             shaderName: "_TA_shader/Ocean_Water",
-            pipeline: "Built-in Surface (ASE)",
-            blend: "Transparent / Surface",
+            pipeline: "Surface Transparent + GrabPass (SM 3.5)",
+            blend: "Alpha:Fade (CameraDepth 기반)",
             cull: "Cull Off",
-            summary: "파도 버텍스 움직임, 노멀 스크롤, 해안선 Edge Foam, 굴절(Refract) 및 수심 색상을 표현하는 배경 오션 워터 셰이더입니다.",
+            summary: "Simplex Noise 2중 파도 버텍스, WorldSpace 2중 노멀 스크롤, GrabPass 굴절, CameraDepth 수심 색상 및 해안선 거품·경계 알파를 구현한 연출용 바다 셰이더입니다.",
             props: [
-              ["_WaveStretch / _WaveTile / _WaveSpeed / _WaveHeight", "Vector / Float", "파도 방향·타일·속도·높이 제어"],
-              ["_WaterColour / _TopColour", "Color", "수심 및 표면 워터 컬러"],
-              ["_EdgeDistance / _EdgePower / _EdgeFoamTile", "Float / Range", "해안선 거품(Foam) 범위 및 강도"],
-              ["_NormalMap / _NormalSpeed / _NormalStrength", "2D / Float / Range", "수면 노멀 스크롤 및 굴곡 강도"],
-              ["_SeaFoam / _RefractAmount / _Depth", "2D / Float", "수면 포말·굴절량·수심 감쇠"]
+              ["_WaveStretch / _WaveTile / _WaveSpeed / _WaveHeight", "Vector / Float", "Simplex Noise 2중 파도 방향·타일·속도·버텍스 높이"],
+              ["_WaterColour / _TopColour / _Depth", "Color / Float", "CameraDepth 기반 수심·표면 워터 컬러 전환"],
+              ["_EdgeDistance / _EdgePower / _EdgeFoamTile / _EdgeAlphaDistance", "Float / Range", "CameraDepth 기반 해안선 거품(Foam) 및 경계 투명도"],
+              ["_NormalMap / _NormalSpeed / _NormalTile / _NormalStrength", "2D / Float / Range", "WorldSpace 2중 노멀 스크롤 및 굴곡 강도"],
+              ["_SeaFoam / _RefractAmount / _Smoothness", "2D / Float / Range", "수면 포말·GrabPass 굴절량·표면 매끄러움"]
             ]
           },
           {
-            label: "Ocean Water Ripple",
+            label: "Ocean Water Ripple (Mobile)",
             file: "fx_Ocean_Water_Ripple.shader",
             shaderName: "_TA_shader/Ocean_Water_Ripple",
-            pipeline: "Built-in Surface (ASE)",
-            blend: "Transparent / Surface",
+            pipeline: "Surface Transparent + GrabPass (SM 3.0)",
+            blend: "Alpha:Fade (_Alpha_texture 경계)",
             cull: "Cull Off",
-            summary: "Ocean Water 기반에 지정 좌표 중심 동심원 파문(Ripple) 버텍스 변형과 Alpha Texture 기반 Fake Depth를 확장한 버전입니다.",
+            summary: "모바일 OpenGL ES 3.0 대응 버전. Top View 지형 알파 텍스처(_Alpha_texture)로 물·해변 경계 투명도와 애니메이션을 처리하고, 지정 UV 중심의 동심원 파문(Ripple) 버텍스 변형을 추가했습니다.",
             props: [
+              ["_Alpha_texture", "2D Texture", "Top View 지형 등고선 기반 해변 경계 알파 텍스처"],
               ["_RippleUcenter / _RippleVcenter", "Float", "동심원 파문(Ripple) 발생 UV 중심 좌표"],
-              ["_RippleDensity / _RippleFrequency / _RippleAmplitude", "Float", "파문 밀도·주파수·진폭 제어"],
-              ["_RippleEffectRadius / _RippleEdgeBlend", "Range", "파문 영향 반경 및 경계 블렌드"],
-              ["_Alpha_texture", "2D Texture", "Fake Depth 해안선 경계용 알파 텍스처"],
-              ["_WaveStretch / _NormalMap / _SeaFoam", "Vector / 2D", "기본 오션 파도·노멀·포말 파라미터"]
+              ["_RippleDensity / _RippleFrequency / _RippleAmplitude", "Float", "sin() 동심원 파문 밀도·주파수·진폭"],
+              ["_RippleEffectRadius / _RippleEdgeBlend", "Range", "파문 영향 반경 및 외곽 부드러운 감쇠"],
+              ["_WaveStretch / _NormalMap / _SeaFoam / _RefractAmount", "Vector / 2D / Float", "표면 파도 패턴·2중 노멀·포말·굴절 파라미터"]
             ]
           },
           {
             label: "Fresnel Glitch",
             file: "fx_mesh_glitch.shader",
             shaderName: "_TA_shader/fresnel_glitch",
-            pipeline: "Built-in Unlit (ASE)",
-            blend: "Blend One One (Additive)",
+            pipeline: "Unlit Additive (SM 3.0 · Instancing)",
+            blend: "Blend One One (Additive · ZWrite Off)",
             cull: "Cull Off",
-            summary: "오브젝트 로컬 축 노이즈 기반 버텍스 글리치 이동과 HDR Fresnel 외곽광·Dissolve를 결합한 홀로그램/글리치 셰이더입니다.",
+            summary: "Fresnel 외곽광에 오브젝트 X · Y · Z 3축 버텍스 글리치 이동(_Glitch_X/Y/Z_val), Voronoi 노이즈, Custom Vertex Stream 및 마스크 디졸브를 결합한 글리치 셰이더입니다.",
             props: [
-              ["_customvertex_on", "Toggle", "Custom Vertex Stream 사용 전환"],
+              ["_customvertex_on", "Toggle", "커스텀 버텍스 스트림 사용 전환"],
               ["_fresnelcolor1 / _fresnelScale1 / _fresnelPower1", "HDR Color / Float", "프레넬 외곽광 컬러·강도·감쇠"],
-              ["_noise_val", "Float", "노이즈 기반 버텍스 글리치(X/Y축 이동) 강도"],
+              ["_Glitch_X_val / _Glitch_Y_val / _Glitch_Z_val", "Vector3", "X/Y/Z 3축 버텍스 글리치 (X=최소, Y=최대, Z=글리치 속도)"],
+              ["_Tiling_x_y / _noise_val", "Vector / Float", "버텍스 노이즈 타일링 및 강도"],
               ["_MaskTex / _Dissolve_value / _Smoothness_value", "2D / Range", "마스크 기반 홀로그램 소멸(Dissolve)"]
             ]
           }
         ],
-        tags: ["eTOYLab", "Ocean Water", "Vertex Ripple", "Fresnel Glitch"],
+        tags: ["eTOYLab", "Ocean Water", "OpenGL ES 3.0", "Vertex Ripple", "3-Axis Glitch"],
         tools: ["unity", "ps"],
         youtubeId: "",
         thumb: "",
         github: "https://github.com/ta-yeom/ta-scripts/tree/main/Shader/Unity3D",
-        blog: ""
+        blog: "https://dirand.tistory.com/39"
       },
       {
         mediaId: "10_shader_action_pack",
@@ -2924,45 +2905,45 @@
         nodeType: "Action VFX & Sprite",
         shaderBadge: "ASE SHADER · 2종",
         shaderFlow: ["2-Pass Front/Back", "Dual UV Scroll", "Sprite Hit Flash"],
-        summary: "액션 프로젝트 실무에서 제작·운용한 2-Pass 양면 컬러 불투명 디졸브 셰이더와 피격 플래시용 커스텀 스프라이트 셰이더.",
-        overview: "액션 프로젝트 실무에서 제작·운용한 2-Pass 양면 컬러 불투명 디졸브 셰이더와 피격 플래시·상태이상 연출용 커스텀 스프라이트 셰이더입니다. 앞/뒷면이 동시에 보이는 회전형 메시 이펙트와 2D 캐릭터 피격 피드백을 저비용으로 처리합니다.",
-        issue: "회전하는 토네이도·망토형 메시 이펙트에서 앞면과 뒷면의 명암·색상 구분이 안 되어 입체감이 떨어졌고, 기본 Unity Sprite 셰이더는 단색 피격 플래시(흰색/붉은색 덮어쓰기) 표현에 한계가 있었습니다.",
-        fix: "2-Pass Cull Back/Front 독립 HDR 컬러 디졸브와 _OverlayColor 기반 스프라이트 플래시 셰이더 제작",
+        summary: "2-Pass 양면 컬러 불투명 디졸브 셰이더(fx_2side_dissolve_opaque)와 피격 플래시용 스프라이트 오버레이 셰이더(Sprite_default).",
+        overview: "액션 프로젝트 실무에서 제작·운용한 2-Pass 양면 컬러 불투명 디졸브 셰이더(fx_2side_dissolve_opaque)와 피격 플래시·상태이상 연출용 커스텀 스프라이트 셰이더(Sprite_default)입니다. 앞/뒷면이 동시에 드러나는 회전형 메시 이펙트와 2D 캐릭터 피격 피드백을 저비용으로 처리합니다.",
+        issue: "회전하는 토네이도·망토형 메시 이펙트에서 앞면과 뒷면 색상이 같으면 입체감이 떨어졌고, Unity 기본 Sprite 셰이더는 단색 피격 플래시(흰색·붉은색 덮어쓰기) 연출에 한계가 있었습니다.",
+        fix: "",
         keyPoints: [
-          "<strong>2-Pass 양면 컬러 분리 (fx_2side_dissolve_opaque)</strong>: 1차 Pass(Cull Back · _Front_Color)와 2차 Pass(Cull Front · _Back_Color)로 앞·뒷면 HDR 색상을 독립 제어하고 Main/Mask UV를 별도 속도로 스크롤",
-          "<strong>스프라이트 오버레이 (Sprite_Default)</strong>: Unity 표준 Premultiplied Alpha·PixelSnap·External Alpha 구조를 유지하면서 _OverlayColor 블렌드로 피격 플래시·빙결·버프 색상을 즉시 연출"
+          "<strong>2-Pass 양면 컬러 분리 (fx_2side_dissolve_opaque)</strong>: TransparentCutout(ZWrite On · Blend Off) 2-Pass 구조로 Pass 1(Cull Back · _Front_Color)과 Pass 2(Cull Front · _Back_Color)에 서로 다른 HDR 색상을 지정하고, Main / Mask UV 스크롤을 독립 제어합니다.",
+          "<strong>스프라이트 오버레이 (Sprite_default)</strong>: Unity 표준 Premultiplied Alpha(Blend One OneMinusSrcAlpha), PixelSnap, External Alpha 규격을 그대로 유지하면서 _OverlayColor.a 비율로 단색 덮어쓰기(lerp)를 추가해 피격 플래시·빙결·버프 색상을 즉시 연출합니다."
         ],
         shaderPack: [
           {
             label: "2-Sided Opaque Dissolve",
             file: "fx_2side_dissolve_opaque.shader",
             shaderName: "_TA_shader/Test_hurricain",
-            pipeline: "Built-in 2-Pass Opaque (ASE)",
-            blend: "Blend Off (Opaque Cutout)",
+            pipeline: "2-Pass TransparentCutout (SM 3.0)",
+            blend: "Blend Off (ZWrite On · clip Cutout)",
             cull: "Pass 1: Cull Back / Pass 2: Cull Front",
-            summary: "앞면과 뒷면에 서로 다른 HDR 컬러를 지정하고, Main 텍스처와 Mask 텍스처의 UV 스크롤을 독립 제어하는 양면 불투명 디졸브 셰이더입니다.",
+            summary: "앞면(_Front_Color)과 뒷면(_Back_Color)에 서로 다른 HDR 컬러를 적용하고, Main / Mask 텍스처의 U·V 스크롤 속도와 디졸브 컷오프(_range)를 독립 제어하는 양면 불투명 디졸브 셰이더입니다.",
             props: [
-              ["_Front_Color / _Back_Color", "Color (HDR)", "앞면(Cull Back) · 뒷면(Cull Front) 독립 HDR 컬러"],
+              ["_Front_Color / _Back_Color", "Color (HDR)", "Pass 1 앞면(Cull Back) · Pass 2 뒷면(Cull Front) 독립 HDR 컬러"],
               ["_MainTex / _MainTex_Tiling_Offset", "2D / Vector", "메인 텍스처 및 타일링·오프셋"],
-              ["_Main_U_Speed / _Main_V_Speed", "Float", "메인 텍스처 독립 UV 스크롤 속도"],
-              ["_MaskTex / _Mask_U_Speed / _Mask_V_Speed", "2D / Float", "디졸브 마스크 텍스처 및 독립 스크롤 속도"],
-              ["_Dissolve_value / _Smoothness_value / _range", "Range (0 ~ 1)", "디졸브 진행도·부드러움·범위"]
+              ["_Main_U_Speed / _Main_V_Speed", "Float", "메인 텍스처 독립 U/V 스크롤 속도"],
+              ["_MaskTex / _Mask_U_Speed / _Mask_V_Speed", "2D / Float", "디졸브 마스크 텍스처 및 독립 U/V 스크롤 속도"],
+              ["_Dissolve_value / _Smoothness_value / _range", "Range (0 ~ 1)", "smoothstep 디졸브 진행도·부드러움·clip 컷오프 범위"]
             ]
           },
           {
             label: "Sprite Default + Overlay",
             file: "Sprite_default.shader",
             shaderName: "_TA_shader/Sprite_Default",
-            pipeline: "Built-in Sprite (ASE)",
-            blend: "Blend One OneMinusSrcAlpha",
+            pipeline: "Unity Sprite Cutout (SM 3.5)",
+            blend: "Blend One OneMinusSrcAlpha (ZWrite Off)",
             cull: "Cull Off",
-            summary: "Unity 기본 Sprite 셰이더 규격(Premultiplied Alpha, PixelSnap, External Alpha)에 단색 오버레이 컬러(_OverlayColor)를 추가해 피격/상태이상 연출을 지원합니다.",
+            summary: "Unity 기본 Sprite 셰이더(Premultiplied Alpha, PixelSnap, ETC1 External Alpha)에 _OverlayColor 알파 보간(lerp)을 추가해 피격 플래시·상태이상 연출을 지원합니다.",
             props: [
-              ["_MainTex", "2D (PerRendererData)", "스프라이트 메인 텍스처"],
+              ["_MainTex", "2D (PerRendererData)", "스프라이트 메인 텍스처 (Sprite Atlas 지원)"],
               ["_Color", "Color", "스프라이트 기본 Tint 컬러"],
-              ["_OverlayColor", "Color", "피격 플래시·상태이상 덮어쓰기 오버레이 컬러"],
-              ["PixelSnap", "MaterialToggle", "픽셀 정렬(Pixel Snap) 토글"],
-              ["_AlphaTex", "2D (PerRendererData)", "외부 알파 분리 텍스처 지원"]
+              ["_OverlayColor", "Color", "알파(a) 비율로 단색 덮어쓰는 피격·상태이상 오버레이 컬러"],
+              ["PixelSnap", "MaterialToggle", "픽셀 정렬(PIXELSNAP_ON) 토글"],
+              ["_AlphaTex", "2D (PerRendererData)", "외부 알파 분리 텍스처(ETC1_EXTERNAL_ALPHA) 지원"]
             ]
           }
         ],
@@ -2980,28 +2961,28 @@
         nodeType: "2D Post-Process ASE",
         shaderBadge: "ASE SHADER · 1종",
         shaderFlow: ["Procedural Noise", "Line Scale", "B&W Balance"],
-        summary: "강력한 타격·필살기 순간에 화면을 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더.",
-        overview: "강력한 타격·필살기 순간에 화면을 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더입니다. 노이즈 스케일·집중선 밀도·흑백 밸런스 조절만으로 텍스처 없이 강렬한 타격감을 연출합니다.",
+        summary: "타격·필살기 순간에 텍스처 없이 프로시저럴 노이즈와 방사형 집중선으로 고대비 흑백 임팩트 프레임을 생성하는 셰이더.",
+        overview: "강력한 타격·필살기 순간에 화면을 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더(pp_Impactframe_ASE)입니다. 텍스처 없이 프로시저럴 노이즈와 라인 노이즈의 차이 블렌딩으로 선명한 타격감을 연출합니다.",
         issue: "필살기나 크리티컬 히트 순간의 흑백 임팩트 프레임을 시퀀스 이미지로 제작하면 해상도별 리소스 용량이 커지고, 타격 강도에 따른 밀도·속도 실시간 변주가 어려웠습니다.",
-        fix: "프로시저럴 노이즈·라인 노이즈 스케일과 흑백 밸런스 파라미터로 텍스처 없는 임팩트 프레임 구현",
+        fix: "",
         keyPoints: [
-          "<strong>프로시저럴 집중선 &amp; 노이즈</strong>: _NoiseScale·_LineNoiseScale·_WaveSpeed 조합으로 텍스처 리소스 없이 실시간 임팩트 프레임 생성",
-          "<strong>즉시 컬러 커스터마이징</strong>: _ColorBlack·_ColorWhite·_Black_Whitebalance로 흑백 반전이나 크리티컬 컬러 연출까지 머티리얼 파라미터만으로 전환"
+          "<strong>프로시저럴 집중선 &amp; 노이즈</strong>: _NoiseScale, _LineNoiseScale, _WaveSpeed 조합과 차이 블렌딩(abs diff)으로 텍스처 리소스 없이 실시간 임팩트 프레임을 생성합니다.",
+          "<strong>즉시 컬러 커스터마이징</strong>: _ColorBlack, _ColorWhite, _Black_Whitebalance 파라미터만으로 흑백 반전이나 크리티컬 강조 컬러까지 바로 전환할 수 있습니다."
         ],
         shaderPack: [
           {
             label: "ImpactFrame 2D",
             file: "pp_Impactframe_ASE.shader",
             shaderName: "_TA_shader/ImpactFrame_2D[ASE]",
-            pipeline: "Built-in Unlit / Screen (ASE)",
-            blend: "Blend Off",
+            pipeline: "Unlit Opaque (SM 3.5 · Instancing)",
+            blend: "Blend Off (ZWrite On)",
             cull: "Cull Back",
-            summary: "타격 순간의 고대비 흑백 임팩트 프레임을 프로시저럴 노이즈와 라인 노이즈로 생성하는 2D 포스트프로세스/오버레이 셰이더입니다.",
+            summary: "타격 순간의 고대비 흑백 임팩트 프레임을 프로시저럴 노이즈와 방사형 라인 노이즈로 생성하는 2D 포스트프로세스/오버레이 셰이더입니다.",
             props: [
               ["_NoiseScale", "Float (100)", "기본 프로시저럴 노이즈 스케일"],
               ["_LineNoiseScale", "Float (10)", "방사형 집중선(Line Noise) 밀도 스케일"],
               ["_WaveSpeed", "Float (1)", "임팩트 프레임 웨이브 변화 속도"],
-              ["_ColorBlack / _ColorWhite", "Color", "어두운 영역 / 밝은 영역 커스텀 컬러"],
+              ["_ColorBlack / _ColorWhite", "Color", "어두운 영역 / 밝은 영역 커스텀 보간 컬러"],
               ["_Black_Whitebalance", "Range (0 ~ 1)", "흑백 대비 임계값(밸런스) 조절"]
             ]
           }
@@ -3124,55 +3105,44 @@
           "<strong>Missing-Bone Check &amp; Auto Prefab Save</strong>: Saves the finished result directly as a .prefab and reports any missing bones in a popup dialog. When the FBX is later updated, its companion RenewPrefab tool migrates all materials, Magica Cloth, colliders, and constraints onto the new FBX."
         ]
       },
-      "06_fake_depth_water": {
-        title: "OpenGL ES 3.0 Fake Depth Water Shader",
-        overview: "Custom mobile water shader implementing shoreline waves and foam boundaries under OpenGL ES 3.0 hardware constraints.",
-        issue: "CameraDepth texture was unavailable because the project targeted OpenGL ES 3.0 mobile devices.",
-        fix: "Solved the limitation by designing a Fake Depth water shader driven by an Alpha Texture shoreline mask."
-      },
-      "07_dissolve_particle": {
-        title: "Amplify Dissolve Particle Shader",
-        overview: "Atlas-texture-optimized dissolve particle shader built for both URP and Built-in render pipelines.",
-        issue: "Draw-call overhead from multiplying particle materials and tedious per-material parameter management.",
-        fix: "Optimized with Custom Vertex Streams (Dissolve, Smoothness, U/V Size, HDR Color) combined with atlas textures."
-      },
       "08_shader_dissolve_pack": {
         title: "Particle Dissolve VFX Series (4 Shaders)",
-        overview: "A versatile 4-shader dissolve series built for particle sword slashes, Fresnel auras, and AlphaBlend/Additive effects. Uses Unity Particle System Custom Vertex Streams to control per-particle dissolve, smoothness, UV scale, and HDR color gradients without duplicating materials.",
-        issue: "Varying combinations of blend modes (Additive/AlphaBlend), two-sided rendering, UV Clamp/Repeat, and Fresnel caused shader/material proliferation and heavy draw-call overhead.",
+        overview: "A 4-shader particle dissolve series built with Amplify Shader Editor for sword slashes, Fresnel auras, and AlphaBlend/Additive effects. Uses Particle System Custom Vertex Streams to drive per-particle dissolve, smoothness, UV scale, and HDR color without duplicating materials.",
+        issue: "Varying combinations of blend modes (Additive/AlphaBlend), two-sided rendering, UV Clamp/Repeat, and Fresnel caused shader and material proliferation across VFX assets.",
         keyPoints: [
-          "<strong>4 Modular Variants</strong>: Covers general particle VFX with Slash (Add / AlphaBlend), Fresnel Add, and RGB AlphaBlend (Emissive / Mask Invert).",
-          "<strong>Custom Vertex Stream Control</strong>: Drives dissolve, smoothness, UV scale, and HDR color graphs per particle in real time without duplicating materials.",
-          "<strong>UV Wrap Switching</strong>: Supports Clamp / Repeat UV switching for slash and trail textures via the TEX_WRAPMODE_ON toggle."
+          "<strong>4 Modular Variants</strong>: Covers common particle VFX with Slash (Add / AlphaBlend), Fresnel Add, and RGB AlphaBlend (alpha cutoff + emissive).",
+          "<strong>Custom Vertex Stream Control</strong>: Enabling _customvertex_on drives dissolve, smoothness, UV scale, and HDR color directly from Particle System Custom Data without duplicating materials.",
+          "<strong>UV Wrap &amp; GPU Instancing</strong>: Both Slash shaders toggle Clamp / Repeat UV wrapping via TEX_WRAPMODE_ON, and the Slash/Fresnel variants support multi_compile_instancing with ZWrite Off.",
+          "<strong>Vertex Alpha Cutoff (RGB AlphaBlend)</strong>: Maps particle Vertex Color Alpha across [-0.6, 0.6] against _Cutoff, combined with mask inversion (_MaskTexInvent) and emissive texture support."
         ],
         shaderPack: [
           {
             cull: "Cull Off (2-Sided)",
-            summary: "Additive dissolve shader for sword slashes and trail VFX. Supports Custom Vertex Streams and UV Wrap (Clamp/Repeat) toggling.",
+            summary: "Additive dissolve shader for sword slashes and trail VFX with smoothstep mask dissolve, Custom Vertex Streams, and Clamp/Repeat UV switching.",
             props: [
               "Toggle Custom Vertex Stream control",
               "Main texture HDR color tint",
-              "Main texture and dissolve mask",
+              "Main texture and dissolve mask (1 - R channel)",
               "UV wrap mode toggle (T=Clamp / F=Repeat)",
               "UV scale control",
-              "Dissolve progress and edge softness"
+              "Dissolve progress and smoothstep edge softness"
             ]
           },
           {
             cull: "Cull Off (2-Sided)",
-            summary: "AlphaBlend slash & trail dissolve shader for smoke or solid strokes. Shares the exact parameter layout with Slash Add.",
+            summary: "AlphaBlend slash & trail dissolve shader for smoke or solid strokes, sharing the same parameter layout as Slash Add.",
             props: [
               "Toggle Custom Vertex Stream control",
               "Main texture HDR color tint",
-              "Main texture and dissolve mask",
+              "Main texture and dissolve mask (1 - R channel)",
               "UV wrap mode toggle (T=Clamp / F=Repeat)",
               "UV scale control",
-              "Dissolve progress and edge softness"
+              "Dissolve progress and smoothstep edge softness"
             ]
           },
           {
             cull: "Cull Back",
-            summary: "Additive Fresnel rim-glow + mask dissolve shader designed for energy shields, auras, and mesh particles.",
+            summary: "Additive Fresnel rim-glow + mask dissolve shader for energy shields, auras, and mesh particles.",
             props: [
               "Toggle Custom Vertex Stream control",
               "Fresnel rim-glow HDR color",
@@ -3183,9 +3153,9 @@
           },
           {
             cull: "Cull Back",
-            summary: "General-purpose AlphaBlend particle dissolve shader combining alpha cutoff, mask inversion, and emissive glow.",
+            summary: "AlphaBlend particle dissolve shader combining particle Vertex Alpha cutoff (_Cutoff), mask inversion (_MaskTexInvent), and emissive glow.",
             props: [
-              "Mask clip threshold (alpha cutoff)",
+              "Mask clip threshold (driven by particle Vertex Alpha)",
               "Main texture and noise mask",
               "Invert dissolve mask toggle",
               "Emissive intensity and glow color",
@@ -3196,43 +3166,44 @@
       },
       "09_shader_etoylab_pack": {
         title: "eTOYLab Production Shaders — Ocean Water & Fresnel Glitch (3 Shaders)",
-        overview: "Production shaders built at eTOYLab: two environment water shaders (Ocean Water & Ripple variant) and a mesh hologram/glitch VFX shader. Lightweight shader-driven vertex waves, ripples, and noise glitches built for mobile/low-spec targets.",
-        issue: "Implementing ocean waves, concentric ripples, and cyber/hologram glitches with skeletal animations or multiple particle systems caused high asset costs and mobile performance spikes.",
+        overview: "Production shaders developed at eTOYLab: two ocean water shaders (fx_Ocean_Water & fx_Ocean_Water_Ripple) and a 3-axis vertex glitch shader (fx_mesh_glitch). Started with a CameraDepth water shader for cinematic staging, then built a mobile OpenGL ES 3.0 variant using a top-down terrain alpha texture for shoreline transparency plus concentric vertex ripples.",
+        issue: "CameraDepth was unavailable on mobile OpenGL ES 3.0 builds, breaking shoreline depth fade and foam. In addition, hologram/glitch effects needed a lightweight shader-only solution instead of heavy animations.",
         keyPoints: [
-          "<strong>Ocean Water &amp; Ripple (2 Variants)</strong>: Dual normal scrolling, refraction, and edge foam, plus UV-centered (_RippleU/Vcenter) concentric vertex ripples and Alpha Texture Fake Depth.",
-          "<strong>Fresnel Glitch</strong>: Combines local X/Y-axis noise vertex glitch displacement, HDR Fresnel rim glow, and mask dissolve in a single pass.",
-          "<strong>Artist-Friendly Controls</strong>: Custom Vertex Stream support with instant inspector tuning for ripple radius, density, and frequency."
+          "<strong>Cinematic Ocean Water (fx_Ocean_Water)</strong>: Dual Simplex 2D Noise vertex waves (_WaveHeight), dual WorldSpace normal scrolling, GrabPass refraction, and CameraDepth-driven water depth tint, shoreline foam (_EdgeDistance), and edge alpha (_EdgeAlphaDistance).",
+          "<strong>Mobile OpenGL ES 3.0 Ocean + Ripple (fx_Ocean_Water_Ripple)</strong>: Replaced CameraDepth edge fade with a contour-like top-down terrain alpha texture (_Alpha_texture) that supports animated shoreline fading, plus sin()-based concentric vertex ripples around a configurable UV center (_RippleU/Vcenter).",
+          "<strong>3-Axis Vertex Glitch (fx_mesh_glitch)</strong>: Combines Fresnel rim glow with independent X, Y, and Z local-axis vertex glitch displacement (_Glitch_X/Y/Z_val: min, max, speed), Voronoi noise, Custom Vertex Streams, and mask dissolve."
         ],
         shaderPack: [
           {
             cull: "Cull Off",
-            summary: "Environment ocean water shader featuring vertex wave motion, normal scrolling, shoreline edge foam, refraction, and depth tinting.",
+            summary: "Cinematic ocean water shader with dual Simplex Noise vertex waves, WorldSpace dual normal scrolling, GrabPass refraction, and CameraDepth depth tint & shoreline foam.",
             props: [
-              "Wave direction, tiling, speed, and height",
-              "Deep water and surface tint colors",
-              "Shoreline foam distance, power, and tiling",
-              "Surface normal scrolling and strength",
-              "Surface sea foam, refraction, and depth fade"
+              "Dual Simplex Noise wave stretch, tiling, speed, and vertex height",
+              "CameraDepth-based deep water and surface tint colors",
+              "CameraDepth shoreline foam distance, power, tiling, and edge alpha fade",
+              "WorldSpace dual normal map scrolling and strength",
+              "Surface sea foam, GrabPass refraction, and smoothness"
             ]
           },
           {
             cull: "Cull Off",
-            summary: "Extended Ocean Water shader adding UV-centered concentric vertex ripples and Alpha Texture-based Fake Depth.",
+            summary: "Mobile OpenGL ES 3.0 ocean shader using a top-down terrain contour alpha texture (_Alpha_texture) for shoreline fade & animation, plus UV-centered concentric vertex ripples.",
             props: [
+              "Top-down terrain contour alpha texture for shoreline fade",
               "Concentric ripple center UV coordinates",
-              "Ripple density, frequency, and amplitude",
-              "Ripple effect radius and edge blend",
-              "Alpha texture for Fake Depth shoreline boundary",
-              "Base ocean wave, normal, and sea foam parameters"
+              "sin() concentric ripple density, frequency, and amplitude",
+              "Ripple effect radius and outer edge blend",
+              "Surface wave pattern, dual normals, sea foam, and refraction"
             ]
           },
           {
             cull: "Cull Off",
-            summary: "Hologram & glitch shader combining local-axis noise vertex displacement, HDR Fresnel rim glow, and mask dissolve.",
+            summary: "Additive Fresnel glitch shader with independent X/Y/Z-axis vertex displacement (_Glitch_X/Y/Z_val), Voronoi noise, Custom Vertex Streams, and mask dissolve.",
             props: [
               "Toggle Custom Vertex Stream control",
               "Fresnel rim color, intensity scale, and falloff",
-              "Noise-driven X/Y vertex glitch displacement strength",
+              "X/Y/Z-axis vertex glitch parameters (X=min, Y=max, Z=glitch speed)",
+              "Vertex noise tiling and intensity",
               "Mask-based hologram dissolve progress and softness"
             ]
           }
@@ -3240,54 +3211,54 @@
       },
       "10_shader_action_pack": {
         title: "2D/3D Action Production Shaders — 2-Sided Dissolve & Sprite Overlay (2 Shaders)",
-        overview: "Production shaders built for an action project: a 2-Pass two-sided dual-color opaque dissolve shader and a custom sprite shader for hit-flash/status overlays. Delivers readable rotating mesh VFX and 2D hit feedback at minimal cost.",
-        issue: "Rotating tornado and cape-style mesh VFX lacked depth when front and back faces shared identical shading, while Unity's default Sprite shader could not render solid color hit-flashes.",
+        overview: "Production shaders built for an action project: a 2-Pass two-sided dual-color opaque dissolve shader (fx_2side_dissolve_opaque) and a custom sprite overlay shader (Sprite_default) for hit-flash and status effects.",
+        issue: "Rotating tornado and cape-style mesh VFX lacked depth when front and back faces shared identical colors, while Unity's default Sprite shader could not render solid color hit-flashes.",
         keyPoints: [
-          "<strong>2-Pass Dual-Color Opaque Dissolve (fx_2side_dissolve_opaque)</strong>: Independent HDR colors for Pass 1 (Cull Back · _Front_Color) and Pass 2 (Cull Front · _Back_Color) with separate Main/Mask UV scroll speeds.",
-          "<strong>Sprite Overlay (Sprite_Default)</strong>: Preserves standard Unity Premultiplied Alpha, PixelSnap, and External Alpha while adding _OverlayColor blending for instant hit-flash, freeze, and buff feedback."
+          "<strong>2-Pass Dual-Color Opaque Dissolve (fx_2side_dissolve_opaque)</strong>: TransparentCutout (ZWrite On, Blend Off) 2-Pass shader assigning independent HDR colors to Pass 1 (Cull Back · _Front_Color) and Pass 2 (Cull Front · _Back_Color) with separate Main/Mask UV scroll speeds.",
+          "<strong>Sprite Overlay (Sprite_default)</strong>: Preserves standard Unity Premultiplied Alpha, PixelSnap, and External Alpha while blending _OverlayColor by its alpha channel for instant hit-flash, freeze, and buff feedback."
         ],
         shaderPack: [
           {
             cull: "Pass 1: Cull Back / Pass 2: Cull Front",
-            summary: "Two-sided opaque dissolve shader with independent front/back HDR colors and separate UV scroll speeds for Main and Mask textures.",
+            summary: "2-Pass opaque cutout dissolve shader with independent front/back HDR colors, separate Main & Mask U/V scroll speeds, and smoothstep clip threshold (_range).",
             props: [
-              "Independent front (Cull Back) & back (Cull Front) HDR colors",
+              "Independent Pass 1 front (Cull Back) & Pass 2 back (Cull Front) HDR colors",
               "Main texture and tiling/offset",
-              "Independent main texture UV scroll speeds",
-              "Dissolve mask texture and independent scroll speeds",
-              "Dissolve progress, edge smoothness, and range"
+              "Independent main texture U/V scroll speeds",
+              "Dissolve mask texture and independent U/V scroll speeds",
+              "Smoothstep dissolve progress, edge softness, and clip cutout range"
             ]
           },
           {
             cull: "Cull Off",
-            summary: "Extends Unity's standard Sprite shader (Premultiplied Alpha, PixelSnap, External Alpha) with an _OverlayColor override for hit-flash and status effects.",
+            summary: "Extends Unity's standard Sprite shader (Premultiplied Alpha, PixelSnap, ETC1 External Alpha) with an _OverlayColor lerp override for hit-flash and status effects.",
             props: [
-              "Main sprite texture",
+              "Main sprite texture (Sprite Atlas compatible)",
               "Base sprite tint color",
-              "Solid overlay color for hit-flash / status effects",
+              "Solid overlay color blended by alpha for hit-flash / status effects",
               "Pixel Snap alignment toggle",
-              "External split alpha texture support"
+              "External split alpha texture support (ETC1)"
             ]
           }
         ]
       },
       "11_shader_impact_frame": {
         title: "2D Impact Frame Shader (1 Shader)",
-        overview: "Anime-style 2D impact-frame shader that flashes the screen into high-contrast black-and-white speed lines on heavy hits or ultimates. Creates punchy hit-stop visuals procedurally with zero textures via noise scale, line density, and B&W balance.",
-        issue: "Authoring black-and-white impact frames as image sequences inflated texture memory across resolutions and prevented real-time speed/density tuning per hit strength.",
+        overview: "Anime-style 2D impact-frame shader (pp_Impactframe_ASE) that flashes the screen into high-contrast black-and-white speed lines on heavy hits or ultimates using procedural noise and line-noise difference blending with zero textures.",
+        issue: "Authoring black-and-white impact frames as image sequences inflated texture memory across resolutions and prevented real-time speed and density tuning per hit strength.",
         keyPoints: [
-          "<strong>Procedural Speed Lines &amp; Noise</strong>: Combines _NoiseScale, _LineNoiseScale, and _WaveSpeed to generate real-time impact frames with zero texture assets.",
+          "<strong>Procedural Speed Lines &amp; Noise</strong>: Combines _NoiseScale, _LineNoiseScale, and _WaveSpeed with difference blending to generate real-time impact frames with zero texture assets.",
           "<strong>Instant Color Styling</strong>: Switch between B&amp;W inversion and critical-hit accent colors via _ColorBlack, _ColorWhite, and _Black_Whitebalance material parameters."
         ],
         shaderPack: [
           {
             cull: "Cull Back",
-            summary: "2D post-process/overlay shader generating high-contrast anime impact frames using procedural noise and radial line noise.",
+            summary: "Opaque 2D post-process/overlay shader generating high-contrast anime impact frames using procedural noise and radial line noise.",
             props: [
               "Base procedural noise scale",
               "Radial speed-line (line noise) density scale",
               "Impact frame wave animation speed",
-              "Custom dark / bright area colors",
+              "Custom dark / bright interpolated colors",
               "Black-and-white contrast threshold balance"
             ]
           }
@@ -4333,8 +4304,7 @@
       if (item.github) links += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub Source</a>`;
       if (item.blog) links += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Detail Blog</a>`;
 
-      const modalToolChips = (item.tools || [])
-        .filter(k => TOOL_ICONS[k])
+      const modalToolChips = sortTools(item.tools)
         .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
         .join("");
 
@@ -4474,8 +4444,7 @@
 
     function renderShowreelInfo() {
       const isEn = modalLang === "en";
-      const showreelToolChips = ["unity", "max", "ps", "ae", "ai"]
-        .filter(k => TOOL_ICONS[k])
+      const showreelToolChips = sortTools(["max", "unity", "ps", "ae", "ai"])
         .map(k => `<span class="modal-tool-chip">${TOOL_ICONS[k].svg}<span>${TOOL_ICONS[k].label}</span></span>`)
         .join("");
 
