@@ -23,9 +23,9 @@
 
 ## 2. 전체 미디어 준비 현황 (총 16개)
 
-- ✅ **연결 완료 (10개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `04_constraint_tool` (전/후 비교 스샷 + 데모), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4)
+- ✅ **연결 완료 (11개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `04_constraint_tool` (전/후 비교 스샷 + 데모), `11_shader_impact_frame` (전/후 슬라이더 + 음소거 시연 영상), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4)
 - ⚡ **인터랙티브 데모 적용 (1개)**: `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
-- 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
+- 📋 **셰이더 스펙 시트 적용 (3개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack` *(실제 Unity 캡처 추가 권장)*
 - ⬜ **미디어 준비 필요 (1개)**: `14_max_poiyomi_yeomtools`
 
 ---
@@ -63,7 +63,7 @@
 | 📋 | **Particle Dissolve VFX Series (4종)** | `assets/thumbs/08_shader_dissolve_pack.gif` *(또는 `.png`)* | `assets/videos/08_shader_dissolve_pack.mp4` | 검기(Slash Add/Apb)·Fresnel·RGB 디졸브 4종 시연 (5-15초) |
 | 📋 | **이토이랩 실무 셰이더 — Ocean Water & Fresnel Glitch (3종)** | `assets/thumbs/09_shader_etoylab_pack.gif` *(또는 `.png`)* | `assets/videos/09_shader_etoylab_pack.mp4` | Ocean Water·Ripple 파문 + Fresnel Glitch 시연 |
 | 📋 | **2D/3D 액션 프로젝트 실무 셰이더 — 2-Sided Dissolve & Sprite Overlay (2종)** | `assets/thumbs/10_shader_action_pack.gif` *(또는 `.png`)* | `assets/videos/10_shader_action_pack.mp4` | 양면 컬러 불투명 디졸브 + 스프라이트 피격 플래시 시연 |
-| 📋 | **2D Impact Frame Shader (1종)** | `assets/thumbs/11_shader_impact_frame.gif` *(또는 `.png`)* | `assets/videos/11_shader_impact_frame.mp4` | 타격 순간 흑백 임팩트 프레임 발동 3~5초 |
+| ✅ | **2D Impact Frame Shader (1종)** | ✅ `assets/thumbs/11_shader_impact_frame.jpg` + Before/After/Props *(반영 완료)* | ✅ `assets/videos/11_shader_impact_frame.mp4` *(음소거 반영 완료)* | 인터랙티브 전/후 슬라이더 + 인스펙터 프로퍼티 + 음소거 시연 영상 완료 |
 
 ### [TA Scripts & Tools] (3개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |

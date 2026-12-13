@@ -1974,6 +1974,110 @@
       object-fit: contain;
     }
 
+    /* Interactive Before / After Comparison Slider */
+    .ba-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0c10;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      --pos: 52%;
+    }
+    .ba-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+    .ba-before-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+      pointer-events: none;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: #f5a623;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(16, 18, 24, 0.92);
+      border: 2px solid #f5a623;
+      color: #f5a623;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    .ba-badge {
+      position: absolute;
+      top: 10px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      background: rgba(10, 12, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      pointer-events: none;
+    }
+    .ba-badge.left { left: 10px; }
+    .ba-badge.right { right: 10px; color: #f5a623; border-color: rgba(245, 166, 35, 0.55); }
+    .ba-props-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+    }
+    .ba-props-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+      border: 1px solid var(--border-dark);
+      display: block;
+    }
+    .ba-props-meta {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .ba-props-meta strong { color: var(--text-main); }
+    @media (max-width: 720px) {
+      .ba-props-card { grid-template-columns: 1fr; }
+    }
+
     .info-box {
       background: var(--well-bg);
       border: 1px solid var(--border-dark);
@@ -2990,8 +3094,17 @@
         ],
         tags: ["Impact Frame", "GrabPass", "Amplify Shader", "Overlay VFX"],
         tools: ["unity", "ae"],
+        video: "assets/videos/11_shader_impact_frame.mp4",
+        videoMuted: true,
         youtubeId: "",
-        thumb: "",
+        thumb: "assets/thumbs/11_shader_impact_frame.jpg",
+        beforeAfter: {
+          before: "assets/thumbs/11_impact_before.jpg",
+          after: "assets/thumbs/11_impact_after.jpg",
+          propsImage: "assets/thumbs/11_impact_props.png",
+          propsNoteKo: "<strong>실제 적용 프로퍼티 값</strong><br/>NoiseScale: <code>500</code> · LineNoiseScale: <code>10</code> · WaveSpeed: <code>2</code><br/>Black_White balance: <code>0.127</code> · Render Queue: <code>Transparent+500 (3500)</code>",
+          propsNoteEn: "<strong>Actual Applied Material Values</strong><br/>NoiseScale: <code>500</code> · LineNoiseScale: <code>10</code> · WaveSpeed: <code>2</code><br/>Black_White balance: <code>0.127</code> · Render Queue: <code>Transparent+500 (3500)</code>"
+        },
         github: "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/Unity3D/pp_Impactframe_ASE.shader",
         blog: ""
       },
@@ -4172,6 +4285,35 @@
 
     function mountShaderSpecModal(container, item, initialIdx = 0) {
       let activeIdx = initialIdx;
+      const hasBA = Boolean(item.beforeAfter);
+      let activeView = hasBA ? "compare" : "spec";
+      let sliderPct = 52;
+
+      function bindSlider(sliderEl) {
+        if (!sliderEl) return;
+        let dragging = false;
+        const updateFromEvent = (clientX) => {
+          const rect = sliderEl.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+          sliderPct = pct;
+          sliderEl.style.setProperty("--pos", pct.toFixed(2) + "%");
+        };
+        sliderEl.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          sliderEl.setPointerCapture(e.pointerId);
+          updateFromEvent(e.clientX);
+        });
+        sliderEl.addEventListener("pointermove", (e) => {
+          if (dragging) updateFromEvent(e.clientX);
+        });
+        const stopDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          try { sliderEl.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+        sliderEl.addEventListener("pointerup", stopDrag);
+        sliderEl.addEventListener("pointercancel", stopDrag);
+      }
 
       function renderSpec() {
         const isEn = modalLang === "en";
@@ -4179,8 +4321,108 @@
         const sh = item.shaderPack[activeIdx];
         const enSh = (enItem && enItem.shaderPack && enItem.shaderPack[activeIdx]) ? enItem.shaderPack[activeIdx] : null;
 
+        if (hasBA) {
+          const ba = item.beforeAfter;
+          const viewTabs = `
+            <div class="demo-box" style="padding:7px 10px;">
+              <div class="shader-tab-row" style="margin:0;">
+                <button type="button" class="dcc-btn ${activeView === "compare" ? "active" : ""}" data-sview="compare">
+                  ${isEn ? "01 · Before / After Slider" : "01 · 적용 전/후 슬라이더"}
+                </button>
+                ${item.video ? `
+                <button type="button" class="dcc-btn ${activeView === "video" ? "active" : ""}" data-sview="video">
+                  ${isEn ? "02 · Live Demo Video (Muted)" : "02 · 시연 영상 (음소거)"}
+                </button>` : ""}
+                <button type="button" class="dcc-btn ${activeView === "spec" ? "active" : ""}" data-sview="spec">
+                  ${isEn ? "03 · Shader Specs" : "03 · 셰이더 코드 스펙"}
+                </button>
+              </div>
+            </div>`;
+
+          let mainHtml = "";
+          if (activeView === "compare") {
+            const propsNote = isEn ? ba.propsNoteEn : ba.propsNoteKo;
+            const hintText = isEn
+              ? "Drag the yellow handle left or right to compare Before & After in real time."
+              : "중앙 노란 핸들을 좌우로 드래그해 셰이더 적용 전/후를 비교해 보세요.";
+            mainHtml = `
+              <div class="demo-stage-panel" style="gap:10px;">
+                <div class="ba-slider" id="baSlider" style="--pos:${sliderPct.toFixed(2)}%;">
+                  <img src="${ba.after}" alt="After Impact Frame Shader" />
+                  <div class="ba-before-wrap">
+                    <img src="${ba.before}" alt="Before Impact Frame Shader" />
+                  </div>
+                  <div class="ba-divider"></div>
+                  <div class="ba-handle" aria-hidden="true">◀▶</div>
+                  <span class="ba-badge left">BEFORE</span>
+                  <span class="ba-badge right">AFTER · ImpactFrame</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-dim); text-align:center;">${hintText}</div>
+                ${ba.propsImage ? `
+                <div class="ba-props-card">
+                  <a href="${ba.propsImage}" target="_blank" rel="noopener noreferrer" title="${isEn ? "Open Inspector image" : "인스펙터 이미지 크게 보기"}">
+                    <img src="${ba.propsImage}" alt="Material Inspector Properties" />
+                  </a>
+                  <div class="ba-props-meta">${propsNote}</div>
+                </div>` : ""}
+              </div>`;
+          } else if (activeView === "video" && item.video) {
+            mainHtml = `
+              <div class="demo-stage-panel" style="gap:8px;">
+                <div class="shader-media-slot">
+                  <video src="${item.video}" controls autoplay loop muted playsinline></video>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-sub);">
+                  ${isEn ? "Live Unity Editor demo of pp_Impactframe_ASE (audio muted)." : "pp_Impactframe_ASE 셰이더 실제 Unity 시연 영상입니다. (배경 사운드 음소거)"}
+                </div>
+              </div>`;
+          } else {
+            const shSummary = (enSh && enSh.summary) ? enSh.summary : sh.summary;
+            const shCull = (enSh && enSh.cull) ? enSh.cull : sh.cull;
+            mainHtml = `
+              <div class="demo-stage-panel">
+                <div class="demo-stage-hdr">
+                  <span style="color:var(--accent-bright);">Shader "${sh.shaderName}"</span>
+                  <a class="dcc-btn active" href="${SHADER_GITHUB_BASE}${sh.file}" target="_blank" rel="noopener noreferrer">${sh.file} ↗</a>
+                </div>
+                <div style="font-size:12px; color:var(--text-main); line-height:1.55;">${shSummary}</div>
+                <div class="shader-spec-meta">
+                  <div class="shader-spec-kv"><div class="shader-spec-k">PIPELINE</div><div class="shader-spec-v">${sh.pipeline}</div></div>
+                  <div class="shader-spec-kv"><div class="shader-spec-k">BLEND MODE</div><div class="shader-spec-v">${sh.blend}</div></div>
+                  <div class="shader-spec-kv"><div class="shader-spec-k">CULL MODE</div><div class="shader-spec-v">${shCull}</div></div>
+                </div>
+                <div style="overflow-x:auto;">
+                  <table class="demo-table">
+                    <thead><tr><th>Property</th><th>Type</th><th>Role</th></tr></thead>
+                    <tbody>
+                      ${sh.props.map(([p, t, d], pIdx) => {
+                        const desc = (enSh && enSh.props && enSh.props[pIdx]) ? enSh.props[pIdx] : d;
+                        return `<tr><td style="font-weight:600;">${p}</td><td style="color:var(--accent-bright); white-space:nowrap;">${t}</td><td style="font-family:var(--font-sans); color:var(--text-sub);">${desc}</td></tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>`;
+          }
+
+          container.innerHTML = `<div class="demo-wrap">${viewTabs}${mainHtml}</div>`;
+          if (activeView === "compare") {
+            bindSlider(container.querySelector("#baSlider"));
+          }
+          container.querySelectorAll("[data-sview]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const next = btn.dataset.sview;
+              if (next !== activeView) {
+                activeView = next;
+                renderSpec();
+              }
+            });
+          });
+          return;
+        }
+
         const mediaSlotHtml = item.video
-          ? `<div class="shader-media-slot"><video src="${item.video}" controls autoplay playsinline></video></div>`
+          ? `<div class="shader-media-slot"><video src="${item.video}" controls autoplay ${item.videoMuted ? "muted loop" : ""} playsinline></video></div>`
           : (item.thumb
               ? `<div class="shader-media-slot"><img src="${item.thumb}" alt="${item.title}" /></div>`
               : "");
@@ -4257,7 +4499,7 @@
         });
       }
 
-      activeShaderSpecCtx = { render: renderSpec, getIdx: () => activeIdx };
+      activeShaderSpecCtx = { render: renderSpec, getIdx: () => activeIdx, isVideoActive: () => hasBA && activeView === "video" };
       renderSpec();
     }
 
@@ -4387,8 +4629,9 @@
 
       bindModalLangToggle(() => {
         renderProjectModalInfo(item);
-        if (hasShaderSpec && activeShaderSpecCtx && !item.video) {
-          activeShaderSpecCtx.render();
+        if (hasShaderSpec && activeShaderSpecCtx) {
+          const videoPlaying = activeShaderSpecCtx.isVideoActive ? activeShaderSpecCtx.isVideoActive() : Boolean(item.video);
+          if (!videoPlaying) activeShaderSpecCtx.render();
         }
         if (activeGalleryCtx) {
           activeGalleryCtx.updateCaption();
