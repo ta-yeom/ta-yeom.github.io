@@ -1022,25 +1022,28 @@
     }
 
     .card-body {
-      padding: 12px 13px;
+      padding: 11px 13px 10px;
       background: var(--card-body-bg);
       border-radius: 0 0 var(--radius) var(--radius);
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 8px;
+      gap: 6px;
     }
 
     .card-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .card-title:hover { color: var(--accent-bright); }
 
     .card-summary {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
       white-space: nowrap;
       overflow: hidden;
@@ -1066,24 +1069,30 @@
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
       margin-top: auto;
-      padding-top: 7px;
+      padding-top: 8px;
       border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card-action-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .card-tool-icons {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding-left: 6px;
-      border-left: 1px solid rgba(255,255,255,0.1);
+      margin-left: auto;
     }
 
     .tool-icon-badge {
-      width: 23px;
-      height: 23px;
+      width: 20px;
+      height: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1097,16 +1106,9 @@
       filter: brightness(1.15);
     }
     .tool-icon-badge svg {
-      width: 23px;
-      height: 23px;
+      width: 20px;
+      height: 20px;
       display: block;
-    }
-
-    .card-ext-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: auto;
     }
 
     .modal-tools-row {
@@ -2543,11 +2545,25 @@
         .join("");
     }
 
+    // =========================================================================
+    // PROJECTS 데이터 — 카드 제목·분류·요약 직접 수정 영역
+    // -------------------------------------------------------------------------
+    // categories 분류 ID (배열로 복수 지정 가능 / 첫 번째 값이 Unity 헤더 색상 기준):
+    //   "anim"    -> Animation
+    //   "vfx"     -> VFX
+    //   "rigging" -> Rigging
+    //   "shader"  -> Shader
+    //   "tools"   -> Scripts
+    // nodeType : 카드 맨 위 타이틀바 제목
+    // title    : 썸네일 아래 메인 제목
+    // summary  : 카드 한 줄 요약
+    // tools    : "max" | "unity" | "ps" | "ae" | "ai"
+    // =========================================================================
     const PROJECTS = [
       {
         mediaId: "02_2d_beatemup",
         title: "2026 Works — 2D/3D Action Hybrid Pipeline",
-        category: "anim",
+        categories: ["anim", "vfx", "tools"],
         nodeType: "2026 Works",
         summary: "3ds Max 리깅·애니메이션과 AI 스프라이트 수정 공정을 통합하고 자체 VFX를 결합한 2026 액션 프로토타입.",
         issue: "도트아트가 아닌 일러스트에 가까운 2D 스프라이트 액션 게임 제작을 컨셉아트부터 최종 제작까지 모두 전담, AI 아트의 비일관성을 배제하기 위해 기존의 3D 시퀀스 렌더링을 스프라이트화하였음.",
@@ -2561,9 +2577,9 @@
       },
       {
         mediaId: "01_timeline_split",
-        title: "2022-2024 Unity3d timeline work",
-        category: "anim",
-        nodeType: "Timeline Sequence",
+        title: "2022–2024 Works — Unity3D Timeline",
+        categories: ["anim", "vfx"],
+        nodeType: "2022–2024 Works",
         summary: "Unity Timeline 화면 분할 연출 — 애니메이션, 카메라, 이펙트 작업.",
         issue: "화면 분할 연출을 도입, 만화적 연출 도입.",
         fix: "",
@@ -2576,10 +2592,10 @@
       },
       {
         mediaId: "15_smash_legends_anim",
-        title: "2020–2021 Works — Smash Legends Animation",
-        category: "anim",
-        nodeType: "3D Animation",
-        summary: "2020~2021년 5MINLAB에서 제작한 Smash Legends 3D 캐릭터 애니메이션 및 아웃게임(가챠 박스) 연출 작업.",
+        title: "2020–2021 Works — Smash Legends",
+        categories: ["anim", "vfx"],
+        nodeType: "2020–2021 Works",
+        summary: "5MINLAB Smash Legends 3D 캐릭터 애니메이션 및 아웃게임(가챠 박스) 연출 작업.",
         overview: "2020~2021년 5MINLAB에서 작업한 Smash Legends 3D 캐릭터 애니메이션 및 아웃게임 연출(가챠 박스 연출) 작업입니다. 저작권은 5MINLAB에 있습니다.",
         issue: "",
         fix: "",
@@ -2592,10 +2608,10 @@
       },
       {
         mediaId: "16_vfx_etoylab_2022_2024",
-        title: "2022–2024 Effect Works (이토이랩)",
-        category: "vfx",
+        title: "2022–2024 VFX Works (이토이랩)",
+        categories: ["vfx"],
         nodeType: "Unity VFX",
-        summary: "이토이랩에서 작업한 Unity 전투·스킬 이펙트 모음. 후반 궁극기 연출 씬은 팀 애니메이션 위에 이펙트 파트를 전담 제작.",
+        summary: "이토이랩 전투·스킬 이펙트 및 궁극기 연출 씬 이펙트 전담 작업.",
         overview: "이토이랩에서 작업한 이펙트 모음입니다. 마지막에 나오는 궁극기 연출 씬의 경우 애니메이션은 팀에서 작업하였고 이펙트 파트를 전담하여 제작하였습니다.",
         issue: "",
         fix: "",
@@ -2608,10 +2624,10 @@
       },
       {
         mediaId: "17_vfx_sunnyside_2017_2018",
-        title: "Effect Works (2017–2018 · 써니사이드게임즈)",
-        category: "vfx",
+        title: "2017–2018 VFX Works (써니사이드게임즈)",
+        categories: ["vfx"],
         nodeType: "Unity VFX",
-        summary: "2017~2018년 써니사이드게임즈에서 제작한 이펙트 작업 모음. 3D 모델링을 제외한 리소스·이펙트 전 공정 직접 제작.",
+        summary: "써니사이드게임즈 이펙트 작업 모음 (3D 모델링 외 이펙트 전 공정 제작).",
         overview: "2017~2018년 써니사이드게임즈에서 작업한 이펙트 작업들입니다. 3D 모델링 외 이펙트 리소스 및 연출 전반을 모두 직접 작업하였습니다.",
         issue: "",
         fix: "",
@@ -2625,7 +2641,7 @@
       {
         mediaId: "03_shoulder_rig",
         title: "Unity Realtime Shoulder & Armpit Rigging",
-        category: "rigging",
+        categories: ["rigging"],
         nodeType: "Rig Builder Constraint",
         summary: "3D 툴에서만 동작하던 어깨·겨드랑이 보조본 Constraint를 Unity 엔진 씬에서 실시간으로 구동하도록 구현.",
         issue: "기존 Unity 파이프라인에서는 트위스트 본에 키값을 Bake해서만 사용해야 했던 구조적 한계",
@@ -2670,7 +2686,7 @@
       {
         mediaId: "04_constraint_tool",
         title: "FBX Constraint Tool & Prefab Variant Pipeline",
-        category: "rigging",
+        categories: ["rigging", "tools"],
         nodeType: "ModelImporter Tool",
         demoType: "constraint",
         summary: "버츄얼 3D 아바타 실시간 트래킹 환경에서 Unity 특수 보조본 리깅·Constraint 세팅을 자동화하는 에디터 툴.",
@@ -2689,24 +2705,9 @@
         blog: "https://yeomgun.tistory.com/7"
       },
       {
-        mediaId: "05_toon_shader_fix",
-        title: "Avatar Toon Shader Reverse Engineering & Fix",
-        category: "shader",
-        nodeType: "ASE Surface Fix",
-        summary: "외주 제작 프로젝트 아바타 Toon 셰이더의 방송 송출 아웃라인 투명 버그와 HSV 컬러 아티팩트 원인 추적 및 전면 수정.",
-        issue: "Spout2 송출 시 Outline 투명화(Built-in ASE 버그) 및 흰색 근접 HSV 변환 시 색 깨짐 아티팩트 발생",
-        fix: "Outline 알파 강제 코드·Premultiplied 블렌드 적용 및 RGB-to-HSV 노드 연산 구조 전면 교체",
-        tags: ["Amplify Shader", "Toon Shader", "Built-in", "Reverse Engineering"],
-        tools: ["unity", "ps"],
-        youtubeId: "",
-        thumb: "",
-        github: "",
-        blog: ""
-      },
-      {
         mediaId: "06_fake_depth_water",
         title: "OpenGL ES 3.0 Fake Depth Water Shader",
-        category: "shader",
+        categories: ["shader"],
         nodeType: "ASE Water Shader",
         summary: "모바일 OpenGL ES 3.0 제약 환경에서 해변 파도와 폼(Foam) 경계를 구현한 커스텀 워터 셰이더.",
         issue: "프로젝트 타겟이 OpenGL ES 3.0이라 CameraDepth 텍스처를 사용할 수 없는 제약",
@@ -2721,7 +2722,7 @@
       {
         mediaId: "07_dissolve_particle",
         title: "Amplify Dissolve Particle Shader",
-        category: "shader",
+        categories: ["shader"],
         nodeType: "Custom Vertex Stream",
         summary: "아틀라스 텍스처 기반 최적화를 고려해 URP 및 Built-in 파이프라인에 모두 대응하도록 제작한 디졸브 파티클 셰이더.",
         issue: "파티클 머티리얼 증가로 인한 드로우콜 부담과 셰이더 파라미터 개별 제어의 번거로움",
@@ -2736,7 +2737,7 @@
       {
         mediaId: "08_shader_dissolve_pack",
         title: "Particle Dissolve VFX Series (4종)",
-        category: "shader",
+        categories: ["shader"],
         nodeType: "ASE Particle Pack",
         shaderBadge: "ASE SHADER · 4종",
         shaderFlow: ["Custom Vertex Stream", "HDR Color", "4 Variants"],
@@ -2827,7 +2828,7 @@
       {
         mediaId: "09_shader_etoylab_pack",
         title: "이토이랩 실무 셰이더 — Ocean Water & Fresnel Glitch (3종)",
-        category: "shader",
+        categories: ["shader"],
         nodeType: "eTOYLab VFX Shaders",
         shaderBadge: "ASE SHADER · 3종",
         shaderFlow: ["eTOYLab", "Ocean + Ripple", "Fresnel Glitch"],
@@ -2899,7 +2900,7 @@
       {
         mediaId: "10_shader_action_pack",
         title: "2D/3D 액션 프로젝트 실무 셰이더 — 2-Sided Dissolve & Sprite Overlay (2종)",
-        category: "shader",
+        categories: ["shader"],
         nodeType: "Action VFX & Sprite",
         shaderBadge: "ASE SHADER · 2종",
         shaderFlow: ["2-Pass Front/Back", "Dual UV Scroll", "Sprite Hit Flash"],
@@ -2955,7 +2956,7 @@
       {
         mediaId: "11_shader_impact_frame",
         title: "2D Impact Frame Shader (1종)",
-        category: "shader",
+        categories: ["shader"],
         nodeType: "2D Post-Process ASE",
         shaderBadge: "ASE SHADER · 1종",
         shaderFlow: ["Procedural Noise", "Line Scale", "B&W Balance"],
@@ -2995,7 +2996,7 @@
       {
         mediaId: "12_direction_tool",
         title: "Unity3d - Direction tool [ 연출 프리뷰 툴 ]",
-        category: "tools",
+        categories: ["tools"],
         nodeType: "Unity3d - Direction tool",
         summary: "게임 실행 없이 독립 프리뷰 씬에서 Animation·VFX·Sound 연출 타이밍을 프레임 단위로 편집·검증하는 Unity UPM 에디터 툴.",
         overview: "Animation · VFX · Sound 연출 타이밍과 히트/피격 영역을 게임 플레이 없이 독립된 프리뷰 씬에서 즉시 편집·검증할 수 있는 무종속성(Zero-Dependency) Unity Editor UPM 패키지입니다.",
@@ -3018,7 +3019,7 @@
       {
         mediaId: "13_renew_prefab",
         title: "Unity RenewPrefab Pipeline Tool",
-        category: "tools",
+        categories: ["tools"],
         nodeType: "SerializedObject Tool",
         demoType: "renew",
         summary: "캐릭터 FBX 갱신 시 기존 프리팹의 머티리얼, Magica Cloth, 콜라이더 및 내부 오브젝트 참조를 자동 복원하는 툴.",
@@ -3041,7 +3042,7 @@
       {
         mediaId: "14_max_poiyomi_yeomtools",
         title: "3ds Max Poiyomi HLSL & _YEOMTOOLS Scripts",
-        category: "tools",
+        categories: ["tools"],
         nodeType: "HLSL & MaxScript",
         summary: "Poiyomi Vertex Alpha 아웃라인을 3ds Max 뷰포트에서 미리보는 HLSL 셰이더와 실무 보조 MaxScript 모음.",
         issue: "3ds Max에서 Vertex Alpha 아웃라인 확인 불가 및 블렌더/VRM 연동 시 불필요한 Custom Attributes 누적",
@@ -3065,12 +3066,12 @@
         issue: "Owned the entire pipeline from concept art to final build for an illustration-style 2D sprite action game (non-pixel art). Converted 3D sequence renders into sprites to eliminate visual inconsistency from AI art."
       },
       "01_timeline_split": {
-        title: "2022–2024 Unity3D Timeline Work",
+        title: "2022–2024 Works — Unity3D Timeline",
         overview: "Unity Timeline split-screen directing — animation, camera work, and VFX production.",
         issue: "Introduced split-screen cinematography and comic-book-style staging inside Unity Timeline."
       },
       "15_smash_legends_anim": {
-        title: "2020–2021 Works — Smash Legends Animation",
+        title: "2020–2021 Works — Smash Legends",
         overview: "3D character animation and out-game directing (gacha box sequence) for Smash Legends at 5MINLAB (2020–2021). Copyright © 5MINLAB."
       },
       "16_vfx_etoylab_2022_2024": {
@@ -3095,12 +3096,6 @@
           "<strong>Standardized Body-Type Rig Presets</strong>: Batch-applies real-time rotation links (LookAt &amp; Rotation Constraints) and offsets for shoulder, chest, elbow, hip, and thigh helper bones matched to female/male avatar body presets.",
           "<strong>Error Report</strong>: Collects any missing bones for DisplayDialog verification and cleans up temporary scene instances safely."
         ]
-      },
-      "05_toon_shader_fix": {
-        title: "Avatar Toon Shader Reverse Engineering & Fix",
-        overview: "Root-cause investigation and full fix for broadcast outline transparency bugs and HSV color artifacts in an outsourced avatar Toon shader.",
-        issue: "Outlines turned transparent during Spout2 broadcast output (Built-in ASE bug), and near-white colors broke with artifacts during RGB-to-HSV conversion.",
-        fix: "Applied forced outline alpha with Premultiplied blending and replaced the RGB-to-HSV node math pipeline completely."
       },
       "06_fake_depth_water": {
         title: "OpenGL ES 3.0 Fake Depth Water Shader",
@@ -3390,6 +3385,25 @@
     // =========================================================================
     // FILTERING & CARD RENDERING
     // =========================================================================
+    const CAT_SHORT_LABEL = {
+      anim: "ANIM",
+      vfx: "VFX",
+      rigging: "RIGGING",
+      shader: "SHADER",
+      tools: "SCRIPTS"
+    };
+
+    function getItemCategories(p) {
+      if (Array.isArray(p.categories) && p.categories.length) return p.categories;
+      if (p.category) return [p.category];
+      return [];
+    }
+
+    function itemMatchesCategory(p, cat) {
+      if (cat === "all") return true;
+      return getItemCategories(p).includes(cat);
+    }
+
     function setCategory(cat) {
       activeCat = cat;
       renderFilters();
@@ -3398,7 +3412,7 @@
 
     function renderFilters() {
       const topHtml = CATEGORIES.map(c => {
-        const count = c.id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.category === c.id).length;
+        const count = c.id === "all" ? PROJECTS.length : PROJECTS.filter(p => itemMatchesCategory(p, c.id)).length;
         return `<button class="dcc-btn ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">
                   <span>${c.label}</span><span class="dcc-count">(${count})</span>
                 </button>`;
@@ -3406,7 +3420,7 @@
       topFilterBtns.innerHTML = topHtml;
 
       const sideHtml = CATEGORIES.map(c => {
-        const count = c.id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.category === c.id).length;
+        const count = c.id === "all" ? PROJECTS.length : PROJECTS.filter(p => itemMatchesCategory(p, c.id)).length;
         const shortLabel = c.short || c.label;
         const spanFull = c.id === "all" || c.id === "tools";
         return `<button class="dcc-btn ${spanFull ? "full" : ""} ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">
@@ -3423,9 +3437,12 @@
     function renderAssets() {
       const list = PROJECTS
         .map((p, idx) => ({ ...p, _idx: idx }))
-        .filter(p => activeCat === "all" || p.category === activeCat);
+        .filter(p => itemMatchesCategory(p, activeCat));
 
       assetGrid.innerHTML = list.map(item => {
+        const cats = getItemCategories(item);
+        const primaryCat = cats[0] || "anim";
+        const catHeaderLabel = cats.map(c => CAT_SHORT_LABEL[c] || c.toUpperCase()).join(" · ");
         const thumbSrc = item.youtubeId
           ? `https://img.youtube.com/vi/${item.youtubeId}/maxresdefault.jpg`
           : item.thumb;
@@ -3503,25 +3520,26 @@
         }
 
         const toolBadges = renderToolBadges(item.tools);
-        let extBtns = "";
-        if (item.github) extBtns += `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
-        if (item.blog) extBtns += `<a class="dcc-btn" href="${item.blog}" target="_blank" rel="noopener noreferrer">Blog</a>`;
+        const githubBtn = item.github
+          ? `<a class="dcc-btn" href="${item.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`
+          : "";
 
         const actionsHtml = `
-          <button class="dcc-btn" data-inspect="${item._idx}">Inspect</button>
+          <div class="card-action-btns">
+            <button class="dcc-btn" data-inspect="${item._idx}">Inspect</button>
+            ${githubBtn}
+          </div>
           ${toolBadges ? `<div class="card-tool-icons" aria-label="Tools Used">${toolBadges}</div>` : ""}
-          ${extBtns ? `<div class="card-ext-links">${extBtns}</div>` : ""}
         `;
 
         return `
-          <article class="asset-card" data-cat="${item.category}">
+          <article class="asset-card" data-cat="${primaryCat}">
             <span class="node-socket in unity-only" title="Input"></span>
             <span class="node-socket out unity-only" title="Output"></span>
 
             <div class="card-header">
               <span><span class="max-only">▾ </span>${item.nodeType}</span>
-              <span class="card-header-right max-only">Asset</span>
-              <span class="card-header-right unity-only">Out (RGBA)</span>
+              <span class="card-header-right">${catHeaderLabel}</span>
             </div>
 
             <div class="card-thumb" data-inspect="${item._idx}">
@@ -3531,11 +3549,8 @@
             </div>
 
             <div class="card-body">
-              <h3 class="card-title" data-inspect="${item._idx}">${item.title}</h3>
+              <h3 class="card-title" data-inspect="${item._idx}" title="${item.title}">${item.title}</h3>
               <p class="card-summary" title="${item.summary}">${item.summary}</p>
-              <div class="card-tags">
-                ${item.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
-              </div>
               <div class="card-actions">${actionsHtml}</div>
             </div>
           </article>

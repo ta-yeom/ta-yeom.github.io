@@ -21,12 +21,12 @@
 
 ---
 
-## 2. 전체 미디어 준비 현황 (총 18개)
+## 2. 전체 미디어 준비 현황 (총 17개)
 
 - ✅ **연결 완료 (8개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube)
 - ⚡ **인터랙티브 데모 적용 (2개)**: `04_constraint_tool`, `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
-- ⬜ **미디어 준비 필요 (4개)**: `05`, `06`, `07`, `14`
+- ⬜ **미디어 준비 필요 (3개)**: `06`, `07`, `14`
 
 ---
 
@@ -56,10 +56,9 @@
 | ✅ | **Unity Realtime Shoulder & Armpit Rigging** | ✅ `assets/thumbs/03_shoulder_rig.jpg` *(반영 완료)* | ✅ `assets/videos/03_shoulder_rig_*.mp4` *(4종 클립 갤러리 반영 완료)* | Unity 실시간 변형·와이어프레임·보조본 4-탭 갤러리 완료 |
 | ⚡ | **FBX Constraint Tool & Prefab Variant Pipeline** | `assets/thumbs/04_constraint_tool.png` *(선택)* | `assets/videos/04_constraint_tool.mp4` *(선택)* | 현재 인터랙티브 데모 적용됨 (실제 Unity 실행 녹화 선택 추가) |
 
-### [Shader] (7개)
+### [Shader] (6개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
-| ⬜ | **Avatar Toon Shader Reverse Engineering & Fix** | `assets/thumbs/05_toon_shader_fix.png` | `assets/videos/05_toon_shader_fix.mp4` | Spout2 아웃라인·HSV 수정 전/후(Before/After) 비교 스샷 |
 | ⬜ | **OpenGL ES 3.0 Fake Depth Water Shader** | `assets/thumbs/06_fake_depth_water.gif` *(또는 `.png`)* | `assets/videos/06_fake_depth_water.mp4` | 해변 파도·Foam 경계 알파 텍스처 워터 5~10초 |
 | ⬜ | **Amplify Dissolve Particle Shader** | `assets/thumbs/07_dissolve_particle.gif` *(또는 `.png`)* | `assets/videos/07_dissolve_particle.mp4` | 아틀라스 + Custom Vertex Stream 파티클 디졸브 연출 |
 | 📋 | **Particle Dissolve VFX Series (4종)** | `assets/thumbs/08_shader_dissolve_pack.gif` *(또는 `.png`)* | `assets/videos/08_shader_dissolve_pack.mp4` | 검기(Slash Add/Apb)·Fresnel·RGB 디졸브 4종 시연 (5~15초) |
