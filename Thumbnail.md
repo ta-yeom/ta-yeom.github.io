@@ -21,9 +21,9 @@
 
 ---
 
-## 2. 전체 미디어 준비 현황 (총 17개)
+## 2. 전체 미디어 준비 현황 (총 18개)
 
-- ✅ **연결 완료 (8개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube)
+- ✅ **연결 완료 (9개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `12_direction_tool`, `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4)
 - ⚡ **인터랙티브 데모 적용 (2개)**: `04_constraint_tool`, `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (4개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack`, `11_shader_impact_frame` *(실제 Unity 캡처 추가 권장)*
 - ⬜ **미디어 준비 필요 (3개)**: `06`, `07`, `14`
@@ -37,10 +37,11 @@
 | :---: | --- | --- | --- | --- |
 | ✅ | **Main Showreel** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/00_main_showreel.jpg`)* | ✅ YouTube `5ovMl8-rQaE` *(반영 완료)* | 2026 TA 포트폴리오 쇼릴 연결 완료 |
 
-### [Animation] (3개)
+### [Animation] (4개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
 | ✅ | **2026 Works — 2D/3D Action Hybrid Pipeline** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/02_2d_beatemup.jpg`)* | ✅ YouTube `5ovMl8-rQaE` *(반영 완료)* | 3D→2D 하이브리드 액션 파이프라인 쇼릴 연결 완료 |
+| ✅ | **2025 Works — Animation (TOCATOCA)** | ✅ `assets/thumbs/18_tocatoca_2025.jpg` *(반영 완료)* | ✅ `assets/videos/18_tocatoca_2025.mp4` *(반영 완료)* | OVERTHEHAND TOCATOCA 댄스 애니메이션 |
 | ✅ | **2022-2024 Unity3d timeline work** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/01_timeline_split.png`)* | ✅ YouTube `WfTcy1jBMyE` *(반영 완료)* | Unity Timeline 화면분할·만화적 연출 영상 연결 완료 |
 | ✅ | **2020–2021 Works — Smash Legends Animation** | *(YouTube `maxresdefault` 자동 표시 / 별도 교체 시 `assets/thumbs/15_smash_legends_anim.png`)* | ✅ YouTube `SyWvdqA1cZo` *(반영 완료)* | 5MINLAB Smash Legends 애니메이션 & 가챠 연출 |
 
