@@ -1523,6 +1523,101 @@
       max-width: 1150px;
     }
 
+    /* In-Page Fullscreen Image Lightbox */
+    .lightbox-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .lightbox-trigger .lb-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #f8fafc;
+      background: rgba(10, 12, 16, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: 0.86;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+    .lightbox-trigger:hover .lb-hint {
+      opacity: 1;
+      border-color: var(--accent-bright);
+    }
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(8, 10, 14, 0.94);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+    }
+    .img-lightbox.open { display: flex; }
+    .img-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--chrome-bg);
+      border-bottom: 1px solid var(--border-dark);
+      flex-shrink: 0;
+    }
+    .img-lightbox-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .img-lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .img-lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .img-lightbox-stage.is-zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .img-lightbox-stage img {
+      max-width: 96vw;
+      max-height: calc(100vh - 72px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+      cursor: zoom-in;
+      display: block;
+    }
+    .img-lightbox-stage.is-zoomed img {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+      margin: auto;
+    }
+
     .modal-titlebar {
       height: 32px;
       background: var(--chrome-bg);
@@ -2578,6 +2673,20 @@
     </div>
   </div>
 
+  <!-- 8. In-Page Fullscreen Image Lightbox -->
+  <div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="img-lightbox-bar">
+      <span class="img-lightbox-title" id="imgLightboxTitle">Image Preview</span>
+      <div class="img-lightbox-actions">
+        <button type="button" class="dcc-btn" id="imgLightboxZoom">100% 원본</button>
+        <button type="button" class="modal-close" id="imgLightboxClose" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="img-lightbox-stage" id="imgLightboxStage">
+      <img id="imgLightboxImg" src="" alt="" />
+    </div>
+  </div>
+
   <script src="assets/audio/workstation-midi.js"></script>
   <script>
     // =========================================================================
@@ -3600,10 +3709,19 @@
       });
     }
 
+    function hasCardThumb(item) {
+      return Boolean(item.thumb || item.video || item.youtubeId);
+    }
+
     function renderAssets() {
       const list = PROJECTS
         .map((p, idx) => ({ ...p, _idx: idx }))
-        .filter(p => itemMatchesCategory(p, activeCat));
+        .filter(p => itemMatchesCategory(p, activeCat))
+        .sort((a, b) => {
+          const ha = hasCardThumb(a) ? 0 : 1;
+          const hb = hasCardThumb(b) ? 0 : 1;
+          return ha !== hb ? ha - hb : a._idx - b._idx;
+        });
 
       assetGrid.innerHTML = list.map(item => {
         const cats = getItemCategories(item);
@@ -4258,9 +4376,10 @@
         if (activeTab === "compare") {
           bodyEl.innerHTML = `
             <div class="demo-stage-panel" style="gap:10px;">
-              <a href="${item.compareImage}" target="_blank" rel="noopener noreferrer" title="${isEn ? "Click to open full size" : "클릭하면 원본 크기로 크게 열립니다"}" style="display:block; border:1px solid var(--border-dark); border-radius:4px; overflow:hidden; background:#14161b;">
+              <button type="button" class="lightbox-trigger" data-lightbox-src="${item.compareImage}" data-lightbox-title="${isEn ? "FBX Constraint Tool — Before / After Comparison" : "FBX Constraint Tool — 적용 전/후 전체 비교"}" title="${isEn ? "Click to expand in-page" : "클릭하면 현재 화면에서 전체 이미지로 크게 봅니다"}" style="border:1px solid var(--border-dark); border-radius:4px; overflow:hidden; background:#14161b;">
                 <img src="${item.compareImage}" alt="Constraint Tool Before / After Comparison" style="width:100%; height:auto; display:block;" />
-              </a>
+                <span class="lb-hint">${isEn ? "Expand Full View" : "클릭하여 전체 보기"}</span>
+              </button>
               <div style="font-size:11.5px; color:var(--text-sub); line-height:1.6;">${capHtml}</div>
             </div>`;
         } else {
@@ -4316,7 +4435,7 @@
         const isEn = modalLang === "en";
         const hdr = getHdrTexts(isEn);
         const mediaHtml = cur.type === "image"
-          ? `<img src="${cur.src}" alt="${cur.label}" />`
+          ? `<button type="button" class="lightbox-trigger" data-lightbox-src="${cur.src}" data-lightbox-title="${item.title} — ${cur.label}" title="${isEn ? "Click to expand full image" : "클릭하면 현재 화면에서 크게 봅니다"}" style="display:flex; align-items:center; justify-content:center; height:100%;"><img src="${cur.src}" alt="${cur.label}" /><span class="lb-hint">${isEn ? "Expand" : "크게 보기"}</span></button>`
           : `<video src="${cur.src}" controls autoplay ${cur.loop ? "loop muted" : ""} playsinline></video>`;
         container.innerHTML = `
           <div class="demo-wrap">
@@ -4430,9 +4549,9 @@
                 <div style="font-size:11px; color:var(--text-dim); text-align:center;">${hintText}</div>
                 ${ba.propsImage ? `
                 <div class="ba-props-card">
-                  <a href="${ba.propsImage}" target="_blank" rel="noopener noreferrer" title="${isEn ? "Open Inspector image" : "인스펙터 이미지 크게 보기"}">
+                  <button type="button" class="lightbox-trigger" data-lightbox-src="${ba.propsImage}" data-lightbox-title="${isEn ? "2D Impact Frame Shader — Material Inspector" : "2D Impact Frame Shader — 인스펙터 프로퍼티"}" title="${isEn ? "Click to expand Inspector image" : "클릭하면 인스펙터 이미지를 크게 봅니다"}">
                     <img src="${ba.propsImage}" alt="Material Inspector Properties" />
-                  </a>
+                  </button>
                   <div class="ba-props-meta">${propsNote}</div>
                 </div>` : ""}
               </div>`;
@@ -5001,10 +5120,73 @@
       if (target) openModal(Number(target.dataset.inspect));
     });
 
+    // =========================================================================
+    // IN-PAGE FULLSCREEN IMAGE LIGHTBOX
+    // =========================================================================
+    const imgLightbox = document.getElementById("imgLightbox");
+    const imgLightboxImg = document.getElementById("imgLightboxImg");
+    const imgLightboxTitle = document.getElementById("imgLightboxTitle");
+    const imgLightboxStage = document.getElementById("imgLightboxStage");
+    const imgLightboxZoom = document.getElementById("imgLightboxZoom");
+    const imgLightboxClose = document.getElementById("imgLightboxClose");
+
+    function setLightboxZoom(zoomed) {
+      imgLightboxStage.classList.toggle("is-zoomed", zoomed);
+      const isEn = modalLang === "en";
+      imgLightboxZoom.textContent = zoomed
+        ? (isEn ? "Fit Screen" : "화면 맞춤")
+        : (isEn ? "100% Native" : "100% 원본");
+      imgLightboxZoom.classList.toggle("active", zoomed);
+    }
+
+    function openImageLightbox(src, title) {
+      if (!src) return;
+      imgLightboxImg.src = src;
+      imgLightboxImg.alt = title || "Image Preview";
+      imgLightboxTitle.textContent = title || "Image Preview";
+      setLightboxZoom(false);
+      imgLightbox.classList.add("open");
+      imgLightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeImageLightbox() {
+      imgLightbox.classList.remove("open");
+      imgLightbox.setAttribute("aria-hidden", "true");
+      imgLightboxStage.classList.remove("is-zoomed");
+      imgLightboxImg.removeAttribute("src");
+    }
+
+    imgLightboxClose.addEventListener("click", closeImageLightbox);
+    imgLightboxZoom.addEventListener("click", () => {
+      setLightboxZoom(!imgLightboxStage.classList.contains("is-zoomed"));
+    });
+    imgLightboxImg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setLightboxZoom(!imgLightboxStage.classList.contains("is-zoomed"));
+    });
+    imgLightboxStage.addEventListener("click", (e) => {
+      if (e.target === imgLightboxStage) closeImageLightbox();
+    });
+    modalMedia.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-lightbox-src]");
+      if (trigger) {
+        e.preventDefault();
+        openImageLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxTitle || "");
+      }
+    });
+
     document.getElementById("showreelBox").addEventListener("click", openShowreel);
     document.getElementById("modalClose").addEventListener("click", closeModal);
     detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (imgLightbox.classList.contains("open")) {
+          closeImageLightbox();
+        } else {
+          closeModal();
+        }
+      }
+    });
 
     // Rollout collapse toggle
     document.querySelectorAll(".rollout-header").forEach(hdr => {
