@@ -3068,7 +3068,7 @@
         summary: "3ds Max 리깅·애니메이션과 AI 스프라이트 수정 공정을 통합하고 자체 VFX를 결합한 2026 액션 프로토타입.",
         issue: "도트아트가 아닌 일러스트에 가까운 2D 스프라이트 액션 게임 제작을 컨셉아트부터 최종 제작까지 모두 전담, AI 아트의 비일관성을 배제하기 위해 기존의 3D 시퀀스 렌더링을 스프라이트화하였음.",
         fix: "",
-        tags: ["3ds Max", "Unity", "VFX", "Sprite Pipeline"],
+        tags: ["3dsmax", "Rigging", "3D Animation", "Unity", "VFX", "2D Sprite Pipeline"],
         tools: ["max", "unity", "ps", "ae", "ai"],
         youtubeId: "5ovMl8-rQaE",
         thumb: "",
@@ -3084,7 +3084,7 @@
         overview: "OVERTHEHAND에서 작업한<br/>TOCATOCA 댄스 애니메이션입니다.<br/><br/>Rigging 탭에도 있는 Rig Builder Constraint 및<br/>FBX Constraint Tools를 사용하여 캐릭터 본 세팅이 되어 있습니다.",
         issue: "",
         fix: "",
-        tags: ["3D Animation", "Dance", "OverTheHand", "VTuber Avatar"],
+        tags: ["3dsmax", "3D Animation", "Unity Rig Builder", "Unity Constraint", "Real-Time Rigging"],
         tools: ["max", "unity"],
         video: "assets/videos/18_tocatoca_2025.mp4?v=3",
         youtubeId: "",
@@ -3116,7 +3116,7 @@
         overview: "2020~2021년 5MINLAB에서 작업한 Smash Legends 3D 캐릭터 애니메이션 및 아웃게임 연출(가챠 박스 연출) 작업입니다. 저작권은 5MINLAB에 있습니다.",
         issue: "",
         fix: "",
-        tags: ["3D Animation", "Smash Legends", "Out-Game Directing", "Unity"],
+        tags: ["3dsmax", "3D Animation", "Unity", "Out-Game Directing", "Sequence"],
         tools: ["max", "unity"],
         youtubeId: "SyWvdqA1cZo",
         thumb: "",
@@ -3132,7 +3132,7 @@
         overview: "이토이랩에서 작업한 이펙트 모음입니다. 마지막에 나오는 궁극기 연출 씬의 경우 애니메이션은 팀에서 작업하였고 이펙트 파트를 전담하여 제작하였습니다.",
         issue: "",
         fix: "",
-        tags: ["Unity VFX", "Particle", "Ultimate Skill", "eTOYLab"],
+        tags: ["Unity Particle System", "VFX", "Shader", "3dsmax", "Photoshop"],
         tools: ["unity", "max", "ps"],
         youtubeId: "vuvK8IEFags",
         thumb: "",
@@ -3148,7 +3148,7 @@
         overview: "2017~2018년 써니사이드게임즈에서 작업한 이펙트 작업들입니다. 3D 모델링 외 이펙트 리소스 및 연출 전반을 모두 직접 작업하였습니다.",
         issue: "",
         fix: "",
-        tags: ["Unity VFX", "Particle", "VFX Resource", "2017–2018"],
+        tags: ["Unity Particle System", "VFX", "VFX Texture", "3dsmax", "Photoshop"],
         tools: ["unity", "max", "ps"],
         youtubeId: "e5VazF0aEQ8",
         thumb: "",
@@ -3163,7 +3163,7 @@
         summary: "3D 툴에서만 동작하던 어깨·겨드랑이 보조본 Constraint를 Unity 엔진 씬에서 실시간으로 구동하도록 구현.",
         issue: "기존 Unity 파이프라인에서는 트위스트 본에 키값을 Bake해서만 사용해야 했던 구조적 한계",
         fix: "Rig Builder와 Unity Constraint 조합으로 엔진 씬 내 실시간 어깨·겨드랑이 변형 리깅 구현",
-        tags: ["3ds Max", "Unity Rig Builder", "Unity Constraint", "Rigging"],
+        tags: ["3dsmax", "Rigging", "Unity Rig Builder", "Unity Constraint", "Runtime Rigging"],
         tools: ["max", "unity"],
         youtubeId: "",
         thumb: "assets/thumbs/03_shoulder_rig.jpg",
@@ -3216,7 +3216,7 @@
           "<strong>체형별 Constraint &amp; 오프셋 일괄 적용</strong>: Type2 Female M / Type2 Male L 등 체형 프리셋을 선택하면 허벅지(ThighTwist), 가슴(Chest), 상박(UpperArm Twist), 팔꿈치(Elbow), 골반(Hip·Sartorius·SideHip) 보조본에 LookAt / Rotation Constraint와 회전 오프셋을 자동 입력하고 Lock까지 완료합니다.",
           "<strong>누락 본 안내 &amp; 프리팹 자동 저장</strong>: 지정 폴더에 .prefab으로 자동 저장하고, 누락된 본이 있으면 팝업으로 어떤 본이 빠졌는지 바로 알려줍니다. 이후 FBX가 수정될 때는 짝을 이루는 RenewPrefab 툴로 기존 프리팹의 머티리얼·Magica Cloth·콜라이더·Constraint 세팅을 새 FBX로 그대로 옮깁니다."
         ],
-        tags: ["Unity C#", "Unity Constraint", "Constraint_Tool", "RenewPrefab", "VTuber Rigging"],
+        tags: ["Unity Editor C#", "Unity Constraint", "LookAt Constraint", "FBX Pipeline", "Runtime Rigging"],
         tools: ["max", "unity", "ai"],
         youtubeId: "",
         thumb: "assets/thumbs/04_constraint_tool.jpg",
@@ -3309,7 +3309,7 @@
             ]
           }
         ],
-        tags: ["Amplify Shader", "Particle Dissolve", "Custom Vertex Stream", "HDR Color"],
+        tags: ["Unity ShaderLab", "Amplify Shader", "Particle Dissolve", "Custom Vertex Stream", "HDR Color"],
         tools: ["unity", "ps"],
         youtubeId: "",
         thumb: "",
@@ -3382,7 +3382,7 @@
             ]
           }
         ],
-        tags: ["eTOYLab", "Ocean Water", "OpenGL ES 3.0", "Vertex Ripple", "3-Axis Glitch"],
+        tags: ["Unity ShaderLab", "Amplify Shader", "OpenGL ES 3.0", "Vertex Displacement", "Fresnel Glitch"],
         tools: ["unity", "ps"],
         youtubeId: "",
         thumb: "",
@@ -3438,7 +3438,7 @@
             ]
           }
         ],
-        tags: ["2-Sided Opaque", "Dual HDR Color", "Sprite Overlay", "Hit Flash"],
+        tags: ["Unity ShaderLab", "Amplify Shader", "2-Sided Dissolve", "HDR Color", "Sprite Overlay"],
         tools: ["unity", "ps"],
         youtubeId: "",
         thumb: "",
@@ -3479,7 +3479,7 @@
             ]
           }
         ],
-        tags: ["Impact Frame", "GrabPass", "Amplify Shader", "Overlay VFX"],
+        tags: ["Unity ShaderLab", "Amplify Shader", "GrabPass", "Polar Coordinates", "2D Post-Process"],
         tools: ["unity", "ase"],
         video: "assets/videos/11_shader_impact_frame.mp4",
         videoMuted: true,
@@ -3510,7 +3510,7 @@
           "<strong>화면비 제어 &amp; JSON 데이터 교환</strong>: 16:9·19.5:9 등 화면비 프리셋, 통합 ScriptableObject 프로필 및 GUID+FileID JSON Export/Import 지원",
           "<strong>1클릭 프로시저럴 데모 내장</strong>: 외부 에셋 없이 즉시 체험 가능한 데모 생성기 및 EditMode 단위 테스트 포함"
         ],
-        tags: ["Unity UPM", "UI Toolkit", "PreviewScene", "VFX · Audio", "AI-Assisted"],
+        tags: ["Unity C#", "UPM Package", "UI Toolkit (UXML/USS)", "PreviewRenderUtility", "JSON Pipeline"],
         tools: ["unity", "ai"],
         video: "assets/videos/Unity3d_script_DirectionTool.mp4",
         youtubeId: "",
@@ -3535,8 +3535,8 @@
           "<strong>예전 본 연결 자동 교체</strong>: 복사한 컴포넌트 안에 남아 있는 구 프리팹 본·오브젝트 참조를 전부 찾아 새 FBX의 같은 이름 본으로 자동 다시 연결합니다."
         ],
         impact: { before: "30–60분 / 캐릭터", after: "1클릭 (수 초)" },
-        tags: ["Unity C#", "RenewPrefab", "Magica Cloth", "Pipeline"],
-        tools: ["unity", "max", "ai"],
+        tags: ["Unity Editor C#", "Prefab Pipeline", "AssetPostprocessor", "Magica Cloth", "SerializedObject"],
+        tools: ["unity", "ai"],
         youtubeId: "",
         thumb: "",
         github: "https://github.com/ta-yeom/ta-scripts/blob/main/Unity3D_Scripts/RenewPrefab.cs",
@@ -3586,7 +3586,7 @@
             captionEn: "Close-up showing Vertex Alpha tapered outlines (authored via Vertex Color Pallet), Fake SSS shadow tinting, Rim Light, and RGBA mask hair dyeing in the 3dsmax viewport."
           }
         ],
-        tags: ["3dsmax", "HLSL (.fx)", "Poiyomi Style", "Vertex Alpha", "RGBA Mask"],
+        tags: ["3dsmax", "DirectX HLSL (.fx)", "NPR Toon Shading", "Vertex Alpha Outline", "RGBA Mask"],
         tools: ["max", "unity"],
         youtubeId: "",
         thumb: "assets/thumbs/14_max_poiyomi_yeomtools.jpg",
@@ -3637,8 +3637,8 @@
             captionEn: "3dsmax viewport example adjusting stylized character hair dyeing and outline weight values by pairing Vertex Color Pallet with 3dsmax Fake Poiyomi HLSL. (Click to expand)"
           }
         ],
-        tags: ["3dsmax", "MaxScript", "_YEOMTOOLS", "Vertex Color", "Keyframe"],
-        tools: ["max"],
+        tags: ["3dsmax", "MaxScript (.mcr)", "Vertex Color / Alpha", "Keyframe Culling", "Custom Attributes"],
+        tools: ["max", "ai"],
         youtubeId: "",
         thumb: "assets/thumbs/19_yeomtools_pack.jpg",
         github: "https://github.com/ta-yeom/ta-scripts/tree/main/3DsMAX_Scripts",
