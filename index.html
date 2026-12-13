@@ -3284,23 +3284,23 @@
       },
       {
         mediaId: "14_max_poiyomi_yeomtools",
-        title: "3ds Max Fake Poiyomi HLSL",
+        title: "3dsmax Fake Poiyomi HLSL",
         categories: ["shader", "tools"],
-        nodeType: "3ds Max HLSL",
-        summary: "Unity Poiyomi 셰이더의 툰 쉐이딩·Vertex Alpha 아웃라인·RGBA 마스크 염색을 3ds Max 뷰포트에서 바로 확인하는 커스텀 HLSL(.fx) 셰이더.",
-        overview: "서브컬처·버추얼 아바타 작업에서 많이 사용하는 Unity Poiyomi 셰이더의 주요 표현을 3ds Max 뷰포트에서 바로 미리 볼 수 있도록 제작한 커스텀 HLSL(DirectX Shader)입니다. 3ds Max 2026과 Unity 2022.3 + Poiyomi 8.1 환경을 기준으로 제작했습니다.",
-        issue: "3ds Max 기본 뷰포트에서는 Poiyomi의 툰 쉐이딩이나 Vertex Alpha 기반 아웃라인 두께를 확인할 수 없어, 매번 FBX로 익스포트해 Unity에서 확인해야 하는 반복 작업을 줄이기 위해 제작했습니다.",
+        nodeType: "3dsmax HLSL",
+        summary: "Unity Poiyomi 셰이더의 툰 쉐이딩·Vertex Alpha 아웃라인·RGBA 마스크 염색을 3dsmax 뷰포트에서 바로 확인하는 커스텀 HLSL(.fx) 셰이더.",
+        overview: "서브컬처·버추얼 아바타 작업에서 많이 사용하는 Unity Poiyomi 셰이더의 주요 표현을 3dsmax 뷰포트에서 바로 미리 볼 수 있도록 제작한 커스텀 HLSL(DirectX Shader)입니다. 3dsmax 2026과 Unity 2022.3 + Poiyomi 8.1 환경을 기준으로 제작했으며, Scripts 탭의 <strong>3dsmax _YEOMTOOLS MaxScripts (Vertex Color Pallet)</strong>와 서로 연동해 아웃라인 weight(버텍스 알파) 값을 뷰포트에서 실시간으로 조절하며 작업했습니다.",
+        issue: "3dsmax 기본 뷰포트에서는 Poiyomi의 툰 쉐이딩이나 Vertex Alpha 기반 아웃라인 두께를 확인할 수 없어, 매번 FBX로 익스포트해 Unity에서 확인해야 하는 반복 작업을 줄이기 위해 제작했습니다.",
         keyPoints: [
           "<strong>Rim Light (뷰포트 최적화)</strong>: Thickness·Color·Power(강도)를 지원하며, 뷰포트 연산 부담을 줄이기 위해 <code>pow</code> 노드를 사용하지 않고 가볍게 구현했습니다.",
-          "<strong>Vertex Alpha 연동 아웃라인</strong>: 아웃라인 컬러와 굵기를 조절할 수 있으며, 버텍스 알파 값에 따라 머리카락 끝단 등의 외곽선 두께가 자연스럽게 줄어들도록 연동했습니다.",
+          "<strong>Vertex Alpha 연동 아웃라인 (Vertex Color Pallet 연동)</strong>: 아웃라인 컬러와 굵기를 조절할 수 있으며, <code>3dsmax _YEOMTOOLS MaxScripts</code>의 <strong>Vertex Color Pallet</strong>로 버텍스 알파 값을 입력해 머리카락 끝단 등의 아웃라인 weight를 서로 연동·조절합니다.",
           "<strong>Fake SSS 텍스처</strong>: 원신 스타일처럼 별도 SSS 텍스처를 연결해 그림자 영역의 색감을 직관적으로 제어할 수 있습니다.",
           "<strong>RGBA 4채널 마스크 염색</strong>: 마스크 텍스처 한 장의 R·G·B·A 채널별로 부위 색상을 실시간 염색할 수 있으며, 무채색 디퓨즈(헤어)는 Albedo + 마스크 컬러로, 피부처럼 원색 유지가 필요한 파츠도 함께 자연스럽게 표현됩니다."
         ],
         galleryHeader: {
           titleKo: "뷰포트 시연 & 스샷 (3종)",
           titleEn: "Viewport Demo & Captures (3)",
-          subKo: "3ds Max DirectX HLSL Shader",
-          subEn: "3ds Max DirectX HLSL Shader"
+          subKo: "3dsmax DirectX HLSL Shader",
+          subEn: "3dsmax DirectX HLSL Shader"
         },
         mediaGallery: [
           {
@@ -3308,25 +3308,25 @@
             label: "01. RGBA 마스크 염색 시연",
             src: "assets/videos/14_max_poiyomi_hlsl_demo.mp4",
             loop: true,
-            captionKo: "3ds Max 뷰포트에서 Albedo 컬러와 R·G·B·A 4채널 마스크 컬러를 실시간으로 바꿔 헤어 파츠를 염색하는 시연입니다.",
-            captionEn: "Real-time 3ds Max viewport demo adjusting Albedo and R/G/B/A 4-channel mask colors to dye hair regions on the fly."
+            captionKo: "3dsmax 뷰포트에서 Albedo 컬러와 R·G·B·A 4채널 마스크 컬러를 실시간으로 바꿔 헤어 파츠를 염색하는 시연입니다.",
+            captionEn: "Real-time 3dsmax viewport demo adjusting Albedo and R/G/B/A 4-channel mask colors to dye hair regions on the fly."
           },
           {
             type: "image",
             label: "02. DirectX 셰이더 UI",
             src: "assets/thumbs/14_poiyomi_viewport.jpg",
-            captionKo: "3ds Max DirectX Shader 슬롯에 ba_outline_vertexalpha.fx를 적용한 전체 캐릭터 뷰포트와 파라미터(Rim Light, Outline, RGBA Mask, Diffuse/SSS/Mask 텍스처) 구성입니다.",
+            captionKo: "3dsmax DirectX Shader 슬롯에 ba_outline_vertexalpha.fx를 적용한 전체 캐릭터 뷰포트와 파라미터(Rim Light, Outline, RGBA Mask, Diffuse/SSS/Mask 텍스처) 구성입니다.",
             captionEn: "Full character viewport and DirectX Shader parameter UI (Rim Light, Outline, RGBA Mask, Diffuse/SSS/Mask textures) running ba_outline_vertexalpha.fx."
           },
           {
             type: "image",
             label: "03. 아웃라인 & SSS 클로즈업",
             src: "assets/thumbs/14_poiyomi_outline.jpg",
-            captionKo: "Vertex Alpha로 끝단이 가늘어지는 아웃라인, Fake SSS 그림자 색감, Rim Light와 RGBA 마스크 염색이 적용된 헤어 클로즈업입니다.",
-            captionEn: "Close-up showing Vertex Alpha tapered outlines, Fake SSS shadow tinting, Rim Light, and RGBA mask hair dyeing directly in the 3ds Max viewport."
+            captionKo: "Vertex Color Pallet로 입력한 Vertex Alpha에 따라 끝단이 가늘어지는 아웃라인, Fake SSS 그림자 색감, Rim Light와 RGBA 마스크 염색이 적용된 헤어 클로즈업입니다.",
+            captionEn: "Close-up showing Vertex Alpha tapered outlines (authored via Vertex Color Pallet), Fake SSS shadow tinting, Rim Light, and RGBA mask hair dyeing in the 3dsmax viewport."
           }
         ],
-        tags: ["3ds Max", "HLSL (.fx)", "Poiyomi Style", "Vertex Alpha", "RGBA Mask"],
+        tags: ["3dsmax", "HLSL (.fx)", "Poiyomi Style", "Vertex Alpha", "RGBA Mask"],
         tools: ["max", "unity"],
         youtubeId: "",
         thumb: "assets/thumbs/14_max_poiyomi_yeomtools.jpg",
@@ -3335,22 +3335,22 @@
       },
       {
         mediaId: "19_yeomtools_pack",
-        title: "3ds Max _YEOMTOOLS MaxScripts (3종)",
+        title: "3dsmax _YEOMTOOLS MaxScripts (3종)",
         categories: ["tools"],
-        nodeType: "3ds Max MaxScript",
-        summary: "3ds Max 실무 파이프라인용 자작 맥스스크립트 3종 — Vertex Color Pallet, Key Sequence Deleter, Remove Custom Attributes.",
-        overview: "3ds Max에서 캐릭터 버텍스 컬러·알파 입력, Spring Magic 이후 과밀한 키프레임 솎아내기, Blender·FBX 임포트 시 남는 사용자 정의 속성(Custom Attributes) 제거 등 반복적인 실무 문제를 빠르게 해결하기 위해 제작한 <code>_YEOMTOOLS</code> 매크로스크립트 3종입니다.",
+        nodeType: "3dsmax MaxScript",
+        summary: "3dsmax 실무 파이프라인용 자작 맥스스크립트 3종 — Vertex Color Pallet, Key Sequence Deleter, Remove Custom Attributes.",
+        overview: "3dsmax에서 캐릭터 버텍스 컬러·알파 입력, Spring Magic 이후 과밀한 키프레임 솎아내기, Blender·FBX 임포트 시 남는 사용자 정의 속성(Custom Attributes) 제거 등 반복적인 실무 문제를 빠르게 해결하기 위해 제작한 <code>_YEOMTOOLS</code> 매크로스크립트 3종입니다. 특히 <strong>Vertex Color Pallet</strong>는 Shader 탭의 <strong>3dsmax Fake Poiyomi HLSL</strong>과 서로 연동해 3dsmax 뷰포트에서 캐릭터 아웃라인 weight(버텍스 알파) 값을 실시간으로 조절하는 데 활용했습니다.",
         issue: "버텍스 컬러 브러시보다 정확한 수치 입력이 필요한 서브컬처·이펙트 작업, Spring Magic 베이크 후 모든 프레임에 쌓이는 키 관리와 커브 튐 문제, Reset XForm으로도 지워지지 않고 본·바이패드에 남아 FBX 익스포트 오류를 유발하는 Custom Attributes 문제를 해결했습니다.",
         keyPoints: [
-          "<strong>01 · Vertex Color Pallet (<code>_YEOMTOOLS-vertexcolor_pallet.mcr</code>)</strong>: Editable Poly 버텍스 선택 상태에서 R·G·B·A 채널별로 <code>0</code>–<code>1</code>(0.1 단위) 값을 원클릭 입력하며, 비활성 RGB 채널은 기존 값을 유지합니다. <code>VC_on</code> / <code>VA_on</code> / <code>V_OFF</code>로 뷰포트 표시를 즉시 전환해 이펙트 알파·아웃라인 웨이트 작업 속도를 높입니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-vertexcolor_pallet.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/8\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
+          "<strong>01 · Vertex Color Pallet (<code>_YEOMTOOLS-vertexcolor_pallet.mcr</code>)</strong>: Editable Poly 버텍스 선택 상태에서 R·G·B·A 채널별로 <code>0</code>–<code>1</code>(0.1 단위) 값을 원클릭 입력하며, 비활성 RGB 채널은 기존 값을 유지합니다. <strong>3dsmax Fake Poiyomi HLSL</strong>과 서로 연동해 버텍스 알파 기반 아웃라인 weight 값을 조절하며, <code>VC_on</code> / <code>VA_on</code> / <code>V_OFF</code>로 뷰포트 표시를 즉시 전환합니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-vertexcolor_pallet.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/8\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
           "<strong>02 · Key Sequence Deleter (<code>_YEOMTOOLS-RemoveKeyFrame.mcr</code>)</strong>: Spring Magic 등 베이크 직후 모든 프레임에 생성된 키를 정리하는 키 솎아내기 툴입니다. 활성 구간 또는 사용자 지정 구간에서 배수 프레임만 유지(Keep) 또는 삭제(Delete)하며, Bone·Biped 구분 없이 <code>with redraw off</code>와 <code>undo</code>로 안전하고 빠르게 처리합니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-RemoveKeyFrame.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/10\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
-          "<strong>03 · Remove Custom Attributes (<code>_YEOMTOOLS-remove_Attributes.mcr</code>)</strong>: 3ds Max 구버전이나 Blender FBX 임포트 시 메시·Bone·Biped에 남아 FBX 익스포트 버그를 유발하는 <code>custAttributes</code>를 다중 선택 후 원클릭으로 역순 일괄 삭제합니다. 일반 오브젝트 속성이나 모디파이어 스택은 건드리지 않습니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-remove_Attributes.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/2\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)"
+          "<strong>03 · Remove Custom Attributes (<code>_YEOMTOOLS-remove_Attributes.mcr</code>)</strong>: 3dsmax 구버전이나 Blender FBX 임포트 시 메시·Bone·Biped에 남아 FBX 익스포트 버그를 유발하는 <code>custAttributes</code>를 다중 선택 후 원클릭으로 역순 일괄 삭제합니다. 일반 오브젝트 속성이나 모디파이어 스택은 건드리지 않습니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-remove_Attributes.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/2\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)"
         ],
         galleryHeader: {
           titleKo: "_YEOMTOOLS 실전 시연 (3종)",
           titleEn: "_YEOMTOOLS Live Demos (3)",
-          subKo: "3ds Max MacroScript Pack",
-          subEn: "3ds Max MacroScript Pack"
+          subKo: "3dsmax MacroScript Pack",
+          subEn: "3dsmax MacroScript Pack"
         },
         mediaGallery: [
           {
@@ -3366,18 +3366,18 @@
             label: "02. Key Sequence Deleter",
             src: "assets/videos/19_yeomtools_removekey.mp4",
             loop: true,
-            captionKo: "Spring Magic 이후 모든 프레임에 생성된 본 키프레임을 Keep(5프레임 배수 유지) 모드로 한 번에 솎아내는 3ds Max 시연입니다.",
-            captionEn: "Live 3ds Max demo culling dense every-frame Spring Magic keyframes on a bone chain down to clean 5-frame intervals in Keep mode."
+            captionKo: "Spring Magic 이후 모든 프레임에 생성된 본 키프레임을 Keep(5프레임 배수 유지) 모드로 한 번에 솎아내는 3dsmax 시연입니다.",
+            captionEn: "Live 3dsmax demo culling dense every-frame Spring Magic keyframes on a bone chain down to clean 5-frame intervals in Keep mode."
           },
           {
             type: "image",
             label: "03. Vertex Color 적용 예시",
             src: "assets/thumbs/19_yeomtools_vc_char.jpg",
-            captionKo: "서브컬처 캐릭터 헤어의 염색·아웃라인 웨이트 제어를 위해 버텍스 컬러·알파를 적용한 3ds Max 뷰포트 예시입니다. (클릭 시 전체 화면 확대)",
-            captionEn: "3ds Max viewport example showing Vertex Color/Alpha applied to stylized character hair for dyeing and outline width control. (Click to expand)"
+            captionKo: "3dsmax Fake Poiyomi HLSL과 Vertex Color Pallet를 연동해 서브컬처 캐릭터 헤어의 염색·아웃라인 weight 값을 조절한 3dsmax 뷰포트 예시입니다. (클릭 시 전체 화면 확대)",
+            captionEn: "3dsmax viewport example adjusting stylized character hair dyeing and outline weight values by pairing Vertex Color Pallet with 3dsmax Fake Poiyomi HLSL. (Click to expand)"
           }
         ],
-        tags: ["3ds Max", "MaxScript", "_YEOMTOOLS", "Vertex Color", "Keyframe"],
+        tags: ["3dsmax", "MaxScript", "_YEOMTOOLS", "Vertex Color", "Keyframe"],
         tools: ["max"],
         youtubeId: "",
         thumb: "assets/thumbs/19_yeomtools_pack.jpg",
@@ -3617,22 +3617,22 @@
         impact: { beforeLabel: "Manual Re-setup", before: "30–60 min / char", after: "1-Click (Seconds)" }
       },
       "14_max_poiyomi_yeomtools": {
-        title: "3ds Max Fake Poiyomi HLSL",
-        overview: "A custom DirectX HLSL viewport shader built for 3ds Max so modelers can preview Unity Poiyomi-style toon shading, Vertex Alpha outlines, and RGBA mask dyeing directly inside 3ds Max (built for 3ds Max 2026 and Unity 2022.3 + Poiyomi 8.1).",
-        issue: "The default 3ds Max viewport cannot preview Poiyomi toon shading or Vertex Alpha outline widths, forcing tedious repeated FBX export round-trips to Unity just to check look-dev.",
+        title: "3dsmax Fake Poiyomi HLSL",
+        overview: "A custom DirectX HLSL viewport shader built for 3dsmax so modelers can preview Unity Poiyomi-style toon shading, Vertex Alpha outlines, and RGBA mask dyeing directly inside 3dsmax (built for 3dsmax 2026 and Unity 2022.3 + Poiyomi 8.1). Paired directly with <strong>Vertex Color Pallet</strong> from <strong>3dsmax _YEOMTOOLS MaxScripts</strong> to adjust outline weight values in real time inside the viewport.",
+        issue: "The default 3dsmax viewport cannot preview Poiyomi toon shading or Vertex Alpha outline widths, forcing tedious repeated FBX export round-trips to Unity just to check look-dev.",
         keyPoints: [
           "<strong>Viewport-Optimized Rim Light</strong>: Supports thickness, color, and intensity controls without using a heavy <code>pow</code> operation to keep the viewport lightweight.",
-          "<strong>Vertex Alpha Linked Outline</strong>: Controls outline color and width while scaling thickness with Vertex Alpha so fine regions like hair tips taper cleanly.",
+          "<strong>Vertex Alpha Linked Outline (Paired with Vertex Color Pallet)</strong>: Controls outline color and width while working together with <strong>Vertex Color Pallet</strong> (<code>3dsmax _YEOMTOOLS MaxScripts</code>) to adjust Vertex Alpha outline weight values so areas like hair tips taper cleanly.",
           "<strong>Fake SSS Texture</strong>: Connects a dedicated SSS texture to style shadow-region coloration directly, similar to cel-shaded anime games.",
           "<strong>4-Channel RGBA Mask Dyeing</strong>: Dyes separate character regions in real time via a single RGBA mask texture—supporting grayscale diffuse dyeing (e.g., hair via Albedo + RGBA) as well as preserving base skin colors."
         ]
       },
       "19_yeomtools_pack": {
-        title: "3ds Max _YEOMTOOLS MaxScripts (3 Tools)",
-        overview: "A suite of 3 custom <code>_YEOMTOOLS</code> toolbar MacroScripts for 3ds Max built to speed up everyday production tasks: exact Vertex Color/Alpha input, keyframe culling after Spring Magic bakes, and purging stubborn Custom Attributes left by Blender/FBX imports.",
+        title: "3dsmax _YEOMTOOLS MaxScripts (3 Tools)",
+        overview: "A suite of 3 custom <code>_YEOMTOOLS</code> toolbar MacroScripts for 3dsmax built to speed up everyday production tasks: exact Vertex Color/Alpha input, keyframe culling after Spring Magic bakes, and purging stubborn Custom Attributes left by Blender/FBX imports. In particular, <strong>Vertex Color Pallet</strong> works directly alongside <strong>3dsmax Fake Poiyomi HLSL</strong> to tune character outline weight (Vertex Alpha) values live inside the 3dsmax viewport.",
         issue: "Solved three recurring production bottlenecks: painting exact Vertex Color/Alpha values faster than brushes, cleaning dense every-frame Spring Magic keys that cause curve pops and bloated timelines, and removing persistent Custom Attributes on Bones/Biped that survive Reset XForm and break FBX exports.",
         keyPoints: [
-          "<strong>01 · Vertex Color Pallet (<code>_YEOMTOOLS-vertexcolor_pallet.mcr</code>)</strong>: Applies exact <code>0</code>–<code>1</code> (0.1 step) presets per R/G/B/A channel to selected Editable Poly vertices while preserving untouched RGB channels, with <code>VC_on</code> / <code>VA_on</code> / <code>V_OFF</code> viewport toggles for VFX alpha and outline weight painting. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-vertexcolor_pallet.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/8\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
+          "<strong>01 · Vertex Color Pallet (<code>_YEOMTOOLS-vertexcolor_pallet.mcr</code>)</strong>: Applies exact <code>0</code>–<code>1</code> (0.1 step) presets per R/G/B/A channel to selected Editable Poly vertices while preserving untouched RGB channels. Used together with <strong>3dsmax Fake Poiyomi HLSL</strong> to control Vertex Alpha outline weight values, with <code>VC_on</code> / <code>VA_on</code> / <code>V_OFF</code> viewport toggles. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-vertexcolor_pallet.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/8\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
           "<strong>02 · Key Sequence Deleter (<code>_YEOMTOOLS-RemoveKeyFrame.mcr</code>)</strong>: Recursively traverses animation controllers on Bones or Biped to Keep or Delete keys at frame multiples within Active or Custom ranges, wrapped in <code>with redraw off</code> and <code>undo</code> for fast, safe cleanup after Spring Magic. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-RemoveKeyFrame.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/10\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
           "<strong>03 · Remove Custom Attributes (<code>_YEOMTOOLS-remove_Attributes.mcr</code>)</strong>: Batch-deletes lingering <code>custAttributes</code> in reverse order across multi-selected meshes, Bones, and Biped nodes in one click without touching standard object properties or modifier stacks. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-remove_Attributes.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/2\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)"
         ]

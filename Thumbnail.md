@@ -70,8 +70,8 @@
 | :---: | --- | --- | --- | --- |
 | ✅ | **Unity Direction Tool (연출 프리뷰 툴)** | *(영상 2초 프레임 자동 표시 중 / 별도 교체 시 `assets/thumbs/12_direction_tool.png`)* | ✅ `assets/videos/Unity3d_script_DirectionTool.mp4` *(반영 완료)* | 실제 Unity 리뷰 영상 연결 완료 |
 | ⚡ | **Unity RenewPrefab Pipeline Tool** | `assets/thumbs/13_renew_prefab.png` *(선택)* | `assets/videos/13_renew_prefab.mp4` *(선택)* | 현재 인터랙티브 데모 적용됨 (실제 Unity 실행 녹화 선택 추가) |
-| ✅ | **3ds Max Fake Poiyomi HLSL** | ✅ `assets/thumbs/14_max_poiyomi_yeomtools.jpg` + `_viewport`/`_outline.jpg` *(반영 완료)* | ✅ `assets/videos/14_max_poiyomi_hlsl_demo.mp4` *(반영 완료)* | 3ds Max 뷰포트 RGBA 마스크 염색 시연 + DirectX 셰이더 UI + 아웃라인/SSS 클로즈업 3-탭 갤러리 완료 |
-| ✅ | **3ds Max _YEOMTOOLS MaxScripts (3종)** | ✅ `assets/thumbs/19_yeomtools_pack.jpg` + `_vc_char.jpg` *(반영 완료)* | ✅ `assets/videos/19_yeomtools_vertexcolor.mp4` + `_removekey.mp4` *(반영 완료)* | Vertex Color Pallet · Key Sequence Deleter 시연 영상 2종 + 적용 스샷 3-탭 갤러리 완료 |
+| ✅ | **3dsmax Fake Poiyomi HLSL** | ✅ `assets/thumbs/14_max_poiyomi_yeomtools.jpg` + `_viewport`/`_outline.jpg` *(반영 완료)* | ✅ `assets/videos/14_max_poiyomi_hlsl_demo.mp4` *(반영 완료)* | 3dsmax 뷰포트 RGBA 마스크 염색 시연 + DirectX 셰이더 UI + 아웃라인/SSS 클로즈업 3-탭 갤러리 완료 |
+| ✅ | **3dsmax _YEOMTOOLS MaxScripts (3종)** | ✅ `assets/thumbs/19_yeomtools_pack.jpg` + `_vc_char.jpg` *(반영 완료)* | ✅ `assets/videos/19_yeomtools_vertexcolor.mp4` + `_removekey.mp4` *(반영 완료)* | Vertex Color Pallet · Key Sequence Deleter 시연 영상 2종 + 적용 스샷 3-탭 갤러리 완료 |
 
 ---
 
