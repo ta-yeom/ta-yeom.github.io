@@ -3168,18 +3168,54 @@
       },
       {
         mediaId: "14_max_poiyomi_yeomtools",
-        title: "3ds Max Poiyomi HLSL & _YEOMTOOLS Scripts",
-        categories: ["tools"],
-        nodeType: "HLSL & MaxScript",
-        summary: "Poiyomi Vertex Alpha 아웃라인을 3ds Max 뷰포트에서 미리보는 HLSL 셰이더와 실무 보조 MaxScript 모음.",
-        issue: "3ds Max에서 Vertex Alpha 아웃라인 확인 불가 및 블렌더/VRM 연동 시 불필요한 Custom Attributes 누적",
-        fix: "뷰포트용 HLSL(.fx) + Vertex Alpha Pallet + remove_Attributes·Key Sequence Deleter 스크립트 제작",
-        tags: ["3ds Max", "HLSL", "MaxScript", "_YEOMTOOLS"],
-        tools: ["max", "unity", "ae"],
+        title: "3ds Max Fake Poiyomi HLSL",
+        categories: ["shader", "tools"],
+        nodeType: "3ds Max HLSL",
+        summary: "Unity Poiyomi 셰이더의 툰 쉐이딩·Vertex Alpha 아웃라인·RGBA 마스크 염색을 3ds Max 뷰포트에서 바로 확인하는 커스텀 HLSL(.fx) 셰이더.",
+        overview: "서브컬처·버추얼 아바타 작업에서 많이 사용하는 Unity Poiyomi 셰이더의 주요 표현을 3ds Max 뷰포트에서 바로 미리 볼 수 있도록 제작한 커스텀 HLSL(DirectX Shader)입니다. 3ds Max 2026과 Unity 2022.3 + Poiyomi 8.1 환경을 기준으로 제작했습니다.",
+        issue: "3ds Max 기본 뷰포트에서는 Poiyomi의 툰 쉐이딩이나 Vertex Alpha 기반 아웃라인 두께를 확인할 수 없어, 매번 FBX로 익스포트해 Unity에서 확인해야 하는 반복 작업을 줄이기 위해 제작했습니다.",
+        keyPoints: [
+          "<strong>Rim Light (뷰포트 최적화)</strong>: Thickness·Color·Power(강도)를 지원하며, 뷰포트 연산 부담을 줄이기 위해 <code>pow</code> 노드를 사용하지 않고 가볍게 구현했습니다.",
+          "<strong>Vertex Alpha 연동 아웃라인</strong>: 아웃라인 컬러와 굵기를 조절할 수 있으며, 버텍스 알파 값에 따라 머리카락 끝단 등의 외곽선 두께가 자연스럽게 줄어들도록 연동했습니다.",
+          "<strong>Fake SSS 텍스처</strong>: 원신 스타일처럼 별도 SSS 텍스처를 연결해 그림자 영역의 색감을 직관적으로 제어할 수 있습니다.",
+          "<strong>RGBA 4채널 마스크 염색</strong>: 마스크 텍스처 한 장의 R·G·B·A 채널별로 부위 색상을 실시간 염색할 수 있으며, 무채색 디퓨즈(헤어)는 Albedo + 마스크 컬러로, 피부처럼 원색 유지가 필요한 파츠도 함께 자연스럽게 표현됩니다."
+        ],
+        galleryHeader: {
+          titleKo: "뷰포트 시연 & 스샷 (3종)",
+          titleEn: "Viewport Demo & Captures (3)",
+          subKo: "3ds Max DirectX HLSL Shader",
+          subEn: "3ds Max DirectX HLSL Shader"
+        },
+        mediaGallery: [
+          {
+            type: "video",
+            label: "01. RGBA 마스크 염색 시연",
+            src: "assets/videos/14_max_poiyomi_hlsl_demo.mp4",
+            loop: true,
+            captionKo: "3ds Max 뷰포트에서 Albedo 컬러와 R·G·B·A 4채널 마스크 컬러를 실시간으로 바꿔 헤어 파츠를 염색하는 시연입니다.",
+            captionEn: "Real-time 3ds Max viewport demo adjusting Albedo and R/G/B/A 4-channel mask colors to dye hair regions on the fly."
+          },
+          {
+            type: "image",
+            label: "02. DirectX 셰이더 UI",
+            src: "assets/thumbs/14_poiyomi_viewport.jpg",
+            captionKo: "3ds Max DirectX Shader 슬롯에 ba_outline_vertexalpha.fx를 적용한 전체 캐릭터 뷰포트와 파라미터(Rim Light, Outline, RGBA Mask, Diffuse/SSS/Mask 텍스처) 구성입니다.",
+            captionEn: "Full character viewport and DirectX Shader parameter UI (Rim Light, Outline, RGBA Mask, Diffuse/SSS/Mask textures) running ba_outline_vertexalpha.fx."
+          },
+          {
+            type: "image",
+            label: "03. 아웃라인 & SSS 클로즈업",
+            src: "assets/thumbs/14_poiyomi_outline.jpg",
+            captionKo: "Vertex Alpha로 끝단이 가늘어지는 아웃라인, Fake SSS 그림자 색감, Rim Light와 RGBA 마스크 염색이 적용된 헤어 클로즈업입니다.",
+            captionEn: "Close-up showing Vertex Alpha tapered outlines, Fake SSS shadow tinting, Rim Light, and RGBA mask hair dyeing directly in the 3ds Max viewport."
+          }
+        ],
+        tags: ["3ds Max", "HLSL (.fx)", "Poiyomi Style", "Vertex Alpha", "RGBA Mask"],
+        tools: ["max", "unity"],
         youtubeId: "",
-        thumb: "",
-        github: "https://github.com/ta-yeom/ta-scripts",
-        blog: ""
+        thumb: "assets/thumbs/14_max_poiyomi_yeomtools.jpg",
+        github: "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/3dsmax/ba_outline_vertexalpha.fx",
+        blog: "https://yeomgun.tistory.com/9"
       }
     ];
 
@@ -3414,10 +3450,15 @@
         impact: { beforeLabel: "Manual Re-setup", before: "30–60 min / char", after: "1-Click (Seconds)" }
       },
       "14_max_poiyomi_yeomtools": {
-        title: "3ds Max Poiyomi HLSL & _YEOMTOOLS Scripts",
-        overview: "A collection of production MaxScripts and an HLSL viewport shader for previewing Poiyomi Vertex Alpha outlines directly inside 3ds Max.",
-        issue: "Unable to preview Vertex Alpha outlines inside 3ds Max, plus unwanted Custom Attributes accumulating during Blender/VRM pipeline transfers.",
-        fix: "Created a viewport HLSL (.fx) shader, Vertex Alpha Pallet, remove_Attributes cleaner, and Key Sequence Deleter MaxScripts."
+        title: "3ds Max Fake Poiyomi HLSL",
+        overview: "A custom DirectX HLSL viewport shader built for 3ds Max so modelers can preview Unity Poiyomi-style toon shading, Vertex Alpha outlines, and RGBA mask dyeing directly inside 3ds Max (built for 3ds Max 2026 and Unity 2022.3 + Poiyomi 8.1).",
+        issue: "The default 3ds Max viewport cannot preview Poiyomi toon shading or Vertex Alpha outline widths, forcing tedious repeated FBX export round-trips to Unity just to check look-dev.",
+        keyPoints: [
+          "<strong>Viewport-Optimized Rim Light</strong>: Supports thickness, color, and intensity controls without using a heavy <code>pow</code> operation to keep the viewport lightweight.",
+          "<strong>Vertex Alpha Linked Outline</strong>: Controls outline color and width while scaling thickness with Vertex Alpha so fine regions like hair tips taper cleanly.",
+          "<strong>Fake SSS Texture</strong>: Connects a dedicated SSS texture to style shadow-region coloration directly, similar to cel-shaded anime games.",
+          "<strong>4-Channel RGBA Mask Dyeing</strong>: Dyes separate character regions in real time via a single RGBA mask texture—supporting grayscale diffuse dyeing (e.g., hair via Albedo + RGBA) as well as preserving base skin colors."
+        ]
       }
     };
 
@@ -4245,29 +4286,47 @@
     function mountMediaGalleryModal(container, item) {
       let activeIdx = 0;
 
+      function getHdrTexts(isEn) {
+        if (item.galleryHeader) {
+          return {
+            title: isEn ? item.galleryHeader.titleEn : item.galleryHeader.titleKo,
+            sub: isEn ? item.galleryHeader.subEn : item.galleryHeader.subKo
+          };
+        }
+        return {
+          title: isEn ? `Media Breakdown (${item.mediaGallery.length} Clips)` : `리깅 검증 클립 선택 (${item.mediaGallery.length}종)`,
+          sub: isEn ? "3ds Max Rig → Unity Realtime" : "3ds Max 리깅 → Unity 실시간 검증"
+        };
+      }
+
       function updateCaptionOnly() {
         const capEl = container.querySelector("#galleryCaption");
         const hdrEl = container.querySelector("#galleryHdrTitle");
         const subEl = container.querySelector("#galleryHdrSub");
         const cur = item.mediaGallery[activeIdx];
         const isEn = modalLang === "en";
+        const hdr = getHdrTexts(isEn);
         if (capEl) capEl.textContent = isEn ? cur.captionEn : cur.captionKo;
-        if (hdrEl) hdrEl.textContent = isEn ? `Media Breakdown (${item.mediaGallery.length} Clips)` : `리깅 검증 클립 선택 (${item.mediaGallery.length}종)`;
-        if (subEl) subEl.textContent = isEn ? "3ds Max Rig → Unity Realtime" : "3ds Max 리깅 → Unity 실시간 검증";
+        if (hdrEl) hdrEl.textContent = hdr.title;
+        if (subEl) subEl.textContent = hdr.sub;
       }
 
       function renderClip() {
         const cur = item.mediaGallery[activeIdx];
         const isEn = modalLang === "en";
+        const hdr = getHdrTexts(isEn);
+        const mediaHtml = cur.type === "image"
+          ? `<img src="${cur.src}" alt="${cur.label}" />`
+          : `<video src="${cur.src}" controls autoplay ${cur.loop ? "loop muted" : ""} playsinline></video>`;
         container.innerHTML = `
           <div class="demo-wrap">
             <div class="shader-media-slot">
-              <video src="${cur.src}" controls autoplay ${cur.loop ? "loop muted" : ""} playsinline></video>
+              ${mediaHtml}
             </div>
             <div class="demo-box">
               <div class="demo-box-hdr">
-                <span id="galleryHdrTitle">${isEn ? `Media Breakdown (${item.mediaGallery.length} Clips)` : `리깅 검증 클립 선택 (${item.mediaGallery.length}종)`}</span>
-                <span class="demo-box-sub" id="galleryHdrSub">${isEn ? "3ds Max Rig → Unity Realtime" : "3ds Max 리깅 → Unity 실시간 검증"}</span>
+                <span id="galleryHdrTitle">${hdr.title}</span>
+                <span class="demo-box-sub" id="galleryHdrSub">${hdr.sub}</span>
               </div>
               <div class="shader-tab-row">
                 ${item.mediaGallery.map((m, i) => `
