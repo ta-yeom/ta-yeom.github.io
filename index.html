@@ -193,6 +193,67 @@
       cursor: default;
       user-select: none;
     }
+    .menu-item-active {
+      color: var(--text-main);
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .menu-item-active:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+    .menu-item-active.open {
+      background: var(--accent);
+      color: #fff;
+    }
+    .dcc-menu-dropdown {
+      position: fixed;
+      z-index: 180;
+      min-width: 184px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      border-radius: 3px;
+      padding: 4px 0;
+      display: none;
+      flex-direction: column;
+    }
+    .dcc-menu-dropdown.open { display: flex; }
+    .dcc-menu-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+    }
+    .dcc-menu-option:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .dcc-menu-option .menu-shortcut {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .dcc-menu-option:hover .menu-shortcut { color: rgba(255, 255, 255, 0.85); }
+    .dcc-menu-sep {
+      height: 1px;
+      background: var(--border-dark);
+      margin: 4px 0;
+    }
 
     /* Main Toolbar */
     .main-toolbar {
@@ -1478,6 +1539,125 @@
       color: var(--issue-color);
       border-color: rgba(245, 158, 11, 0.4);
     }
+    .visits-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--border-dark);
+      background: var(--well-bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .visits-pill:hover {
+      border-color: var(--accent-bright);
+      color: var(--text-main);
+    }
+    .visits-pill .vp-num {
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .visits-pill:hover .vp-num { color: var(--accent-bright); }
+
+    /* About This Site Modal */
+    .about-dialog {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.78);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .about-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .about-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .about-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .about-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-bright);
+    }
+    .about-desc {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .about-stat-card {
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .about-stat-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .about-stat-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .about-stat-val.accent { color: var(--accent-bright); }
+    .about-meta {
+      background: var(--well-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+    .about-meta strong { color: var(--text-main); font-weight: 600; }
+    .about-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .about-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     /* Unity Console Status Bar */
     .unity-console {
@@ -2330,12 +2510,12 @@
       <span class="menu-item">Group</span><span class="menu-item">Views</span><span class="menu-item">Create</span>
       <span class="menu-item">Modifiers</span><span class="menu-item">Animation</span><span class="menu-item">Graph Editors</span>
       <span class="menu-item">Rendering</span><span class="menu-item">Customize</span><span class="menu-item">Scripting</span>
-      <span class="menu-item">Arnold</span><span class="menu-item">Help</span>
+      <span class="menu-item">Arnold</span><button type="button" class="menu-item menu-item-active" data-help-menu aria-haspopup="menu" aria-expanded="false">Help</button>
     </div>
     <div class="menubar unity-only" aria-label="Unity Menu">
       <span class="menu-item">File</span><span class="menu-item">Edit</span><span class="menu-item">Assets</span>
       <span class="menu-item">GameObject</span><span class="menu-item">Component</span><span class="menu-item">Window</span>
-      <span class="menu-item">Amplify Shader</span><span class="menu-item">Help</span>
+      <span class="menu-item">Amplify Shader</span><button type="button" class="menu-item menu-item-active" data-help-menu aria-haspopup="menu" aria-expanded="false">Help</button>
     </div>
 
     <!-- 3. Main Toolbar + Dual Workstation Switcher -->
@@ -2667,6 +2847,7 @@
         <button class="transport-btn" id="btnFrameEnd" title="Go to End">&gt;|</button>
       </div>
       <button type="button" class="bgm-pill max-only" id="bgmStatusMax" title="Toggle MIDI BGM">♪ MIDI Off</button>
+      <button type="button" class="visits-pill max-only" id="visitsStatusMax" title="About This Site — 방문자 통계 및 사이트 정보">Since 2026.12.14</button>
 
       <!-- Unity Console / Status Bar -->
       <div class="unity-console unity-only">
@@ -2674,8 +2855,9 @@
           <span class="info-badge">i</span>
           <span id="unityConsoleCount">14 Portfolio Assets Loaded  |  Pipeline: 3ds Max -&gt; Unity URP/Built-in</span>
         </div>
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
           <button type="button" class="bgm-pill" id="bgmStatusUnity" title="Toggle MIDI BGM">♪ MIDI Off</button>
+          <button type="button" class="visits-pill" id="visitsStatusUnity" title="About This Site — 방문자 통계 및 사이트 정보">Since 2026.12.14</button>
           <span>ta-yeom.github.io</span>
         </div>
       </div>
@@ -2707,6 +2889,68 @@
     </div>
     <div class="img-lightbox-stage" id="imgLightboxStage">
       <img id="imgLightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- 9. Help Dropdown Menu & About This Site Modal -->
+  <div class="dcc-menu-dropdown" id="helpMenuDropdown" role="menu">
+    <button type="button" class="dcc-menu-option" id="btnOpenAboutSite" role="menuitem">
+      <span>About This Site...</span>
+      <span class="menu-shortcut">Info</span>
+    </button>
+    <div class="dcc-menu-sep"></div>
+    <a class="dcc-menu-option" href="https://github.com/ta-yeom" target="_blank" rel="noopener noreferrer" role="menuitem">
+      <span>GitHub (ta-yeom)</span><span class="menu-shortcut">↗</span>
+    </a>
+    <a class="dcc-menu-option" href="https://yeomgun.tistory.com/" target="_blank" rel="noopener noreferrer" role="menuitem">
+      <span>Blog (TA)</span><span class="menu-shortcut">↗</span>
+    </a>
+    <a class="dcc-menu-option" href="https://dirand.tistory.com/" target="_blank" rel="noopener noreferrer" role="menuitem">
+      <span>Blog (Ani·VFX)</span><span class="menu-shortcut">↗</span>
+    </a>
+  </div>
+
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="about-dialog">
+      <div class="modal-titlebar">
+        <span>Help // About This Site</span>
+        <button class="modal-close" id="aboutModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="about-body">
+        <div class="about-brand">
+          <div class="about-name">염만호 (Manho Yeom · Ethan)</div>
+          <div class="about-role">Technical Artist | 3D Animation &amp; VFX</div>
+          <div class="about-desc">Dual Workstation Web Portfolio (3dsmax 2026 / Unity + ASE Theme)</div>
+        </div>
+        <div class="about-stats-grid">
+          <div class="about-stat-card">
+            <span class="about-stat-label">Since</span>
+            <span class="about-stat-val" id="aboutSinceVal">2026.12.14</span>
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-label">Today (KST)</span>
+            <span class="about-stat-val accent" id="aboutTodayVal">-</span>
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-label">Total Visits</span>
+            <span class="about-stat-val accent" id="aboutTotalVal">-</span>
+          </div>
+        </div>
+        <div class="about-meta">
+          <div><strong>URL:</strong> https://ta-yeom.github.io</div>
+          <div><strong>Hosting:</strong> GitHub Pages (Static Web Portfolio)</div>
+          <div><strong>Analytics:</strong> GA4 · Microsoft Clarity · Live Counter</div>
+          <div><strong>Contact:</strong> yoummanho@hanmail.net</div>
+        </div>
+        <div class="about-footer">
+          <div class="about-links">
+            <a class="dcc-btn" href="https://github.com/ta-yeom" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="dcc-btn" href="https://yeomgun.tistory.com/" target="_blank" rel="noopener noreferrer">Blog (TA)</a>
+            <a class="dcc-btn" href="https://dirand.tistory.com/" target="_blank" rel="noopener noreferrer">Blog (Ani·VFX)</a>
+          </div>
+          <button type="button" class="dcc-btn active" id="aboutModalOk">OK</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -5276,6 +5520,134 @@
       }
     });
 
+    // =========================================================================
+    // HELP MENU -> ABOUT THIS SITE & LIVE VISITOR COUNTER
+    // =========================================================================
+    const SITE_LAUNCH_DATE = "2026.12.14";
+    const helpMenuDropdown = document.getElementById("helpMenuDropdown");
+    const helpMenuTriggers = document.querySelectorAll("[data-help-menu]");
+    const aboutModal = document.getElementById("aboutModal");
+    const aboutSinceVal = document.getElementById("aboutSinceVal");
+    const aboutTodayVal = document.getElementById("aboutTodayVal");
+    const aboutTotalVal = document.getElementById("aboutTotalVal");
+    const visitsStatusMax = document.getElementById("visitsStatusMax");
+    const visitsStatusUnity = document.getElementById("visitsStatusUnity");
+
+    function closeHelpMenu() {
+      if (!helpMenuDropdown) return;
+      helpMenuDropdown.classList.remove("open");
+      helpMenuTriggers.forEach(btn => {
+        btn.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function openAboutModal() {
+      closeHelpMenu();
+      aboutModal.classList.add("open");
+      aboutModal.setAttribute("aria-hidden", "false");
+      trackEvent("open_about_site", { since: SITE_LAUNCH_DATE });
+    }
+
+    function closeAboutModal() {
+      aboutModal.classList.remove("open");
+      aboutModal.setAttribute("aria-hidden", "true");
+    }
+
+    helpMenuTriggers.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = helpMenuDropdown.classList.contains("open") && btn.classList.contains("open");
+        closeHelpMenu();
+        if (!isOpen) {
+          const rect = btn.getBoundingClientRect();
+          helpMenuDropdown.style.top = `${Math.round(rect.bottom + 2)}px`;
+          helpMenuDropdown.style.left = `${Math.min(Math.round(rect.left), window.innerWidth - 196)}px`;
+          helpMenuDropdown.classList.add("open");
+          btn.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    document.getElementById("btnOpenAboutSite").addEventListener("click", openAboutModal);
+    document.getElementById("aboutModalClose").addEventListener("click", closeAboutModal);
+    document.getElementById("aboutModalOk").addEventListener("click", closeAboutModal);
+    aboutModal.addEventListener("click", (e) => { if (e.target === aboutModal) closeAboutModal(); });
+    [visitsStatusMax, visitsStatusUnity].forEach(el => {
+      if (el) el.addEventListener("click", openAboutModal);
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#helpMenuDropdown") && !e.target.closest("[data-help-menu]")) {
+        closeHelpMenu();
+      }
+    });
+
+    function getKstDateKey() {
+      const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    function renderVisitorStats(todayCount, totalCount) {
+      if (aboutSinceVal) aboutSinceVal.textContent = SITE_LAUNCH_DATE;
+      const fmt = (n) => (typeof n === "number" && Number.isFinite(n)) ? n.toLocaleString("en-US") : "-";
+      if (aboutTodayVal) aboutTodayVal.textContent = fmt(todayCount);
+      if (aboutTotalVal) aboutTotalVal.textContent = fmt(totalCount);
+
+      const parts = [`Since ${SITE_LAUNCH_DATE}`];
+      if (typeof todayCount === "number" && typeof totalCount === "number") {
+        parts.push(`Today <span class="vp-num">${fmt(todayCount)}</span> / Total <span class="vp-num">${fmt(totalCount)}</span>`);
+      } else if (typeof totalCount === "number") {
+        parts.push(`Total <span class="vp-num">${fmt(totalCount)}</span>`);
+      }
+      const html = parts.join(" · ");
+      if (visitsStatusMax) visitsStatusMax.innerHTML = html;
+      if (visitsStatusUnity) visitsStatusUnity.innerHTML = html;
+    }
+
+    async function initVisitorCounter() {
+      renderVisitorStats(null, null);
+      const ns = "ta-yeom-github-io";
+      const kstDate = getKstDateKey();
+      const sessionKey = `ta_yeom_visit_${kstDate}`;
+      const isLiveHost = location.protocol === "http:" || location.protocol === "https:";
+      let alreadyCounted = false;
+      try { alreadyCounted = sessionStorage.getItem(sessionKey) === "1"; } catch (e) {}
+
+      const action = (isLiveHost && !alreadyCounted) ? "hit" : "get";
+      const fetchJson = async (url) => {
+        const res = await fetch(url, { mode: "cors" });
+        if (res.status === 404 && action === "get") return { value: 0 };
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      };
+
+      try {
+        const [totalData, dayData] = await Promise.all([
+          fetchJson(`https://abacus.jasoncameron.dev/${action}/${ns}/total`),
+          fetchJson(`https://abacus.jasoncameron.dev/${action}/${ns}/day-${kstDate}`)
+        ]);
+        if (action === "hit") {
+          try { sessionStorage.setItem(sessionKey, "1"); } catch (e) {}
+        }
+        renderVisitorStats(Number(dayData.value), Number(totalData.value));
+      } catch (err) {
+        // Fallback to Vercount for cumulative page views
+        try {
+          const res = await fetch("https://events.vercount.one/api/v2/log", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: "https://ta-yeom.github.io/", token: "" })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            const total = Number(d && d.data && d.data.site_pv);
+            if (Number.isFinite(total)) renderVisitorStats(null, total);
+          }
+        } catch (e2) {}
+      }
+    }
+
     document.getElementById("showreelBox").addEventListener("click", openShowreel);
     document.getElementById("modalClose").addEventListener("click", closeModal);
     detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeModal(); });
@@ -5283,6 +5655,10 @@
       if (e.key === "Escape") {
         if (imgLightbox.classList.contains("open")) {
           closeImageLightbox();
+        } else if (aboutModal.classList.contains("open")) {
+          closeAboutModal();
+        } else if (helpMenuDropdown.classList.contains("open")) {
+          closeHelpMenu();
         } else {
           closeModal();
         }
@@ -5312,6 +5688,7 @@
     renderAssets();
     updateFrame(21);
     autoDiscoverRepoMedia();
+    initVisitorCounter();
   </script>
 </body>
 </html>
