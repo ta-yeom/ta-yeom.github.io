@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="max">
 <head>
+  <!-- Google tag (gtag.js) — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT5K0XBEL0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KT5K0XBEL0');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsneirb28n");
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>염만호 (Manho Yeom · Ethan) — Technical Artist | 3D Animation &amp; VFX</title>
@@ -3713,6 +3729,12 @@
       }
     }
 
+    function trackEvent(eventName, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", eventName, params || {});
+      } catch (e) {}
+    }
+
     function setTheme(theme) {
       htmlEl.setAttribute("data-theme", theme);
       document.getElementById("btnThemeMax").classList.toggle("active", theme === "max");
@@ -3722,7 +3744,10 @@
     }
 
     document.querySelectorAll("[data-set-theme]").forEach(btn => {
-      btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
+      btn.addEventListener("click", () => {
+        setTheme(btn.dataset.setTheme);
+        trackEvent("switch_workstation", { theme: btn.dataset.setTheme });
+      });
     });
 
     // =========================================================================
@@ -3751,6 +3776,7 @@
       activeCat = cat;
       renderFilters();
       renderAssets();
+      trackEvent("select_category", { category: cat });
     }
 
     function renderFilters() {
@@ -4903,6 +4929,12 @@
       const item = PROJECTS[idx];
       if (!item) return;
 
+      trackEvent("view_project", {
+        project_id: item.mediaId || String(idx),
+        project_title: item.title,
+        category: getItemCategories(item).join(",")
+      });
+
       clearDemoTimer();
       activeModalProjectIdx = idx;
       activeShaderSpecCtx = null;
@@ -4995,6 +5027,7 @@
     }
 
     function openShowreel() {
+      trackEvent("play_showreel", { youtube_id: MAIN_SHOWREEL_YOUTUBE_ID || "local" });
       clearDemoTimer();
       if (MAIN_SHOWREEL_YOUTUBE_ID || mainShowreelVideo) stopAllPlayback();
       modalDialog.classList.remove("is-demo");
