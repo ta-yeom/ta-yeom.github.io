@@ -2960,34 +2960,35 @@
         categories: ["shader"],
         nodeType: "2D Post-Process ASE",
         shaderBadge: "ASE SHADER · 1종",
-        shaderFlow: ["Procedural Noise", "Line Scale", "B&W Balance"],
-        summary: "타격·필살기 순간에 텍스처 없이 프로시저럴 노이즈와 방사형 집중선으로 고대비 흑백 임팩트 프레임을 생성하는 셰이더.",
-        overview: "강력한 타격·필살기 순간에 화면을 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더(pp_Impactframe_ASE)입니다. 텍스처 없이 프로시저럴 노이즈와 라인 노이즈의 차이 블렌딩으로 선명한 타격감을 연출합니다.",
+        shaderFlow: ["GrabPass Screen", "Radial Noise", "Overlay ZTest Always"],
+        summary: "GrabPass로 실제 게임 화면을 실시간 캡처해 흑백 변환 후 방사형 집중선과 합성하는 2D 임팩트 프레임 셰이더.",
+        overview: "강력한 타격·필살기 순간에 실제 게임 화면 전체를 고대비 흑백 집중선으로 전환하는 애니메이션 스타일 2D 임팩트 프레임 셰이더(pp_Impactframe_ASE)입니다. 별도 후처리 스크립트 없이 GrabPass(_GrabTexture)와 Overlay(ZTest Always) 설정만으로 화면 최상단에 실시간 임팩트 프레임을 연출합니다.",
         issue: "필살기나 크리티컬 히트 순간의 흑백 임팩트 프레임을 시퀀스 이미지로 제작하면 해상도별 리소스 용량이 커지고, 타격 강도에 따른 밀도·속도 실시간 변주가 어려웠습니다.",
         fix: "",
         keyPoints: [
-          "<strong>프로시저럴 집중선 &amp; 노이즈</strong>: _NoiseScale, _LineNoiseScale, _WaveSpeed 조합과 차이 블렌딩(abs diff)으로 텍스처 리소스 없이 실시간 임팩트 프레임을 생성합니다.",
-          "<strong>즉시 컬러 커스터마이징</strong>: _ColorBlack, _ColorWhite, _Black_Whitebalance 파라미터만으로 흑백 반전이나 크리티컬 강조 컬러까지 바로 전환할 수 있습니다."
+          "<strong>GrabPass 실시간 화면 흑백 변환</strong>: _GrabTexture로 현재 렌더링된 화면을 직접 캡처해 휘도(Luminance) 기반 Desaturate 후 _Black_Whitebalance 임계값으로 고대비 흑백 화면을 생성합니다.",
+          "<strong>부드러운 프로시저럴 방사형 집중선</strong>: 화면 중심 기준 극좌표(atan2·length)와 _NoiseScale, _LineNoiseScale, 연속 시간 _WaveSpeed로 텍스처 없이 실시간 집중선을 합성합니다.",
+          "<strong>Overlay 최상단 출력 &amp; 즉시 컬러 커스터마이징</strong>: RenderType Overlay · Cull Off · ZWrite Off · ZTest Always로 오브젝트 가림 없이 출력되며, _ColorBlack · _ColorWhite로 흑백 반전이나 크리티컬 컬러 연출도 즉시 전환할 수 있습니다."
         ],
         shaderPack: [
           {
             label: "ImpactFrame 2D",
             file: "pp_Impactframe_ASE.shader",
             shaderName: "_TA_shader/ImpactFrame_2D[ASE]",
-            pipeline: "Unlit Opaque (SM 3.5 · Instancing)",
-            blend: "Blend Off (ZWrite On)",
-            cull: "Cull Back",
-            summary: "타격 순간의 고대비 흑백 임팩트 프레임을 프로시저럴 노이즈와 방사형 라인 노이즈로 생성하는 2D 포스트프로세스/오버레이 셰이더입니다.",
+            pipeline: "Unlit Overlay + GrabPass (SM 3.5)",
+            blend: "Blend Off (ZWrite Off · ZTest Always)",
+            cull: "Cull Off",
+            summary: "GrabPass(_GrabTexture)로 실제 화면을 실시간 캡처·흑백 변환한 뒤 프로시저럴 방사형 집중선과 차이 블렌딩하는 2D 오버레이 임팩트 프레임 셰이더입니다.",
             props: [
-              ["_NoiseScale", "Float (100)", "기본 프로시저럴 노이즈 스케일"],
+              ["_NoiseScale", "Float (100)", "극좌표 방사형 노이즈 기본 스케일"],
               ["_LineNoiseScale", "Float (10)", "방사형 집중선(Line Noise) 밀도 스케일"],
-              ["_WaveSpeed", "Float (1)", "임팩트 프레임 웨이브 변화 속도"],
+              ["_WaveSpeed", "Float (1)", "집중선 연속 흐름 애니메이션 속도"],
               ["_ColorBlack / _ColorWhite", "Color", "어두운 영역 / 밝은 영역 커스텀 보간 컬러"],
-              ["_Black_Whitebalance", "Range (0 ~ 1)", "흑백 대비 임계값(밸런스) 조절"]
+              ["_Black_Whitebalance", "Range (0 ~ 1)", "캡처 화면 휘도 기준 흑백 대비 임계값 조절"]
             ]
           }
         ],
-        tags: ["Impact Frame", "Amplify Shader", "Hit-Stop VFX", "Procedural Noise"],
+        tags: ["Impact Frame", "GrabPass", "Amplify Shader", "Overlay VFX"],
         tools: ["unity", "ae"],
         youtubeId: "",
         thumb: "",
@@ -3244,22 +3245,23 @@
       },
       "11_shader_impact_frame": {
         title: "2D Impact Frame Shader (1 Shader)",
-        overview: "Anime-style 2D impact-frame shader (pp_Impactframe_ASE) that flashes the screen into high-contrast black-and-white speed lines on heavy hits or ultimates using procedural noise and line-noise difference blending with zero textures.",
+        overview: "Anime-style 2D impact-frame shader (pp_Impactframe_ASE) that captures the live game screen via GrabPass (_GrabTexture), converts it to high-contrast B&W by luminance, and blends it with procedural radial speed lines as a top-layer Overlay without needing a post-process script.",
         issue: "Authoring black-and-white impact frames as image sequences inflated texture memory across resolutions and prevented real-time speed and density tuning per hit strength.",
         keyPoints: [
-          "<strong>Procedural Speed Lines &amp; Noise</strong>: Combines _NoiseScale, _LineNoiseScale, and _WaveSpeed with difference blending to generate real-time impact frames with zero texture assets.",
-          "<strong>Instant Color Styling</strong>: Switch between B&amp;W inversion and critical-hit accent colors via _ColorBlack, _ColorWhite, and _Black_Whitebalance material parameters."
+          "<strong>GrabPass Live Screen Desaturation</strong>: Captures the rendered scene via _GrabTexture, converts to luminance grayscale, and applies high-contrast thresholding with _Black_Whitebalance.",
+          "<strong>Smooth Procedural Radial Speed Lines</strong>: Uses screen-center polar coordinates (atan2, length), _NoiseScale, _LineNoiseScale, and continuous _WaveSpeed to generate zero-texture speed lines.",
+          "<strong>Always-On-Top Overlay &amp; Instant Styling</strong>: Uses RenderType Overlay, Cull Off, ZWrite Off, and ZTest Always so scene geometry never occludes it, with instant color swaps via _ColorBlack and _ColorWhite."
         ],
         shaderPack: [
           {
-            cull: "Cull Back",
-            summary: "Opaque 2D post-process/overlay shader generating high-contrast anime impact frames using procedural noise and radial line noise.",
+            cull: "Cull Off",
+            summary: "Overlay 2D impact-frame shader that captures the live screen via GrabPass, desaturates it, and difference-blends procedural radial speed lines.",
             props: [
-              "Base procedural noise scale",
+              "Base polar radial noise scale",
               "Radial speed-line (line noise) density scale",
-              "Impact frame wave animation speed",
+              "Continuous speed-line wave animation speed",
               "Custom dark / bright interpolated colors",
-              "Black-and-white contrast threshold balance"
+              "Captured screen luminance B&W contrast threshold"
             ]
           }
         ]
