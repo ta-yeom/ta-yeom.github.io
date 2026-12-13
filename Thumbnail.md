@@ -55,7 +55,7 @@
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
 | ✅ | **Unity Realtime Shoulder & Armpit Rigging** | ✅ `assets/thumbs/03_shoulder_rig.jpg` *(반영 완료)* | ✅ `assets/videos/03_shoulder_rig_*.mp4` *(4종 클립 갤러리 반영 완료)* | Unity 실시간 변형·와이어프레임·보조본 4-탭 갤러리 완료 |
-| ⚡ | **FBX Constraint Tool & Prefab Variant Pipeline** | `assets/thumbs/04_constraint_tool.png` *(선택)* | `assets/videos/04_constraint_tool.mp4` *(선택)* | 현재 인터랙티브 데모 적용됨 (실제 Unity 실행 녹화 선택 추가) |
+| ✅ | **FBX Constraint Tool & Renew prefab Tool** | ✅ `assets/thumbs/04_constraint_tool.jpg` + `_compare.png` *(반영 완료)* | *(선택: 실제 Unity 녹화 영상 추가 가능)* | 실제 Unity 전/후 본 계층 비교 스샷 + 인터랙티브 데모 적용 완료 |
 
 ### [Shader] (6개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |

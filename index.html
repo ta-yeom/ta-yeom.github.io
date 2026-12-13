@@ -2702,22 +2702,25 @@
       },
       {
         mediaId: "04_constraint_tool",
-        title: "FBX Constraint Tool & Prefab Variant Pipeline",
+        title: "FBX Constraint Tool & Renew prefab Tool",
         categories: ["rigging", "tools"],
         nodeType: "FBX Constraint Tools",
         demoType: "constraint",
-        summary: "버츄얼 3D 아바타 실시간 트래킹 환경에서 Unity 특수 보조본 리깅·Constraint 세팅을 자동화하는 에디터 툴.",
-        overview: "버츄얼 3D 아바타 제작사(오버더핸드) 실무에서 제작한 Unity 리깅 자동화 툴입니다. 3ds Max·Maya·Blender에서 제작한 트위스트 본 및 각종 특수 컨스트레인트 본 애니메이션을 Bake해 쓸 수 없는 실시간 버츄얼 유튜브(VTuber) 환경에서, Unity 내 실시간 특수본이 구동되도록 리깅 세팅을 자동화합니다.",
-        issue: "신규 캐릭터·추가 복장 제작이나 기존 FBX 리깅(버텍스 웨이트 등) 수정이 발생할 때마다 보조본 설치와 Constraint 세팅을 매번 수작업으로 반복해야 했으며, 이로 인한 막대한 시간 소모와 휴먼 에러를 방지하기 위해 제작했습니다.",
-        fix: "체형 프리셋별 보조본 Constraint 자동 세팅 및 누락 본 에러 리포트 검증 자동화",
+        summary: "FBX 임포트 설정, 어깨·허벅지·가슴 보조본 계층 이동 및 Constraint 세팅, 프리팹 갱신을 자동화하는 Unity 에디터 툴.",
+        overview: "버츄얼 3D 아바타 제작사(오버더핸드) 실무에서 만든 Unity 리깅 자동화 툴입니다. 3ds Max 등에서 만든 어깨·허벅지 트위스트 본과 가슴 보조본의 Constraint는 FBX로 내보내면 사라져 Unity에서 어깨 꼬임(캔디랩 현상)이 발생합니다. 애니메이션을 구워(Bake) 쓰지 못하는 실시간 버튜버 트래킹이나 휴머노이드 환경에서도 보조본이 그대로 움직이도록, Unity에서 FBX 임포트 옵션 통일 → 보조본 계층 이동 → LookAt / Rotation Constraint 자동 적용 → 프리팹 저장까지 원클릭으로 처리합니다.",
+        issue: "어깨 꼬임을 막으려면 상박 트위스트 본을 쇄골(Clavicle) 아래로 옮기고, 각 보조본마다 LookAt / Rotation Constraint와 회전 오프셋(Rotation Offset) 값을 일일이 맞춰야 했습니다. 새 캐릭터·추가 의상이 나오거나 기존 FBX의 웨이트·리깅만 조금 수정해도 이 복잡한 수작업을 처음부터 다시 반복해야 해 시간이 많이 들고 실수가 잦았습니다.",
+        fix: "",
         keyPoints: [
-          "<strong>체형별 리그 설정 규격화</strong>: 여성·남성 등 아바타 체형 프리셋에 맞춰 어깨·가슴·팔꿈치·골반·허벅지 보조본의 실시간 회전 연동(LookAt·Rotation Constraint)과 오프셋 값을 일괄 적용",
-          "<strong>에러 리포트</strong>: 누락 본 목록 수집 후 DisplayDialog 검증 및 임시 인스턴스 정리"
+          "<strong>FBX 임포트 옵션 자동 통일</strong>: 카메라·라이트 제외, 메시 압축 끄기, 블렌드셰이프 노멀과 스무딩 각도(60°) 등 아바타에 필요한 임포트 설정을 실행 시 자동으로 맞춥니다.",
+          "<strong>어깨 트위스트 본 계층 자동 이동</strong>: 양쪽 Bone L/R UpperArm Twist를 상박(UpperArm) 아래에서 쇄골(Clavicle) 첫 번째 자식으로 자동 이동해 어깨 꼬임(캔디랩)을 막습니다.",
+          "<strong>체형별 Constraint &amp; 오프셋 일괄 적용</strong>: Type2 Female M / Type2 Male L 등 체형 프리셋을 선택하면 허벅지(ThighTwist), 가슴(Chest), 상박(UpperArm Twist), 팔꿈치(Elbow), 골반(Hip·Sartorius·SideHip) 보조본에 LookAt / Rotation Constraint와 회전 오프셋을 자동 입력하고 Lock까지 완료합니다.",
+          "<strong>누락 본 안내 &amp; 프리팹 자동 저장</strong>: 지정 폴더에 .prefab으로 자동 저장하고, 누락된 본이 있으면 팝업으로 어떤 본이 빠졌는지 바로 알려줍니다. 이후 FBX가 수정될 때는 짝을 이루는 RenewPrefab 툴로 기존 프리팹의 머티리얼·Magica Cloth·콜라이더·Constraint 세팅을 새 FBX로 그대로 옮깁니다."
         ],
-        tags: ["Unity C#", "Unity Constraint", "Constraint_Tool", "VTuber Rigging"],
-        tools: ["max", "unity"],
+        tags: ["Unity C#", "Unity Constraint", "Constraint_Tool", "RenewPrefab", "VTuber Rigging"],
+        tools: ["max", "unity", "ai"],
         youtubeId: "",
-        thumb: "",
+        thumb: "assets/thumbs/04_constraint_tool.jpg",
+        compareImage: "assets/thumbs/04_constraint_tool_compare.png",
         github: "https://github.com/ta-yeom/ta-scripts/blob/main/Unity3D_Scripts/Constraint_Tool.cs",
         blog: "https://yeomgun.tistory.com/7"
       },
@@ -3037,20 +3040,21 @@
         mediaId: "13_renew_prefab",
         title: "Unity RenewPrefab Pipeline Tool",
         categories: ["tools"],
-        nodeType: "SerializedObject Tool",
+        nodeType: "Renew Prefab Tool",
         demoType: "renew",
-        summary: "캐릭터 FBX 갱신 시 기존 프리팹의 머티리얼, Magica Cloth, 콜라이더 및 내부 오브젝트 참조를 자동 복원하는 툴.",
-        overview: "캐릭터 FBX가 수정·재출력될 때, 기존 Reference Prefab에 세팅해 둔 머티리얼·Magica Cloth·콜라이더·Constraint와 내부 오브젝트 참조를 새 FBX 계층으로 무손실 이식하는 파이프라인 툴입니다.",
-        issue: "단순 컴포넌트 복사만으로는 Magica Cloth나 Constraint의 내부 ObjectReference가 여전히 구버전 프리팹 본을 가리켜 참조가 깨지는 치명적 병목이 발생했습니다.",
-        fix: "2차 패스 SerializedObject 순회로 Transform·GameObject·Component 참조를 새 FBX 계층에 자동 재매핑",
+        summary: "캐릭터 FBX가 수정되었을 때 기존 프리팹의 머티리얼, Magica Cloth, 콜라이더, Constraint 세팅을 새 FBX로 그대로 옮겨 주는 툴.",
+        overview: "모델링이나 웨이트 수정으로 캐릭터 FBX를 다시 내보냈을 때, 기존 완성 프리팹(Reference Prefab)에 작업해 둔 머티리얼, Magica Cloth, 콜라이더, Constraint 세팅을 새 FBX로 그대로 옮겨 새 프리팹으로 만들어 주는 Unity 자동화 툴입니다.",
+        issue: "FBX를 다시 뽑아 올 때마다 기존 프리팹 세팅을 처음부터 다시 작업해야 했고, 컴포넌트를 단순히 복사·붙여넣기만 하면 Magica Cloth나 Constraint가 여전히 예전 프리팹의 본을 가리킨 채 참조가 깨지는 문제가 있었습니다.",
+        fix: "",
         keyPoints: [
-          "<strong>계층 동기화</strong>: FBX에 없는 Unity 추가 오브젝트(Magica·Collider)의 Local TRS·SiblingIndex 그대로 자동 재생성",
-          "<strong>단일 컴포넌트 보호</strong>: Animator/AudioSource는 중복 추가 대신 값 덮어쓰기(PasteComponentValues)",
-          "<strong>2-Pass 재매핑</strong>: SerializedProperty.Next() 전수 순회로 Transform·GameObject·동일 타입 다중 Component 인덱스까지 정밀 재연결"
+          "<strong>FBX 임포트 &amp; 본 구조 자동 맞추기</strong>: 새 FBX에 표준 임포트 옵션을 적용하고, 기존 프리팹에서 옮겨 둔 본 계층 위치도 새 FBX에 똑같이 맞춰 줍니다.",
+          "<strong>유니티에서 추가한 오브젝트 자동 복원</strong>: FBX에는 없고 유니티에서 따로 추가했던 오브젝트(Magica Cloth, 캡슐 콜라이더 등)를 같은 부모 본 아래 동일한 위치·회전·크기로 자동 생성합니다.",
+          "<strong>머티리얼 &amp; 컴포넌트 일괄 복사</strong>: 메쉬 머티리얼·그림자 설정과 모든 컴포넌트를 한 번에 복사합니다. Animator·AudioSource처럼 하나만 있어야 하는 컴포넌트는 중복 생성 없이 값만 덮어씁니다.",
+          "<strong>예전 본 연결 자동 교체</strong>: 복사한 컴포넌트 안에 남아 있는 구 프리팹 본·오브젝트 참조를 전부 찾아 새 FBX의 같은 이름 본으로 자동 다시 연결합니다."
         ],
-        impact: { before: "30~60분 / 캐릭터", after: "1클릭 (수 초)" },
-        tags: ["Unity C#", "SerializedObject", "Magica Cloth", "Pipeline"],
-        tools: ["unity", "max"],
+        impact: { before: "30–60분 / 캐릭터", after: "1클릭 (수 초)" },
+        tags: ["Unity C#", "RenewPrefab", "Magica Cloth", "Pipeline"],
+        tools: ["unity", "max", "ai"],
         youtubeId: "",
         thumb: "",
         github: "https://github.com/ta-yeom/ta-scripts/blob/main/Unity3D_Scripts/RenewPrefab.cs",
@@ -3110,12 +3114,14 @@
         fix: "Combined Unity Rig Builder and Constraint components to drive real-time shoulder and armpit deformation directly inside the engine."
       },
       "04_constraint_tool": {
-        title: "FBX Constraint Tool & Prefab Variant Pipeline",
-        overview: "A Unity rigging automation tool developed in production at OverTheHand (virtual 3D avatar studio). Automates real-time Unity special helper-bone rigging setups for VTuber live-tracking environments where twist and constraint bone animations from 3ds Max, Maya, or Blender cannot be baked.",
-        issue: "Built to eliminate massive manual setup time and human error whenever helper bones and constraints had to be rebuilt for new characters, additional outfits, or updated FBX rigging (e.g., vertex weight edits).",
+        title: "FBX Constraint Tool & Renew prefab Tool",
+        overview: "A Unity rigging automation tool built in production at OverTheHand (virtual 3D avatar studio). Constraints built in 3ds Max for shoulder/thigh twist bones and chest helper bones are lost on FBX export, causing candy-wrapper twisting at the shoulders in Unity. For live VTuber tracking and humanoid rigs where bone animations cannot be baked, this tool automates FBX import settings, bone reparenting, LookAt/Rotation Constraints, and prefab export in a single click.",
+        issue: "Preventing shoulder twisting required manually moving each UpperArm Twist bone from UpperArm up under Clavicle, then configuring LookAt/Rotation Constraints and Rotation Offsets bone by bone. Every new character, outfit, or minor FBX weight edit forced repeating this error-prone manual setup from scratch.",
         keyPoints: [
-          "<strong>Standardized Body-Type Rig Presets</strong>: Batch-applies real-time rotation links (LookAt &amp; Rotation Constraints) and offsets for shoulder, chest, elbow, hip, and thigh helper bones matched to female/male avatar body presets.",
-          "<strong>Error Report</strong>: Collects any missing bones for DisplayDialog verification and cleans up temporary scene instances safely."
+          "<strong>Standardized FBX Import Settings</strong>: Automatically applies avatar-ready FBX import options (disabling cameras/lights and mesh compression, importing blendshape normals, 60° smoothing angle).",
+          "<strong>Automatic UpperArm Twist Reparenting</strong>: Moves Bone L/R UpperArm Twist from under UpperArm to the first child of Clavicle to prevent candy-wrapper shoulder twisting.",
+          "<strong>Body-Preset Constraint &amp; Offset Batch Setup</strong>: Selecting presets such as Type2 Female M or Type2 Male L automatically adds and locks LookAt/Rotation Constraints with tuned offsets on ThighTwist, Chest, UpperArm Twist, Elbow, Hip, Sartorius, and SideHip helper bones.",
+          "<strong>Missing-Bone Check &amp; Auto Prefab Save</strong>: Saves the finished result directly as a .prefab and reports any missing bones in a popup dialog. When the FBX is later updated, its companion RenewPrefab tool migrates all materials, Magica Cloth, colliders, and constraints onto the new FBX."
         ]
       },
       "06_fake_depth_water": {
@@ -3300,12 +3306,13 @@
       },
       "13_renew_prefab": {
         title: "Unity RenewPrefab Pipeline Tool",
-        overview: "A pipeline tool that losslessly migrates materials, Magica Cloth, colliders, constraints, and internal object references from an existing Reference Prefab onto a newly re-exported character FBX hierarchy.",
-        issue: "Simple component copying left internal ObjectReferences (such as Magica Cloth or Constraints) pointing to stale bones on the old prefab, causing broken setups on every FBX update.",
+        overview: "When a character FBX is edited and re-exported, this Unity tool copies all existing setup—materials, Magica Cloth, colliders, and constraints—from the finished Reference Prefab onto the new FBX and saves an updated prefab automatically.",
+        issue: "Every minor model or weight tweak required rebuilding prefab settings from scratch, and simple copy-pasting broke internal links because Magica Cloth and Constraints kept pointing to bones in the old prefab.",
         keyPoints: [
-          "<strong>Hierarchy Synchronization</strong>: Automatically recreates Unity-only child objects (Magica Cloth, Colliders) missing from the FBX with identical Local TRS and SiblingIndex.",
-          "<strong>Singleton Component Protection</strong>: Overwrites values via PasteComponentValues for Animator/AudioSource instead of duplicating components.",
-          "<strong>2-Pass Reference Remapping</strong>: Traverses every property via SerializedProperty.Next() to accurately remap Transform, GameObject, and multi-component indices to the new FBX."
+          "<strong>FBX Import &amp; Bone Hierarchy Sync</strong>: Applies standard FBX import settings and matches any reparented bone positions from the Reference Prefab onto the new FBX.",
+          "<strong>Auto-Recreate Unity-Only Objects</strong>: Recreates child objects added inside Unity (such as Magica Cloth and capsule colliders) under the same parent bones with identical position, rotation, and scale.",
+          "<strong>Batch Material &amp; Component Copy</strong>: Copies mesh materials, shadow/render settings, and all components in one pass, overwriting single-instance components (Animator, AudioSource) without duplicates.",
+          "<strong>Automatic Bone Reference Re-linking</strong>: Finds every bone and object reference inside copied components that still points to the old prefab and reconnects it to the matching bone on the new FBX."
         ],
         impact: { beforeLabel: "Manual Re-setup", before: "30–60 min / char", after: "1-Click (Seconds)" }
       },
@@ -4070,6 +4077,73 @@
 
     let activeShaderSpecCtx = null;
     let activeGalleryCtx = null;
+    let activeConstraintCtx = null;
+
+    function mountConstraintModal(container, item) {
+      let activeTab = (item && item.compareImage) ? "compare" : "demo";
+
+      function renderOuter() {
+        const isEn = modalLang === "en";
+        const hasCompare = Boolean(item && item.compareImage);
+
+        if (!hasCompare) {
+          mountConstraintDemo(container);
+          return;
+        }
+
+        const capHtml = isEn
+          ? `<strong>Left (<code>ba_xy_l_body_rigging_all</code>)</strong>: Original FBX hierarchy before running the tool.<br/>
+             <strong>Right (<code>ba_xy_l_body_rigging_all_01</code>)</strong>: After running <code>Constraint Tool (Type 2 Male L)</code> —
+             <span style="color:#38bdf8;">Bone L/R UpperArm Twist</span> is moved under Clavicle, and
+             <span style="color:#f5a623;">LookAt Constraints</span> are auto-applied to ThighTwist, UpperArm Twist, and Chest bones (Inspectors on right).`
+          : `<strong>좌측 (<code>ba_xy_l_body_rigging_all</code>)</strong>: 컨스트레인트 툴 사용 전 기본 FBX 본 구조<br/>
+             <strong>우측 (<code>ba_xy_l_body_rigging_all_01</code>)</strong>: <code>Constraint Tool (Type 2 Male L)</code> 실행 후 —
+             <span style="color:#38bdf8;">Bone L/R UpperArm Twist</span>가 쇄골(Clavicle) 아래로 자동 이동되고,
+             <span style="color:#f5a623;">ThighTwist · UpperArm Twist · Chest</span> 본에 LookAt Constraint가 자동 적용된 결과입니다.`;
+
+        container.innerHTML = `
+          <div class="demo-wrap">
+            <div class="demo-box" style="padding:7px 10px;">
+              <div class="shader-tab-row" style="margin:0;">
+                <button type="button" class="dcc-btn ${activeTab === "compare" ? "active" : ""}" data-ctab="compare">
+                  ${isEn ? "01 · Real Unity Before / After" : "01 · 실제 Unity 전/후 비교 스샷"}
+                </button>
+                <button type="button" class="dcc-btn ${activeTab === "demo" ? "active" : ""}" data-ctab="demo">
+                  ${isEn ? "02 · Interactive Preset Demo" : "02 · 인터랙티브 구조 체험"}
+                </button>
+              </div>
+            </div>
+            <div id="constraintModalBody"></div>
+          </div>`;
+
+        const bodyEl = container.querySelector("#constraintModalBody");
+        if (activeTab === "compare") {
+          bodyEl.innerHTML = `
+            <div class="demo-stage-panel" style="gap:10px;">
+              <a href="${item.compareImage}" target="_blank" rel="noopener noreferrer" title="${isEn ? "Click to open full size" : "클릭하면 원본 크기로 크게 열립니다"}" style="display:block; border:1px solid var(--border-dark); border-radius:4px; overflow:hidden; background:#14161b;">
+                <img src="${item.compareImage}" alt="Constraint Tool Before / After Comparison" style="width:100%; height:auto; display:block;" />
+              </a>
+              <div style="font-size:11.5px; color:var(--text-sub); line-height:1.6;">${capHtml}</div>
+            </div>`;
+        } else {
+          mountConstraintDemo(bodyEl);
+        }
+
+        container.querySelectorAll("[data-ctab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.ctab;
+            if (next !== activeTab) {
+              clearDemoTimer();
+              activeTab = next;
+              renderOuter();
+            }
+          });
+        });
+      }
+
+      activeConstraintCtx = { refreshLang: () => { if (activeTab === "compare") renderOuter(); } };
+      renderOuter();
+    }
 
     function mountMediaGalleryModal(container, item) {
       let activeIdx = 0;
@@ -4347,6 +4421,9 @@
         if (activeGalleryCtx) {
           activeGalleryCtx.updateCaption();
         }
+        if (activeConstraintCtx) {
+          activeConstraintCtx.refreshLang();
+        }
       });
     }
 
@@ -4358,6 +4435,7 @@
       activeModalProjectIdx = idx;
       activeShaderSpecCtx = null;
       activeGalleryCtx = null;
+      activeConstraintCtx = null;
 
       const hasGallery = Boolean(item.mediaGallery && item.mediaGallery.length);
       // Pause MIDI BGM if opening video/YouTube/gallery so audio never overlaps
@@ -4369,7 +4447,7 @@
       modalMedia.classList.toggle("is-demo-stage", isRichModal);
 
       if (item.demoType === "constraint") {
-        mountConstraintDemo(modalMedia);
+        mountConstraintModal(modalMedia, item);
       } else if (item.demoType === "renew") {
         mountRenewDemo(modalMedia);
       } else if (hasShaderSpec) {
