@@ -1990,6 +1990,13 @@
       line-height: 1.52;
       color: var(--text-main);
     }
+    .demo-kp-list a {
+      color: var(--accent-bright);
+      text-decoration: none;
+    }
+    .demo-kp-list a:hover {
+      text-decoration: underline;
+    }
     .demo-impact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3325,6 +3332,57 @@
         thumb: "assets/thumbs/14_max_poiyomi_yeomtools.jpg",
         github: "https://github.com/ta-yeom/ta-scripts/blob/main/Shader/3dsmax/ba_outline_vertexalpha.fx",
         blog: "https://yeomgun.tistory.com/9"
+      },
+      {
+        mediaId: "19_yeomtools_pack",
+        title: "3ds Max _YEOMTOOLS MaxScripts (3종)",
+        categories: ["tools"],
+        nodeType: "3ds Max MaxScript",
+        summary: "3ds Max 실무 파이프라인용 자작 맥스스크립트 3종 — Vertex Color Pallet, Key Sequence Deleter, Remove Custom Attributes.",
+        overview: "3ds Max에서 캐릭터 버텍스 컬러·알파 입력, Spring Magic 이후 과밀한 키프레임 솎아내기, Blender·FBX 임포트 시 남는 사용자 정의 속성(Custom Attributes) 제거 등 반복적인 실무 문제를 빠르게 해결하기 위해 제작한 <code>_YEOMTOOLS</code> 매크로스크립트 3종입니다.",
+        issue: "버텍스 컬러 브러시보다 정확한 수치 입력이 필요한 서브컬처·이펙트 작업, Spring Magic 베이크 후 모든 프레임에 쌓이는 키 관리와 커브 튐 문제, Reset XForm으로도 지워지지 않고 본·바이패드에 남아 FBX 익스포트 오류를 유발하는 Custom Attributes 문제를 해결했습니다.",
+        keyPoints: [
+          "<strong>01 · Vertex Color Pallet (<code>_YEOMTOOLS-vertexcolor_pallet.mcr</code>)</strong>: Editable Poly 버텍스 선택 상태에서 R·G·B·A 채널별로 <code>0</code>–<code>1</code>(0.1 단위) 값을 원클릭 입력하며, 비활성 RGB 채널은 기존 값을 유지합니다. <code>VC_on</code> / <code>VA_on</code> / <code>V_OFF</code>로 뷰포트 표시를 즉시 전환해 이펙트 알파·아웃라인 웨이트 작업 속도를 높입니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-vertexcolor_pallet.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/8\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
+          "<strong>02 · Key Sequence Deleter (<code>_YEOMTOOLS-RemoveKeyFrame.mcr</code>)</strong>: Spring Magic 등 베이크 직후 모든 프레임에 생성된 키를 정리하는 키 솎아내기 툴입니다. 활성 구간 또는 사용자 지정 구간에서 배수 프레임만 유지(Keep) 또는 삭제(Delete)하며, Bone·Biped 구분 없이 <code>with redraw off</code>와 <code>undo</code>로 안전하고 빠르게 처리합니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-RemoveKeyFrame.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/10\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
+          "<strong>03 · Remove Custom Attributes (<code>_YEOMTOOLS-remove_Attributes.mcr</code>)</strong>: 3ds Max 구버전이나 Blender FBX 임포트 시 메시·Bone·Biped에 남아 FBX 익스포트 버그를 유발하는 <code>custAttributes</code>를 다중 선택 후 원클릭으로 역순 일괄 삭제합니다. 일반 오브젝트 속성이나 모디파이어 스택은 건드리지 않습니다. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-remove_Attributes.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/2\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)"
+        ],
+        galleryHeader: {
+          titleKo: "_YEOMTOOLS 실전 시연 (3종)",
+          titleEn: "_YEOMTOOLS Live Demos (3)",
+          subKo: "3ds Max MacroScript Pack",
+          subEn: "3ds Max MacroScript Pack"
+        },
+        mediaGallery: [
+          {
+            type: "video",
+            label: "01. Vertex Color Pallet",
+            src: "assets/videos/19_yeomtools_vertexcolor.mp4",
+            loop: true,
+            captionKo: "Editable Poly 버텍스 선택 상태에서 R·G·B·A 채널 토글과 0–1 프리셋으로 버텍스 컬러·알파를 원클릭 적용하고 VC_on / VA_on / V_OFF로 뷰포트 표시를 전환하는 시연입니다.",
+            captionEn: "Real-time demo toggling R/G/B/A channels, applying 0–1 presets to selected Editable Poly vertices, and switching viewport Vertex Color/Alpha display."
+          },
+          {
+            type: "video",
+            label: "02. Key Sequence Deleter",
+            src: "assets/videos/19_yeomtools_removekey.mp4",
+            loop: true,
+            captionKo: "Spring Magic 이후 모든 프레임에 생성된 본 키프레임을 Keep(5프레임 배수 유지) 모드로 한 번에 솎아내는 3ds Max 시연입니다.",
+            captionEn: "Live 3ds Max demo culling dense every-frame Spring Magic keyframes on a bone chain down to clean 5-frame intervals in Keep mode."
+          },
+          {
+            type: "image",
+            label: "03. Vertex Color 적용 예시",
+            src: "assets/thumbs/19_yeomtools_vc_char.jpg",
+            captionKo: "서브컬처 캐릭터 헤어의 염색·아웃라인 웨이트 제어를 위해 버텍스 컬러·알파를 적용한 3ds Max 뷰포트 예시입니다. (클릭 시 전체 화면 확대)",
+            captionEn: "3ds Max viewport example showing Vertex Color/Alpha applied to stylized character hair for dyeing and outline width control. (Click to expand)"
+          }
+        ],
+        tags: ["3ds Max", "MaxScript", "_YEOMTOOLS", "Vertex Color", "Keyframe"],
+        tools: ["max"],
+        youtubeId: "",
+        thumb: "assets/thumbs/19_yeomtools_pack.jpg",
+        github: "https://github.com/ta-yeom/ta-scripts/tree/main/3DsMAX_Scripts",
+        blog: "https://yeomgun.tistory.com/8"
       }
     ];
 
@@ -3567,6 +3625,16 @@
           "<strong>Vertex Alpha Linked Outline</strong>: Controls outline color and width while scaling thickness with Vertex Alpha so fine regions like hair tips taper cleanly.",
           "<strong>Fake SSS Texture</strong>: Connects a dedicated SSS texture to style shadow-region coloration directly, similar to cel-shaded anime games.",
           "<strong>4-Channel RGBA Mask Dyeing</strong>: Dyes separate character regions in real time via a single RGBA mask texture—supporting grayscale diffuse dyeing (e.g., hair via Albedo + RGBA) as well as preserving base skin colors."
+        ]
+      },
+      "19_yeomtools_pack": {
+        title: "3ds Max _YEOMTOOLS MaxScripts (3 Tools)",
+        overview: "A suite of 3 custom <code>_YEOMTOOLS</code> toolbar MacroScripts for 3ds Max built to speed up everyday production tasks: exact Vertex Color/Alpha input, keyframe culling after Spring Magic bakes, and purging stubborn Custom Attributes left by Blender/FBX imports.",
+        issue: "Solved three recurring production bottlenecks: painting exact Vertex Color/Alpha values faster than brushes, cleaning dense every-frame Spring Magic keys that cause curve pops and bloated timelines, and removing persistent Custom Attributes on Bones/Biped that survive Reset XForm and break FBX exports.",
+        keyPoints: [
+          "<strong>01 · Vertex Color Pallet (<code>_YEOMTOOLS-vertexcolor_pallet.mcr</code>)</strong>: Applies exact <code>0</code>–<code>1</code> (0.1 step) presets per R/G/B/A channel to selected Editable Poly vertices while preserving untouched RGB channels, with <code>VC_on</code> / <code>VA_on</code> / <code>V_OFF</code> viewport toggles for VFX alpha and outline weight painting. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-vertexcolor_pallet.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/8\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
+          "<strong>02 · Key Sequence Deleter (<code>_YEOMTOOLS-RemoveKeyFrame.mcr</code>)</strong>: Recursively traverses animation controllers on Bones or Biped to Keep or Delete keys at frame multiples within Active or Custom ranges, wrapped in <code>with redraw off</code> and <code>undo</code> for fast, safe cleanup after Spring Magic. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-RemoveKeyFrame.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/10\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)",
+          "<strong>03 · Remove Custom Attributes (<code>_YEOMTOOLS-remove_Attributes.mcr</code>)</strong>: Batch-deletes lingering <code>custAttributes</code> in reverse order across multi-selected meshes, Bones, and Biped nodes in one click without touching standard object properties or modifier stacks. (<a href=\"https://github.com/ta-yeom/ta-scripts/blob/main/3DsMAX_Scripts/_YEOMTOOLS-remove_Attributes.mcr\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://yeomgun.tistory.com/2\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a>)"
         ]
       }
     };

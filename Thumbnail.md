@@ -21,9 +21,9 @@
 
 ---
 
-## 2. 전체 미디어 준비 현황 (총 16개)
+## 2. 전체 미디어 준비 현황 (총 17개)
 
-- ✅ **연결 완료 (12개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `04_constraint_tool` (전/후 비교 스샷 + 데모), `11_shader_impact_frame` (전/후 슬라이더 + 음소거 시연 영상), `12_direction_tool`, `14_max_poiyomi_yeomtools` (3ds Max 뷰포트 시연 영상 + 2종 캡처 갤러리), `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4)
+- ✅ **연결 완료 (13개)**: `00_main_showreel` (YouTube), `01_timeline_split` (YouTube), `02_2d_beatemup` (YouTube), `03_shoulder_rig` (4-클립 갤러리), `04_constraint_tool` (전/후 비교 스샷 + 데모), `11_shader_impact_frame` (전/후 슬라이더 + 음소거 시연 영상), `12_direction_tool`, `14_max_poiyomi_yeomtools` (3ds Max 뷰포트 시연 영상 + 2종 캡처 갤러리), `15_smash_legends_anim` (YouTube), `16_vfx_etoylab_2022_2024` (YouTube), `17_vfx_sunnyside_2017_2018` (YouTube), `18_tocatoca_2025` (MP4), `19_yeomtools_pack` (3ds Max 시연 영상 2종 + 스샷 갤러리)
 - ⚡ **인터랙티브 데모 적용 (1개)**: `13_renew_prefab` *(영상/스샷 없이도 동작, 실제 Unity 영상 추가 선택 가능)*
 - 📋 **셰이더 스펙 시트 적용 (3개)**: `08_shader_dissolve_pack`, `09_shader_etoylab_pack`, `10_shader_action_pack` *(실제 Unity 캡처 추가 권장)*
 - ⬜ **미디어 준비 필요 (0개)**: 없음
@@ -65,12 +65,13 @@
 | 📋 | **2D/3D 액션 프로젝트 실무 셰이더 — 2-Sided Dissolve & Sprite Overlay (2종)** | `assets/thumbs/10_shader_action_pack.gif` *(또는 `.png`)* | `assets/videos/10_shader_action_pack.mp4` | 양면 컬러 불투명 디졸브 + 스프라이트 피격 플래시 시연 |
 | ✅ | **2D Impact Frame Shader (1종)** | ✅ `assets/thumbs/11_shader_impact_frame.jpg` + Before/After/Props *(반영 완료)* | ✅ `assets/videos/11_shader_impact_frame.mp4` *(음소거 반영 완료)* | 인터랙티브 전/후 슬라이더 + 인스펙터 프로퍼티 + 음소거 시연 영상 완료 |
 
-### [TA Scripts & Tools] (3개)
+### [TA Scripts & Tools] (4개)
 | 상태 | 항목명 | 썸네일 / 스샷 / GIF 경로 | 영상 경로 | 준비 추천 내용 |
 | :---: | --- | --- | --- | --- |
 | ✅ | **Unity Direction Tool (연출 프리뷰 툴)** | *(영상 2초 프레임 자동 표시 중 / 별도 교체 시 `assets/thumbs/12_direction_tool.png`)* | ✅ `assets/videos/Unity3d_script_DirectionTool.mp4` *(반영 완료)* | 실제 Unity 리뷰 영상 연결 완료 |
 | ⚡ | **Unity RenewPrefab Pipeline Tool** | `assets/thumbs/13_renew_prefab.png` *(선택)* | `assets/videos/13_renew_prefab.mp4` *(선택)* | 현재 인터랙티브 데모 적용됨 (실제 Unity 실행 녹화 선택 추가) |
 | ✅ | **3ds Max Fake Poiyomi HLSL** | ✅ `assets/thumbs/14_max_poiyomi_yeomtools.jpg` + `_viewport`/`_outline.jpg` *(반영 완료)* | ✅ `assets/videos/14_max_poiyomi_hlsl_demo.mp4` *(반영 완료)* | 3ds Max 뷰포트 RGBA 마스크 염색 시연 + DirectX 셰이더 UI + 아웃라인/SSS 클로즈업 3-탭 갤러리 완료 |
+| ✅ | **3ds Max _YEOMTOOLS MaxScripts (3종)** | ✅ `assets/thumbs/19_yeomtools_pack.jpg` + `_vc_char.jpg` *(반영 완료)* | ✅ `assets/videos/19_yeomtools_vertexcolor.mp4` + `_removekey.mp4` *(반영 완료)* | Vertex Color Pallet · Key Sequence Deleter 시연 영상 2종 + 적용 스샷 3-탭 갤러리 완료 |
 
 ---
 
