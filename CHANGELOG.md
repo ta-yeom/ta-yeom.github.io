@@ -13,6 +13,10 @@
 
 ## 정식 버전 (Official Releases)
 
+### [v1.0.2] - 2026-12-14
+- **소셜 공유 썸네일(Open Graph / Twitter Card) 추가**: 링크드인·카카오톡·슬랙·디스코드 공유 시 대표 썸네일(`1200×630`)과 설명이 표시되도록 `og:image`, `og:title`, `og:description`, `twitter:card` 메타 태그 및 `assets/thumbs/og_cover.jpg` 추가
+- **버전 표기**: `About This Site` 버전 표기 `v1.0.2` 업데이트
+
 ### [v1.0.1] - 2026-12-14
 - **썸네일 수정**: `2025 Works — Animation (TOCATOCA)` 썸네일(`assets/thumbs/18_tocatoca_2025.jpg`)의 `3D ANIMATION` 뒤에 남아 있던 마침표(`.`) 제거
 - **캐시 갱신 & 버전 표기**: `index.html` 썸네일 쿼리(`?v=4`) 및 `About This Site` 버전 표기(`v1.0.1`) 업데이트
