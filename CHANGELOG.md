@@ -14,6 +14,12 @@
 
 ## 정식 버전 (Official Releases)
 
+### [v1.2.1-a] - 2026-12-20
+- **기존 게시물 수정 (`Rigging-Safe FBX Processor` — `v1.3.0` GUI 툴박스 반영 & 가독성 개선)**:
+  - `Tools > FBX RigGuard` 통합 GUI 툴박스 축소 프리뷰 이미지(`assets/thumbs/20_fbxrigguard_gui.png`, 클릭 시 확대 라이트박스 지원)를 모달에 추가
+  - 어려운 코드 용어(`PrefabUtility.LoadPrefabContents`, `m_Bones 오버라이드` 등)를 제거하고, 기본 상시 OFF · 신호등 표시 · iOS 슬라이드 스위치 · 1회 복구 후 자동 OFF · 선택 FBX 즉시 복구 · 2단계 GUID 고속 탐색을 아티스트·실무자가 바로 이해할 수 있는 쉬운 한/영 설명으로 전면 다듬기
+- **버전 표기**: 영구 버저닝 규칙(기존 게시물 수정 `-a` 접미사)에 따라 `About This Site` 버전 표기 `v1.2.1-a` 업데이트 및 Git 태그 `v1.2.1-a` 부여
+
 ### [v1.2.1] - 2026-12-20
 - **신규 게시물 7일 최상단 자동 고정 & `NEW` 배지 추가**:
   - 게시일(`publishedAt`) 기준 7일 이내 게시물(`Rigging-Safe FBX Processor` 등)을 `Default` 정렬 최상단에 자동 배치하고, 카드 헤더 제목 앞에 `NEW` 배지 및 강조 테두리 표시

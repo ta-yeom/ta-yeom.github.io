@@ -2549,6 +2549,43 @@
       object-fit: contain;
       display: block;
     }
+    .ba-gui-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      background: rgba(14, 16, 22, 0.78);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+    }
+    .ba-gui-thumb {
+      flex-shrink: 0;
+      width: 92px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+      overflow: hidden;
+      background: #1a1c22;
+      cursor: zoom-in;
+      transition: border-color 0.12s, transform 0.12s;
+    }
+    .ba-gui-thumb:hover {
+      border-color: var(--accent-bright);
+      transform: scale(1.02);
+    }
+    .ba-gui-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ba-gui-meta {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+    .ba-gui-meta strong { color: var(--text-main); }
     .ba-props-card {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -3124,7 +3161,7 @@
   <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="about-dialog">
       <div class="modal-titlebar">
-        <span>Help // About This Site (v1.2.1)</span>
+        <span>Help // About This Site (v1.2.1-a)</span>
         <button class="modal-close" id="aboutModalClose" aria-label="Close">&times;</button>
       </div>
       <div class="about-body">
@@ -3148,7 +3185,7 @@
           </div>
         </div>
         <div class="about-meta">
-          <div><strong>Version:</strong> v1.2.1 (Official Release · 2026.12.20)</div>
+          <div><strong>Version:</strong> v1.2.1-a (Official Release · 2026.12.20)</div>
           <div><strong>URL:</strong> https://ta-yeom.github.io</div>
           <div><strong>Hosting:</strong> GitHub Pages (Static Web Portfolio)</div>
           <div><strong>Analytics:</strong> GA4 · Microsoft Clarity · Live Counter</div>
@@ -3714,17 +3751,17 @@
         title: "Rigging-Safe FBX Processor",
         categories: ["tools"],
         nodeType: "FBX RigGuard",
-        summary: "탐색기에서 수정된 FBX를 기존 FBX에 덮어씌울 때, 연결된 프리팹·베리언트의 SkinnedMeshRenderer 본 인덱스와 Avatar를 자동으로 재매핑해 리깅 파손을 원천 차단하는 Unity Editor 파이프라인.",
-        overview: "캐릭터 프리팹에 머티리얼·Magica Cloth·Rig Builder·콜라이더를 모두 세팅한 뒤, 3dsmax 등에서 웨이트를 수정해 기존 FBX에 덮어씌우면 메시가 찢어지는 문제를 원천 차단하는 Unity Editor 자동화 파이프라인입니다. 별도 설정 파일 없이 <code>Assets/Editor/</code>에 복사하는 것만으로 즉시 작동하며, 기존 프로젝트의 FBX 임포트 설정은 건드리지 않은 채 연결된 프리팹과 베리언트의 본 배열만 안전하게 복구합니다.",
-        issue: "웨이트를 수정해 FBX를 덮어씌우면 새 메시의 영향 본 목록과 <code>Mesh.boneWeights</code> 인덱스가 바뀌지만, 이미 언팩되었거나 오버라이드된 프리팹의 <code>SkinnedMeshRenderer.bones</code> 배열은 예전 본 순서를 그대로 유지해 메시가 찢어집니다. 매번 수동 복구 툴을 돌리거나 FBX를 지우고 리네임하면 GUID가 바뀌어 프로젝트 전체 참조가 깨지는 한계가 있었습니다.",
+        summary: "탐색기에서 수정된 FBX를 기존 FBX에 덮어씌울 때, 연결된 캐릭터 프리팹·베리언트의 본 순서와 아바타를 자동으로 다시 맞춰 리깅 파손을 막아 주는 Unity Editor GUI 툴.",
+        overview: "캐릭터 프리팹에 머티리얼·Magica Cloth·Rig Builder·콜라이더를 모두 세팅해 둔 상태에서, 3dsmax 등에서 웨이트를 고쳐 기존 FBX에 덮어씌우면 메시가 찢어지는 문제를 막아 주는 Unity 전용 GUI 툴입니다. 상단 메뉴 <strong>Tools &gt; FBX RigGuard</strong>로 작은 툴박스 창을 열어 평소에는 OFF로 두고, 리깅 FBX를 교체할 때만 켜서 안전하고 빠르게 복구할 수 있습니다.",
+        issue: "웨이트를 수정해 FBX를 덮어씌우면 새 메시의 본 번호 순서가 바뀌지만, 이미 세팅된 프리팹은 예전 본 순서를 그대로 붙들고 있어 메시가 찢어집니다. 그렇다고 매번 수동 복구 창을 돌리거나 FBX를 지우고 이름을 바꾸면 프로젝트 전체의 파일 연결(GUID)이 깨졌고, 대형 프로젝트에서 매번 모든 프리팹을 뒤지면 에디터가 크게 멈추는 문제가 있었습니다.",
         fix: "",
         keyPoints: [
-          "<strong>무설정(Zero-Config) 즉시 동작</strong>: <code>Assets/Editor/</code>에 복사하는 것만으로 활성화되며, 프로파일이 없을 때는 기존 프로젝트의 <code>ModelImporter</code> 설정(<code>weldVertices</code> 등)을 건드리지 않고 탐색기에서 덮어쓴 FBX의 프리팹 본 동기화만 수행합니다.",
-          "<strong>SMR 본 배열·신규 본·Avatar 자동 복구</strong>: <code>PrefabUtility.LoadPrefabContents</code>로 안전하게 로드해 <code>bones</code>·<code>rootBone</code>·<code>localBounds</code>·<code>Avatar</code>를 재매핑하고, 새로 추가된 보조본은 FBX 계층 기준 동일 부모 아래 <code>Transform</code>으로 자동 생성합니다.",
-          "<strong>베이스 프리팹 우선 정렬 &amp; 기존 세팅 보존</strong>: 상속 깊이 순으로 베이스 프리팹을 Prefab Variant보다 먼저 갱신해 베리언트에 불필요한 <code>m_Bones</code> 오버라이드가 쌓이지 않으며, 머티리얼·Magica Cloth·Rig Builder·콜라이더 세팅을 100% 보존합니다.",
-          "<strong>선택적 프로파일 &amp; 콘솔 Diff 경고</strong>: 필요 시 <code>FBXImportProfile</code>로 대상 폴더 필터와 임포트 규칙을 제어할 수 있으며, 본 이름 변경·삭제나 토폴로지(버텍스 수) 변경 같은 위험 요소는 <code>[RiggingSafeFBX]</code> 콘솔 경고로 안내합니다."
+          "<strong>통합 GUI 툴박스 &amp; 기본 상시 OFF</strong>: <strong>Tools &gt; FBX RigGuard</strong> 창 하나로 신호등 상태 표시(빨강 OFF / 초록 ON), iPhone 스타일 <strong>계속 켜기</strong> 스위치, <strong>1회만 복구 후 OFF</strong>, <strong>선택 FBX 복구</strong>, <strong>프로파일 설정</strong>을 직관적으로 제어합니다. 평소 OFF 상태에서는 일반 Unity와 똑같이 동작합니다.",
+          "<strong>1회 자동 복구 후 자동 OFF &amp; 수동 구출</strong>: <strong>1회만 복구 후 OFF</strong>를 켜고 탐색기에서 FBX를 덮어쓰면 1회 복구 직후 자동으로 꺼지며 콘솔에 완료 안내를 띄웁니다. 실수로 OFF 상태에서 덮어써 이미 깨졌다면 <strong>선택 FBX 복구</strong>로 바로 살릴 수 있습니다.",
+          "<strong>부모 프리팹 우선 복구 &amp; 기존 세팅 100% 유지</strong>: 부모 프리팹을 자식 베리언트보다 항상 먼저 복구해 베리언트가 불필요하게 꼬이지 않으며, 머티리얼·Magica Cloth·Rig Builder·콜라이더 세팅과 새로 추가된 보조본·아바타를 안전하게 유지합니다.",
+          "<strong>대형 프로젝트 고속 탐색 &amp; 선택적 프로파일</strong>: 방금 덮어쓴 FBX의 고유 ID(GUID)를 참조하는 캐릭터 프리팹과 베리언트만 빠르게 골라 복구하며, 특정 폴더 제한이나 임포트 규칙이 필요할 때만 코드 수정 없이 Inspector에서 프로파일을 켤 수 있습니다."
         ],
-        tags: ["Unity Editor C#", "AssetPostprocessor", "SkinnedMeshRenderer", "Prefab Pipeline", "Avatar Sync"],
+        tags: ["Unity Editor C#", "EditorWindow GUI", "SkinnedMeshRenderer", "Prefab Pipeline", "Avatar Sync"],
         tools: ["unity", "ai"],
         video: "assets/videos/20_fbxrigguard_workflow.mp4",
         videoMuted: true,
@@ -3738,7 +3775,10 @@
           beforeLabelKo: "BEFORE · 미설치 (메시 파손)",
           afterLabelKo: "AFTER · 자동 동기화 (정상 재생)",
           beforeLabelEn: "BEFORE · Without Script (Broken)",
-          afterLabelEn: "AFTER · Auto Synced (Verified)"
+          afterLabelEn: "AFTER · Auto Synced (Verified)",
+          guiImage: "assets/thumbs/20_fbxrigguard_gui.png",
+          guiNoteKo: "<strong>Tools &gt; FBX RigGuard 통합 GUI 툴박스 (v1.3.0)</strong><br/>· 신호등 상태 표시 (빨강 OFF / 초록 ON · Unity 다크/라이트 테마 연동)<br/>· <strong>계속 켜기</strong> 슬라이드 스위치 / <strong>1회만 복구 후 OFF</strong> (완료 시 자동 OFF)<br/>· <strong>선택 FBX 복구</strong> (OFF 상태 실수 즉시 복구) / <strong>프로파일 열기·생성</strong><br/><span style='font-size:10px; color:var(--text-dim);'>이미지를 클릭하면 원본 크기로 확대됩니다.</span>",
+          guiNoteEn: "<strong>Tools &gt; FBX RigGuard Unified GUI Toolbox (v1.3.0)</strong><br/>· Traffic-light status lamp (Red OFF / Green ON · Follows Unity Dark/Light theme)<br/>· <strong>Always-ON</strong> slide switch / <strong>1-Shot Auto-OFF</strong> (auto-disarms after 1 sync)<br/>· <strong>Sync Selected FBX</strong> (instant manual rescue) / <strong>Open or Create Profile</strong><br/><span style='font-size:10px; color:var(--text-dim);'>Click the preview to inspect full size.</span>"
         },
         github: "https://github.com/ta-yeom/ta-scripts/tree/main/Unity3D_Scripts/fbxrigguard",
         blog: ""
@@ -4137,13 +4177,13 @@
       },
       "20_fbxrigguard": {
         title: "Rigging-Safe FBX Processor",
-        overview: "A zero-config Unity Editor pipeline (AssetPostprocessor) that prevents broken skinning and torn meshes whenever an updated rigged FBX overwrites an existing FBX file from Windows Explorer. Simply dropping the scripts into <code>Assets/Editor/</code> enables automatic bone remapping for all dependent prefabs and variants without altering existing project FBX import settings.",
-        issue: "Adjusting skin weights in 3dsmax and overwriting an FBX reorders <code>Mesh.boneWeights</code> indices, while unpacked or overridden prefabs keep the old <code>SkinnedMeshRenderer.bones</code> order—causing meshes to tear apart. Manual repair windows add friction, and deleting/renaming FBX files breaks GUIDs across the entire project.",
+        overview: "A compact Unity Editor GUI toolbox (<strong>Tools &gt; FBX RigGuard</strong>) that prevents torn character meshes whenever a re-weighted FBX overwrites an existing file from Windows Explorer. It stays safely OFF by default with zero overhead on everyday work, and lets artists toggle Always-ON, arm 1-Shot Auto-OFF, or rescue any already-broken FBX in one click.",
+        issue: "Re-exporting skin weights from 3dsmax changes bone index order inside the FBX mesh while existing character prefabs hold onto the old bone order—tearing meshes apart. Deleting and renaming FBX files breaks GUID links project-wide, and scanning every prefab recursively slows down large production projects.",
         keyPoints: [
-          "<strong>Zero-Config Out-of-the-Box Sync</strong>: Works immediately once copied into <code>Assets/Editor/</code>. Without an optional profile asset, existing <code>ModelImporter</code> settings (such as <code>weldVertices</code>) remain untouched while dependent prefabs are synced on overwrite.",
-          "<strong>Automatic SMR Bones, New Bones &amp; Avatar Remap</strong>: Safely loads prefabs via <code>PrefabUtility.LoadPrefabContents</code> to remap <code>bones</code>, <code>rootBone</code>, <code>localBounds</code>, and <code>Avatar</code>, and auto-creates newly added auxiliary bones under matching parent transforms.",
-          "<strong>Base-Before-Variant Ordering &amp; Full Override Preservation</strong>: Sorts base prefabs ahead of Prefab Variants so variants inherit clean bone arrays with zero redundant overrides while keeping materials, Magica Cloth, Rig Builder, and colliders 100% intact.",
-          "<strong>Optional Profile &amp; Console Diff Reports</strong>: Optionally add <code>FBXImportProfile</code> for folder filtering and import normalization, and receive <code>[RiggingSafeFBX]</code> console warnings on missing/renamed bones or vertex-count topology changes."
+          "<strong>Unified GUI Toolbox &amp; Default OFF</strong>: Single <strong>Tools &gt; FBX RigGuard</strong> window matching Unity's Dark/Light theme with a Red/Green status lamp, iOS-style <strong>Always-ON</strong> slide switch, <strong>1-Shot Auto-OFF</strong>, <strong>Sync Selected FBX</strong>, and optional <strong>Profile</strong> button.",
+          "<strong>1-Shot Auto-OFF &amp; Instant Manual Rescue</strong>: Arming 1-Shot automatically repairs dependent prefabs on the next FBX overwrite, immediately flips back to OFF, and logs a console notice. If an FBX was overwritten while OFF, <strong>Sync Selected FBX</strong> fixes it immediately.",
+          "<strong>Parent-First Sync &amp; 100% Setup Preservation</strong>: Repairs base prefabs ahead of child Prefab Variants so variants stay clean without extra bone overrides, preserving all materials, Magica Cloth, Rig Builder, colliders, new helper bones, and Avatar links.",
+          "<strong>Fast 2-Pass GUID Scan &amp; Optional Profile</strong>: Locates only the base prefabs and variants referencing the overwritten FBX's GUID for fast performance in large projects, with optional Inspector-based folder filters and import rules."
         ]
       },
       "19_yeomtools_pack": {
@@ -5597,6 +5637,13 @@
                 <span>${hint}</span>
                 <button type="button" class="dcc-btn" id="baVidToggle" style="padding:3px 9px; font-size:10.5px;">⏸ ${isEn ? "Pause" : "일시정지"}</button>
               </div>
+              ${ba.guiImage ? `
+              <div class="ba-gui-card">
+                <button type="button" class="ba-gui-thumb" data-lightbox-src="${ba.guiImage}" data-lightbox-title="${isEn ? "FBX RigGuard — Unity Editor GUI Toolbox" : "FBX RigGuard — Unity Editor 통합 GUI 툴박스"}" title="${isEn ? "Click to expand GUI preview" : "클릭하면 툴박스 이미지를 크게 봅니다"}">
+                  <img src="${ba.guiImage}" alt="FBX RigGuard GUI Toolbox" />
+                </button>
+                <div class="ba-gui-meta" id="baGuiMeta">${isEn ? ba.guiNoteEn : ba.guiNoteKo}</div>
+              </div>` : ""}
             </div>`;
         } else {
           const caption = isEn
@@ -5687,6 +5734,10 @@
             toggleBtn.textContent = vAfter.paused
               ? (isEn ? "▶ Play" : "▶ 재생")
               : (isEn ? "⏸ Pause" : "⏸ 일시정지");
+          }
+          const guiMeta = container.querySelector("#baGuiMeta");
+          if (guiMeta && ba.guiImage) {
+            guiMeta.innerHTML = isEn ? ba.guiNoteEn : ba.guiNoteKo;
           }
         },
         cleanup: clearSyncLoop
