@@ -907,6 +907,125 @@
       opacity: 0.78;
     }
 
+    .filter-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .sort-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sort-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .sort-seg {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 2px;
+      gap: 2px;
+    }
+    .sort-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: calc(var(--radius) - 1px);
+      padding: 2.5px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .sort-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+    .sort-btn.active {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    [data-theme="unity"] .sort-btn.active {
+      background: #2c5d87;
+      border-color: #4da3ff;
+    }
+    .asset-card.is-new-post {
+      border-color: rgba(77, 163, 255, 0.65);
+      box-shadow: 0 0 0 1px rgba(77, 163, 255, 0.22), 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="unity"] .asset-card.is-new-post {
+      border-color: rgba(167, 139, 250, 0.72);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.24), 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .new-post-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: #2563eb;
+      color: #ffffff;
+      vertical-align: middle;
+    }
+    [data-theme="unity"] .new-post-badge {
+      background: #f59e0b;
+      color: #111318;
+    }
+    .card-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .card-stat-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .card-like-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+    .card-like-btn:hover {
+      border-color: rgba(244, 63, 94, 0.65);
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.12);
+    }
+    .card-like-btn.liked {
+      border-color: rgba(244, 63, 94, 0.8);
+      color: #fb7185;
+      background: rgba(244, 63, 94, 0.16);
+      font-weight: 700;
+    }
+
     .filter-hint {
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -2782,7 +2901,18 @@
           <!-- Synced Category Filter Bar -->
           <div class="filter-strip">
             <div class="filter-btns" id="topFilterBtns"></div>
-            <span class="filter-hint">Click any asset to inspect Issue / Fix</span>
+            <div class="filter-right">
+              <div class="sort-bar" id="sortBar" role="group" aria-label="Sort portfolio cards">
+                <span class="sort-label">SORT</span>
+                <div class="sort-seg">
+                  <button type="button" class="sort-btn active" data-sort="default">Default</button>
+                  <button type="button" class="sort-btn" data-sort="new">New</button>
+                  <button type="button" class="sort-btn" data-sort="popular">Popular</button>
+                  <button type="button" class="sort-btn" data-sort="views">Most Viewed</button>
+                </div>
+              </div>
+              <span class="filter-hint">Click any asset to inspect Issue / Fix</span>
+            </div>
           </div>
 
           <!-- 9 Project Cards Grid -->
@@ -2994,7 +3124,7 @@
   <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="about-dialog">
       <div class="modal-titlebar">
-        <span>Help // About This Site (v1.1.0)</span>
+        <span>Help // About This Site (v1.2.1)</span>
         <button class="modal-close" id="aboutModalClose" aria-label="Close">&times;</button>
       </div>
       <div class="about-body">
@@ -3018,7 +3148,7 @@
           </div>
         </div>
         <div class="about-meta">
-          <div><strong>Version:</strong> v1.1.0 (Official Release · 2026.12.20)</div>
+          <div><strong>Version:</strong> v1.2.1 (Official Release · 2026.12.20)</div>
           <div><strong>URL:</strong> https://ta-yeom.github.io</div>
           <div><strong>Hosting:</strong> GitHub Pages (Static Web Portfolio)</div>
           <div><strong>Analytics:</strong> GA4 · Microsoft Clarity · Live Counter</div>
@@ -3580,6 +3710,7 @@
       },
       {
         mediaId: "20_fbxrigguard",
+        publishedAt: "2026-12-20",
         title: "Rigging-Safe FBX Processor",
         categories: ["tools"],
         nodeType: "FBX RigGuard",
@@ -4031,13 +4162,202 @@
     // STATE & DOM REFERENCES
     // =========================================================================
     let activeCat = "all";
+    let activeSort = "default";
     let currentFrame = 21;
     let playTimer = null;
     let demoTimer = null;
 
+    const NEW_PIN_DAYS = 7;
+    const CARD_PUBLISHED_AT = {
+      "20_fbxrigguard": "2026-12-20",
+      "19_yeomtools_pack": "2026-12-14",
+      "14_max_poiyomi_yeomtools": "2026-12-14",
+      "11_shader_impact_frame": "2026-12-14",
+      "04_constraint_tool": "2026-12-14",
+      "18_tocatoca_2025": "2026-12-14",
+      "03_shoulder_rig": "2026-12-12",
+      "15_smash_legends_anim": "2026-12-12",
+      "16_vfx_etoylab_2022_2024": "2026-12-12",
+      "17_vfx_sunnyside_2017_2018": "2026-12-12",
+      "01_timeline_split": "2026-12-12",
+      "02_2d_beatemup": "2026-12-11",
+      "08_shader_dissolve_pack": "2026-12-10",
+      "09_shader_etoylab_pack": "2026-12-10",
+      "10_shader_action_pack": "2026-12-10",
+      "12_direction_tool": "2026-12-09",
+      "13_renew_prefab": "2026-12-09"
+    };
+
+    const STATS_NAMESPACE = "ta-yeom-github-io";
+    const STATS_STORAGE_KEY = "ta_card_stats_v1";
+    const LIKED_STORAGE_KEY = "ta_liked_cards_v1";
+    const cardStats = {};
+    const likedCards = new Set();
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(STATS_STORAGE_KEY) || "{}");
+      Object.keys(cached).forEach(k => {
+        if (cached[k] && typeof cached[k] === "object") {
+          cardStats[k] = {
+            views: Number(cached[k].views) || 0,
+            likes: Number(cached[k].likes) || 0
+          };
+        }
+      });
+      const savedLikes = JSON.parse(localStorage.getItem(LIKED_STORAGE_KEY) || "[]");
+      if (Array.isArray(savedLikes)) savedLikes.forEach(id => likedCards.add(id));
+    } catch (e) {}
+
+    function saveCardStatsCache() {
+      try { localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(cardStats)); } catch (e) {}
+    }
+
+    function getCardStat(mediaId) {
+      if (!cardStats[mediaId]) cardStats[mediaId] = { views: 0, likes: 0 };
+      return cardStats[mediaId];
+    }
+
+    function getPublishedDateStr(item) {
+      return item.publishedAt || CARD_PUBLISHED_AT[item.mediaId] || "2026-12-09";
+    }
+
+    function getPublishedTimeMs(item) {
+      const str = getPublishedDateStr(item);
+      const t = Date.parse(str + "T00:00:00+09:00");
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function isNewPost(item) {
+      const pubStr = getPublishedDateStr(item);
+      if (pubStr <= "2026-12-14") return false; // Exclude initial launch-day cards
+      const pubMs = getPublishedTimeMs(item);
+      if (!pubMs) return false;
+      const diffMs = Date.now() - pubMs;
+      return diffMs >= -86400000 && diffMs <= NEW_PIN_DAYS * 86400000;
+    }
+
+    function sanitizeStatKey(mediaId) {
+      return String(mediaId || "item").replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
+    function updateCardStatDom(mediaId) {
+      const st = getCardStat(mediaId);
+      const isLiked = likedCards.has(mediaId);
+      assetGrid.querySelectorAll(`[data-view-id="${mediaId}"]`).forEach(el => {
+        el.textContent = `👁 ${st.views}`;
+      });
+      assetGrid.querySelectorAll(`[data-like-id="${mediaId}"]`).forEach(btn => {
+        btn.textContent = `♥ ${st.likes}`;
+        btn.classList.toggle("liked", isLiked);
+        btn.setAttribute("aria-pressed", isLiked ? "true" : "false");
+      });
+    }
+
+    async function fetchAbacusValue(mode, key) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+      try {
+        const res = await fetch(`https://abacus.jasoncameron.dev/${mode}/${STATS_NAMESPACE}/${key}`, {
+          cache: "no-store",
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return typeof data.value === "number" ? data.value : null;
+      } catch (e) {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function initCardStats() {
+      const tasks = [];
+      PROJECTS.forEach(p => {
+        if (!p.mediaId) return;
+        const sk = sanitizeStatKey(p.mediaId);
+        tasks.push({ mediaId: p.mediaId, field: "views", key: "v_" + sk });
+        tasks.push({ mediaId: p.mediaId, field: "likes", key: "l_" + sk });
+      });
+
+      const concurrency = 4;
+      let cursor = 0;
+      async function worker() {
+        while (cursor < tasks.length) {
+          const t = tasks[cursor++];
+          const val = await fetchAbacusValue("get", t.key);
+          if (val !== null) {
+            const st = getCardStat(t.mediaId);
+            if (val !== st[t.field]) {
+              st[t.field] = val;
+              updateCardStatDom(t.mediaId);
+            }
+          }
+        }
+      }
+      await Promise.all(Array.from({ length: concurrency }, worker));
+      saveCardStatsCache();
+      if (activeSort === "popular" || activeSort === "views") {
+        renderAssets();
+      }
+    }
+
+    function recordCardView(mediaId) {
+      if (!mediaId) return;
+      const st = getCardStat(mediaId);
+      const sessKey = "ta_viewed_" + mediaId;
+      let alreadyViewed = false;
+      try { alreadyViewed = sessionStorage.getItem(sessKey) === "1"; } catch (e) {}
+      if (alreadyViewed) return;
+      try { sessionStorage.setItem(sessKey, "1"); } catch (e) {}
+
+      st.views += 1;
+      updateCardStatDom(mediaId);
+      saveCardStatsCache();
+      fetchAbacusValue("hit", "v_" + sanitizeStatKey(mediaId)).then(val => {
+        if (val !== null) {
+          st.views = Math.max(st.views, val);
+          updateCardStatDom(mediaId);
+          saveCardStatsCache();
+        }
+      });
+    }
+
+    function handleCardLike(mediaId) {
+      if (!mediaId || likedCards.has(mediaId)) return;
+      likedCards.add(mediaId);
+      try { localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(Array.from(likedCards))); } catch (e) {}
+      const st = getCardStat(mediaId);
+      st.likes += 1;
+      updateCardStatDom(mediaId);
+      saveCardStatsCache();
+      trackEvent("like_project", { project_id: mediaId });
+      fetchAbacusValue("hit", "l_" + sanitizeStatKey(mediaId)).then(val => {
+        if (val !== null) {
+          st.likes = Math.max(st.likes, val);
+          updateCardStatDom(mediaId);
+          saveCardStatsCache();
+          if (activeSort === "popular") renderAssets();
+        }
+      });
+    }
+
+    function setSort(mode) {
+      if (!["default", "new", "popular", "views"].includes(mode)) return;
+      activeSort = mode;
+      if (sortBar) {
+        sortBar.querySelectorAll("[data-sort]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.sort === activeSort);
+        });
+      }
+      trackEvent("sort_portfolio", { sort_mode: mode });
+      renderAssets();
+    }
+
     const htmlEl = document.documentElement;
     const topFilterBtns = document.getElementById("topFilterBtns");
     const sideFilterBtns = document.getElementById("sideFilterBtns");
+    const sortBar = document.getElementById("sortBar");
     const heroSkillChain = document.getElementById("heroSkillChain");
     const assetGrid = document.getElementById("assetGrid");
     const detailModal = document.getElementById("detailModal");
@@ -4184,6 +4504,34 @@
         .map((p, idx) => ({ ...p, _idx: idx }))
         .filter(p => itemMatchesCategory(p, activeCat))
         .sort((a, b) => {
+          if (activeSort === "new") {
+            const dt = getPublishedTimeMs(b) - getPublishedTimeMs(a);
+            return dt !== 0 ? dt : a._idx - b._idx;
+          }
+          if (activeSort === "popular") {
+            const sa = getCardStat(a.mediaId);
+            const sb = getCardStat(b.mediaId);
+            if (sb.likes !== sa.likes) return sb.likes - sa.likes;
+            if (sb.views !== sa.views) return sb.views - sa.views;
+            const dt = getPublishedTimeMs(b) - getPublishedTimeMs(a);
+            return dt !== 0 ? dt : a._idx - b._idx;
+          }
+          if (activeSort === "views") {
+            const sa = getCardStat(a.mediaId);
+            const sb = getCardStat(b.mediaId);
+            if (sb.views !== sa.views) return sb.views - sa.views;
+            if (sb.likes !== sa.likes) return sb.likes - sa.likes;
+            const dt = getPublishedTimeMs(b) - getPublishedTimeMs(a);
+            return dt !== 0 ? dt : a._idx - b._idx;
+          }
+          // Default: 7-day NEW posts auto-pinned to top, then cards with thumbnails, then curated order
+          const aNew = isNewPost(a) ? 0 : 1;
+          const bNew = isNewPost(b) ? 0 : 1;
+          if (aNew !== bNew) return aNew - bNew;
+          if (aNew === 0 && bNew === 0) {
+            const dt = getPublishedTimeMs(b) - getPublishedTimeMs(a);
+            if (dt !== 0) return dt;
+          }
           const ha = hasCardThumb(a) ? 0 : 1;
           const hb = hasCardThumb(b) ? 0 : 1;
           return ha !== hb ? ha - hb : a._idx - b._idx;
@@ -4282,13 +4630,18 @@
           ${toolBadges ? `<div class="card-tool-icons" aria-label="Tools Used">${toolBadges}</div>` : ""}
         `;
 
+        const itemIsNew = isNewPost(item);
+        const stat = getCardStat(item.mediaId);
+        const isLiked = likedCards.has(item.mediaId);
+        const pubDateLabel = getPublishedDateStr(item).replace(/-/g, ".");
+
         return `
-          <article class="asset-card" data-cat="${primaryCat}">
+          <article class="asset-card${itemIsNew ? " is-new-post" : ""}" data-cat="${primaryCat}">
             <span class="node-socket in unity-only" title="Input"></span>
             <span class="node-socket out unity-only" title="Output"></span>
 
             <div class="card-header">
-              <span><span class="max-only">▾ </span>${item.nodeType}</span>
+              <span><span class="max-only">▾ </span>${itemIsNew ? '<span class="new-post-badge">NEW</span>' : ""}${item.nodeType}</span>
               <span class="card-header-right">${catHeaderLabel}</span>
             </div>
 
@@ -4302,6 +4655,13 @@
               <h3 class="card-title" data-inspect="${item._idx}" title="${item.title}">${item.title}</h3>
               <p class="card-summary" title="${item.summary}">${item.summary}</p>
               <div class="card-actions">${actionsHtml}</div>
+              <div class="card-stat-row">
+                <span>${pubDateLabel}</span>
+                <span class="card-stat-metrics">
+                  <span data-view-id="${item.mediaId}" title="Views">👁 ${stat.views}</span>
+                  <button type="button" class="card-like-btn${isLiked ? " liked" : ""}" data-like-id="${item.mediaId}" aria-pressed="${isLiked ? "true" : "false"}" title="Like">♥ ${stat.likes}</button>
+                </span>
+              </div>
             </div>
           </article>
         `;
@@ -5484,6 +5844,7 @@
         project_title: item.title,
         category: getItemCategories(item).join(",")
       });
+      recordCardView(item.mediaId);
 
       clearDemoTimer();
       activeModalProjectIdx = idx;
@@ -5773,7 +6134,20 @@
       setCategory(activeCat === chip.dataset.filter ? "all" : chip.dataset.filter);
     });
 
+    if (sortBar) {
+      sortBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-sort]");
+        if (btn) setSort(btn.dataset.sort);
+      });
+    }
+
     assetGrid.addEventListener("click", (e) => {
+      const likeBtn = e.target.closest("[data-like-id]");
+      if (likeBtn) {
+        e.stopPropagation();
+        handleCardLike(likeBtn.dataset.likeId);
+        return;
+      }
       const target = e.target.closest("[data-inspect]");
       if (target) openModal(Number(target.dataset.inspect));
     });
@@ -6002,6 +6376,7 @@
     updateFrame(21);
     autoDiscoverRepoMedia();
     initVisitorCounter();
+    initCardStats();
   </script>
 </body>
 </html>

@@ -14,6 +14,17 @@
 
 ## 정식 버전 (Official Releases)
 
+### [v1.2.1] - 2026-12-20
+- **신규 게시물 7일 최상단 자동 고정 & `NEW` 배지 추가**:
+  - 게시일(`publishedAt`) 기준 7일 이내 게시물(`Rigging-Safe FBX Processor` 등)을 `Default` 정렬 최상단에 자동 배치하고, 카드 헤더 제목 앞에 `NEW` 배지 및 강조 테두리 표시
+  - 7일 경과 시 별도 수정 없이 자동으로 배지 해제 및 원래 기본 배치로 복귀
+- **카드 정렬 필터 바 추가 (`Default` / `New` / `Popular` / `Most Viewed`)**:
+  - `Click any asset to inspect Issue / Fix` 왼쪽에 `3ds Max 2026`·`Unity + ASE` 양쪽 스킨 톤을 맞춘 세그먼트 정렬 바 배치
+- **하단 카드 메타 행 (게시일 · 실시간 조회수 `👁` · 좋아요 `♥`) 추가**:
+  - 카드 클릭 시 세션당 1회 조회수 자동 누적(`abacus` 무료 카운터 API + 4초 타임아웃 및 `localStorage` 캐시)
+  - 카드 하단 `♥` 좋아요 버튼 클릭 시 브라우저당 1회 글로벌 카운트 반영 및 `Popular` 정렬 연동
+- **버전 표기**: `About This Site` 버전 표기 `v1.2.1` 업데이트 및 Git 태그 `v1.2.1` 부여
+
 ### [v1.1.0] - 2026-12-20
 - **신규 포트폴리오 카드 추가 (`Rigging-Safe FBX Processor` / `Scripts` 카테고리, 총 17개 카드)**:
   - Unity Editor `AssetPostprocessor` 기반 무설정(Zero-Config) FBX 리깅 보호 파이프라인(`ta-scripts/Unity3D_Scripts/fbxrigguard`, `v1.1.0`) 수록
