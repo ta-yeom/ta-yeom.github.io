@@ -2366,6 +2366,70 @@
     }
     .ba-badge.left { left: 10px; }
     .ba-badge.right { right: 10px; color: #f5a623; border-color: rgba(245, 166, 35, 0.55); }
+    /* Neutral Minimalist Video Before / After Comparison Slider (No Yellow Accent) */
+    .ba-slider.ba-neutral {
+      aspect-ratio: 1440 / 930;
+    }
+    .ba-slider.ba-neutral video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
+      background: #0a0c10;
+    }
+    .ba-slider.ba-neutral .ba-divider {
+      width: 2px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.78);
+    }
+    .ba-slider.ba-neutral .ba-handle {
+      width: 32px;
+      height: 32px;
+      background: rgba(16, 18, 24, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      color: #f1f5f9;
+      font-size: 12px;
+      letter-spacing: 0;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.62);
+    }
+    .ba-slider.ba-neutral .ba-badge {
+      background: rgba(12, 14, 18, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+    }
+    .ba-slider.ba-neutral .ba-badge.right {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .ba-video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      background: rgba(14, 16, 22, 0.78);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .ba-workflow-slot {
+      width: 100%;
+      aspect-ratio: 1440 / 930;
+      background: #0a0c10;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .ba-workflow-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
     .ba-props-card {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -2930,7 +2994,7 @@
   <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="about-dialog">
       <div class="modal-titlebar">
-        <span>Help // About This Site (v1.0.2)</span>
+        <span>Help // About This Site (v1.1.0)</span>
         <button class="modal-close" id="aboutModalClose" aria-label="Close">&times;</button>
       </div>
       <div class="about-body">
@@ -2954,7 +3018,7 @@
           </div>
         </div>
         <div class="about-meta">
-          <div><strong>Version:</strong> v1.0.2 (Official Release · 2026.12.14)</div>
+          <div><strong>Version:</strong> v1.1.0 (Official Release · 2026.12.20)</div>
           <div><strong>URL:</strong> https://ta-yeom.github.io</div>
           <div><strong>Hosting:</strong> GitHub Pages (Static Web Portfolio)</div>
           <div><strong>Analytics:</strong> GA4 · Microsoft Clarity · Live Counter</div>
@@ -3515,6 +3579,40 @@
         blog: ""
       },
       {
+        mediaId: "20_fbxrigguard",
+        title: "Rigging-Safe FBX Processor",
+        categories: ["tools"],
+        nodeType: "FBX RigGuard",
+        summary: "탐색기에서 수정된 FBX를 기존 FBX에 덮어씌울 때, 연결된 프리팹·베리언트의 SkinnedMeshRenderer 본 인덱스와 Avatar를 자동으로 재매핑해 리깅 파손을 원천 차단하는 Unity Editor 파이프라인.",
+        overview: "캐릭터 프리팹에 머티리얼·Magica Cloth·Rig Builder·콜라이더를 모두 세팅한 뒤, 3dsmax 등에서 웨이트를 수정해 기존 FBX에 덮어씌우면 메시가 찢어지는 문제를 원천 차단하는 Unity Editor 자동화 파이프라인입니다. 별도 설정 파일 없이 <code>Assets/Editor/</code>에 복사하는 것만으로 즉시 작동하며, 기존 프로젝트의 FBX 임포트 설정은 건드리지 않은 채 연결된 프리팹과 베리언트의 본 배열만 안전하게 복구합니다.",
+        issue: "웨이트를 수정해 FBX를 덮어씌우면 새 메시의 영향 본 목록과 <code>Mesh.boneWeights</code> 인덱스가 바뀌지만, 이미 언팩되었거나 오버라이드된 프리팹의 <code>SkinnedMeshRenderer.bones</code> 배열은 예전 본 순서를 그대로 유지해 메시가 찢어집니다. 매번 수동 복구 툴을 돌리거나 FBX를 지우고 리네임하면 GUID가 바뀌어 프로젝트 전체 참조가 깨지는 한계가 있었습니다.",
+        fix: "",
+        keyPoints: [
+          "<strong>무설정(Zero-Config) 즉시 동작</strong>: <code>Assets/Editor/</code>에 복사하는 것만으로 활성화되며, 프로파일이 없을 때는 기존 프로젝트의 <code>ModelImporter</code> 설정(<code>weldVertices</code> 등)을 건드리지 않고 탐색기에서 덮어쓴 FBX의 프리팹 본 동기화만 수행합니다.",
+          "<strong>SMR 본 배열·신규 본·Avatar 자동 복구</strong>: <code>PrefabUtility.LoadPrefabContents</code>로 안전하게 로드해 <code>bones</code>·<code>rootBone</code>·<code>localBounds</code>·<code>Avatar</code>를 재매핑하고, 새로 추가된 보조본은 FBX 계층 기준 동일 부모 아래 <code>Transform</code>으로 자동 생성합니다.",
+          "<strong>베이스 프리팹 우선 정렬 &amp; 기존 세팅 보존</strong>: 상속 깊이 순으로 베이스 프리팹을 Prefab Variant보다 먼저 갱신해 베리언트에 불필요한 <code>m_Bones</code> 오버라이드가 쌓이지 않으며, 머티리얼·Magica Cloth·Rig Builder·콜라이더 세팅을 100% 보존합니다.",
+          "<strong>선택적 프로파일 &amp; 콘솔 Diff 경고</strong>: 필요 시 <code>FBXImportProfile</code>로 대상 폴더 필터와 임포트 규칙을 제어할 수 있으며, 본 이름 변경·삭제나 토폴로지(버텍스 수) 변경 같은 위험 요소는 <code>[RiggingSafeFBX]</code> 콘솔 경고로 안내합니다."
+        ],
+        tags: ["Unity Editor C#", "AssetPostprocessor", "SkinnedMeshRenderer", "Prefab Pipeline", "Avatar Sync"],
+        tools: ["unity", "ai"],
+        video: "assets/videos/20_fbxrigguard_workflow.mp4",
+        videoMuted: true,
+        youtubeId: "",
+        thumb: "assets/thumbs/20_fbxrigguard.jpg",
+        beforeAfterVideo: {
+          before: "assets/videos/20_fbxrigguard_ba_before.mp4",
+          after: "assets/videos/20_fbxrigguard_ba_after.mp4",
+          beforePoster: "assets/thumbs/20_fbxrigguard_ba_before.jpg",
+          afterPoster: "assets/thumbs/20_fbxrigguard_ba_after.jpg",
+          beforeLabelKo: "BEFORE · 미설치 (메시 파손)",
+          afterLabelKo: "AFTER · 자동 동기화 (정상 재생)",
+          beforeLabelEn: "BEFORE · Without Script (Broken)",
+          afterLabelEn: "AFTER · Auto Synced (Verified)"
+        },
+        github: "https://github.com/ta-yeom/ta-scripts/tree/main/Unity3D_Scripts/fbxrigguard",
+        blog: ""
+      },
+      {
         mediaId: "12_direction_tool",
         title: "Unity3d - Direction tool [ 연출 프리뷰 툴 ]",
         categories: ["tools"],
@@ -3904,6 +4002,17 @@
           "<strong>Vertex Alpha Linked Outline (Paired with Vertex Color Pallet)</strong>: Controls outline color and width while working together with <strong>Vertex Color Pallet</strong> (<code>3dsmax _YEOMTOOLS MaxScripts</code>) to adjust Vertex Alpha outline weight values so areas like hair tips taper cleanly.",
           "<strong>Fake SSS Texture</strong>: Connects a dedicated SSS texture to style shadow-region coloration directly, similar to cel-shaded anime games.",
           "<strong>4-Channel RGBA Mask Dyeing</strong>: Dyes separate character regions in real time via a single RGBA mask texture—supporting grayscale diffuse dyeing (e.g., hair via Albedo + RGBA) as well as preserving base skin colors."
+        ]
+      },
+      "20_fbxrigguard": {
+        title: "Rigging-Safe FBX Processor",
+        overview: "A zero-config Unity Editor pipeline (AssetPostprocessor) that prevents broken skinning and torn meshes whenever an updated rigged FBX overwrites an existing FBX file from Windows Explorer. Simply dropping the scripts into <code>Assets/Editor/</code> enables automatic bone remapping for all dependent prefabs and variants without altering existing project FBX import settings.",
+        issue: "Adjusting skin weights in 3dsmax and overwriting an FBX reorders <code>Mesh.boneWeights</code> indices, while unpacked or overridden prefabs keep the old <code>SkinnedMeshRenderer.bones</code> order—causing meshes to tear apart. Manual repair windows add friction, and deleting/renaming FBX files breaks GUIDs across the entire project.",
+        keyPoints: [
+          "<strong>Zero-Config Out-of-the-Box Sync</strong>: Works immediately once copied into <code>Assets/Editor/</code>. Without an optional profile asset, existing <code>ModelImporter</code> settings (such as <code>weldVertices</code>) remain untouched while dependent prefabs are synced on overwrite.",
+          "<strong>Automatic SMR Bones, New Bones &amp; Avatar Remap</strong>: Safely loads prefabs via <code>PrefabUtility.LoadPrefabContents</code> to remap <code>bones</code>, <code>rootBone</code>, <code>localBounds</code>, and <code>Avatar</code>, and auto-creates newly added auxiliary bones under matching parent transforms.",
+          "<strong>Base-Before-Variant Ordering &amp; Full Override Preservation</strong>: Sorts base prefabs ahead of Prefab Variants so variants inherit clean bone arrays with zero redundant overrides while keeping materials, Magica Cloth, Rig Builder, and colliders 100% intact.",
+          "<strong>Optional Profile &amp; Console Diff Reports</strong>: Optionally add <code>FBXImportProfile</code> for folder filtering and import normalization, and receive <code>[RiggingSafeFBX]</code> console warnings on missing/renamed bones or vertex-count topology changes."
         ]
       },
       "19_yeomtools_pack": {
@@ -5049,6 +5158,181 @@
       renderSpec();
     }
 
+    let activeCompareVideoCtx = null;
+
+    function mountBeforeAfterVideoModal(container, item) {
+      const ba = item.beforeAfterVideo;
+      let activeTab = "compare";
+      let sliderPct = 50;
+      let syncInterval = null;
+
+      function clearSyncLoop() {
+        if (syncInterval) {
+          clearInterval(syncInterval);
+          syncInterval = null;
+        }
+      }
+
+      function bindNeutralSlider(sliderEl) {
+        if (!sliderEl) return;
+        let dragging = false;
+        const updateFromEvent = (clientX) => {
+          const rect = sliderEl.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+          sliderPct = pct;
+          sliderEl.style.setProperty("--pos", pct.toFixed(2) + "%");
+        };
+        sliderEl.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          sliderEl.setPointerCapture(e.pointerId);
+          updateFromEvent(e.clientX);
+        });
+        sliderEl.addEventListener("pointermove", (e) => {
+          if (dragging) updateFromEvent(e.clientX);
+        });
+        const stopDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          try { sliderEl.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+        sliderEl.addEventListener("pointerup", stopDrag);
+        sliderEl.addEventListener("pointercancel", stopDrag);
+      }
+
+      function renderView() {
+        clearSyncLoop();
+        const isEn = modalLang === "en";
+        const tabsHtml = `
+          <div class="demo-box" style="padding:7px 10px;">
+            <div class="shader-tab-row" style="margin:0;">
+              <button type="button" class="dcc-btn ${activeTab === "compare" ? "active" : ""}" data-bavtab="compare">
+                ${isEn ? "01 · Before / After Video Slider" : "01 · 설치 전/후 비교 슬라이더"}
+              </button>
+              <button type="button" class="dcc-btn ${activeTab === "workflow" ? "active" : ""}" data-bavtab="workflow">
+                ${isEn ? "02 · Full Workflow (Before → Install → After)" : "02 · 전체 시연 (전 → 설치 → 후)"}
+              </button>
+            </div>
+          </div>`;
+
+        let bodyHtml = "";
+        if (activeTab === "compare") {
+          const bLabel = isEn ? ba.beforeLabelEn : ba.beforeLabelKo;
+          const aLabel = isEn ? ba.afterLabelEn : ba.afterLabelKo;
+          const hint = isEn
+            ? "Drag the handle left or right to compare Before & After directly."
+            : "중앙 핸들을 좌우로 드래그해 스크립트 설치 전/후를 직접 비교해 보세요.";
+          bodyHtml = `
+            <div class="demo-stage-panel" style="gap:8px;">
+              <div class="ba-slider ba-neutral" id="baVideoSlider" style="--pos:${sliderPct.toFixed(2)}%;">
+                <video id="baVidAfter" src="${ba.after}" poster="${ba.afterPoster || ""}" autoplay loop muted playsinline></video>
+                <div class="ba-before-wrap">
+                  <video id="baVidBefore" src="${ba.before}" poster="${ba.beforePoster || ""}" autoplay loop muted playsinline></video>
+                </div>
+                <div class="ba-divider"></div>
+                <div class="ba-handle" aria-hidden="true">‹ ›</div>
+                <span class="ba-badge left">${bLabel}</span>
+                <span class="ba-badge right">${aLabel}</span>
+              </div>
+              <div class="ba-video-bar">
+                <span>${hint}</span>
+                <button type="button" class="dcc-btn" id="baVidToggle" style="padding:3px 9px; font-size:10.5px;">⏸ ${isEn ? "Pause" : "일시정지"}</button>
+              </div>
+            </div>`;
+        } else {
+          const caption = isEn
+            ? "Fast end-to-end capture: FBX overwrite breakage → drop scripts into Assets/Editor → clean auto-sync & Play Mode verification."
+            : "스크립트 설치 전 파손 → Assets/Editor 복사 설치 → 동일 FBX 덮어쓰기 자동 복구 및 Play 모드 검증까지 한 번에 보는 통합 시연 영상입니다.";
+          bodyHtml = `
+            <div class="demo-stage-panel" style="gap:8px;">
+              <div class="ba-workflow-slot">
+                <video src="${item.video}" controls autoplay loop muted playsinline></video>
+              </div>
+              <div style="font-size:11.5px; color:var(--text-sub);">${caption}</div>
+            </div>`;
+        }
+
+        container.innerHTML = `<div class="demo-wrap">${tabsHtml}${bodyHtml}</div>`;
+
+        if (activeTab === "compare") {
+          const sliderEl = container.querySelector("#baVideoSlider");
+          const vBefore = container.querySelector("#baVidBefore");
+          const vAfter = container.querySelector("#baVidAfter");
+          const toggleBtn = container.querySelector("#baVidToggle");
+          bindNeutralSlider(sliderEl);
+
+          if (vBefore && vAfter) {
+            const tryPlay = () => {
+              vBefore.play().catch(() => {});
+              vAfter.play().catch(() => {});
+            };
+            tryPlay();
+            syncInterval = setInterval(() => {
+              if (!document.body.contains(vAfter)) {
+                clearSyncLoop();
+                return;
+              }
+              if (!vAfter.paused && Math.abs(vBefore.currentTime - vAfter.currentTime) > 0.09) {
+                try { vBefore.currentTime = vAfter.currentTime; } catch (e) {}
+              }
+            }, 250);
+
+            if (toggleBtn) {
+              toggleBtn.addEventListener("click", () => {
+                const enNow = modalLang === "en";
+                if (vAfter.paused) {
+                  vBefore.currentTime = vAfter.currentTime;
+                  tryPlay();
+                  toggleBtn.textContent = enNow ? "⏸ Pause" : "⏸ 일시정지";
+                } else {
+                  vBefore.pause();
+                  vAfter.pause();
+                  toggleBtn.textContent = enNow ? "▶ Play" : "▶ 재생";
+                }
+              });
+            }
+          }
+        }
+
+        container.querySelectorAll("[data-bavtab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.bavtab;
+            if (next !== activeTab) {
+              activeTab = next;
+              renderView();
+            }
+          });
+        });
+      }
+
+      renderView();
+      activeCompareVideoCtx = {
+        refreshLang: () => {
+          const isEn = modalLang === "en";
+          const tabBtns = container.querySelectorAll("[data-bavtab]");
+          if (tabBtns[0]) tabBtns[0].textContent = isEn ? "01 · Before / After Video Slider" : "01 · 설치 전/후 비교 슬라이더";
+          if (tabBtns[1]) tabBtns[1].textContent = isEn ? "02 · Full Workflow (Before → Install → After)" : "02 · 전체 시연 (전 → 설치 → 후)";
+          const bBadge = container.querySelector(".ba-badge.left");
+          const aBadge = container.querySelector(".ba-badge.right");
+          if (bBadge) bBadge.textContent = isEn ? ba.beforeLabelEn : ba.beforeLabelKo;
+          if (aBadge) aBadge.textContent = isEn ? ba.afterLabelEn : ba.afterLabelKo;
+          const barSpan = container.querySelector(".ba-video-bar span");
+          if (barSpan) {
+            barSpan.textContent = isEn
+              ? "Drag the handle left or right to compare Before & After directly."
+              : "중앙 핸들을 좌우로 드래그해 스크립트 설치 전/후를 직접 비교해 보세요.";
+          }
+          const toggleBtn = container.querySelector("#baVidToggle");
+          const vAfter = container.querySelector("#baVidAfter");
+          if (toggleBtn && vAfter) {
+            toggleBtn.textContent = vAfter.paused
+              ? (isEn ? "▶ Play" : "▶ 재생")
+              : (isEn ? "⏸ Pause" : "⏸ 일시정지");
+          }
+        },
+        cleanup: clearSyncLoop
+      };
+    }
+
     // =========================================================================
     // DETAIL MODAL (3ds Max Dialog / Unity Inspector Popup)
     // =========================================================================
@@ -5185,6 +5469,9 @@
         if (activeConstraintCtx) {
           activeConstraintCtx.refreshLang();
         }
+        if (activeCompareVideoCtx) {
+          activeCompareVideoCtx.refreshLang();
+        }
       });
     }
 
@@ -5203,13 +5490,16 @@
       activeShaderSpecCtx = null;
       activeGalleryCtx = null;
       activeConstraintCtx = null;
+      if (activeCompareVideoCtx && activeCompareVideoCtx.cleanup) activeCompareVideoCtx.cleanup();
+      activeCompareVideoCtx = null;
 
       const hasGallery = Boolean(item.mediaGallery && item.mediaGallery.length);
+      const hasBAVideo = Boolean(item.beforeAfterVideo);
       // Pause MIDI BGM if opening video/YouTube/gallery so audio never overlaps
-      if (item.video || item.youtubeId || hasGallery) stopAllPlayback();
+      if (item.video || item.youtubeId || hasGallery || hasBAVideo) stopAllPlayback();
 
       const hasShaderSpec = Boolean(item.shaderPack && item.shaderPack.length);
-      const isRichModal = Boolean(item.demoType || hasShaderSpec || hasGallery);
+      const isRichModal = Boolean(item.demoType || hasShaderSpec || hasGallery || hasBAVideo);
       modalDialog.classList.toggle("is-demo", isRichModal);
       modalMedia.classList.toggle("is-demo-stage", isRichModal);
 
@@ -5217,6 +5507,8 @@
         mountConstraintModal(modalMedia, item);
       } else if (item.demoType === "renew") {
         mountRenewDemo(modalMedia);
+      } else if (hasBAVideo) {
+        mountBeforeAfterVideoModal(modalMedia, item);
       } else if (hasShaderSpec) {
         mountShaderSpecModal(modalMedia, item);
       } else if (hasGallery) {
@@ -5311,6 +5603,8 @@
 
     function closeModal() {
       clearDemoTimer();
+      if (activeCompareVideoCtx && activeCompareVideoCtx.cleanup) activeCompareVideoCtx.cleanup();
+      activeCompareVideoCtx = null;
       modalMedia.querySelectorAll("video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} });
       detailModal.classList.remove("open");
       modalDialog.classList.remove("is-demo");

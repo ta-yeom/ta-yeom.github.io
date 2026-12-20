@@ -13,6 +13,16 @@
 
 ## 정식 버전 (Official Releases)
 
+### [v1.1.0] - 2026-12-20
+- **신규 포트폴리오 카드 추가 (`Rigging-Safe FBX Processor` / `Scripts` 카테고리, 총 17개 카드)**:
+  - Unity Editor `AssetPostprocessor` 기반 무설정(Zero-Config) FBX 리깅 보호 파이프라인(`ta-scripts/Unity3D_Scripts/fbxrigguard`, `v1.1.0`) 수록
+  - 사용 툴: `Unity3D`, `AI` · Tech Stack: `Unity Editor C#`, `AssetPostprocessor`, `SkinnedMeshRenderer`, `Prefab Pipeline`, `Avatar Sync`
+  - 썸네일(`assets/thumbs/20_fbxrigguard.jpg`) 및 한/영(`KO`/`EN`) 모달 번역 완비
+- **신규 인터랙티브 무채색 전/후 영상 비교 슬라이더 추가 (`mountBeforeAfterVideoModal`)**:
+  - `01 · 설치 전/후 비교 슬라이더`: 노란색 강조를 배제한 심플 무채색(화이트/그레이) 분할 바·핸들 및 동기화 재생 컨트롤로 설치 전(메시 파손)과 설치 후(정상 Humanoid 재생)를 실시간 비교 (`20_fbxrigguard_ba_before.mp4` / `20_fbxrigguard_ba_after.mp4`, 왜곡 없는 원본 비율 `1440×930`, 개인정보 페더드 가우시안 블러 적용)
+  - `02 · 전체 시연 (전 → 설치 → 후)`: `2026 Works` 하단 자막 스타일의 3단계 통합 시연 영상(`20_fbxrigguard_workflow.mp4`) 수록
+- **버전 표기**: `About This Site` 버전 표기 `v1.1.0` 업데이트 및 Git 태그 `v1.1.0` 부여
+
 ### [v1.0.2] - 2026-12-14
 - **소셜 공유 썸네일(Open Graph / Twitter Card) 추가**: 링크드인·카카오톡·슬랙·디스코드 공유 시 대표 썸네일(`1200×630`)과 설명이 표시되도록 `og:image`, `og:title`, `og:description`, `twitter:card` 메타 태그 및 `assets/thumbs/og_cover.jpg` 추가
 - **버전 표기**: `About This Site` 버전 표기 `v1.0.2` 업데이트
