@@ -14,6 +14,12 @@
 
 ## 정식 버전 (Official Releases)
 
+### [v1.2.1-b] - 2026-12-25
+- **기존 게시물 수정 (`2025 Works — Animation` 영상 오디오 볼륨 조정)**:
+  - `assets/videos/18_tocatoca_2025.mp4`의 비디오 스트림을 무손실 복사(`-c:v copy`)하면서 오디오 볼륨을 원본 대비 **60%** 수준(`mean -10.2 dB → -14.7 dB`)으로 조정해 재생 시 청취 피로도 개선
+  - `index.html` 영상 캐시 쿼리 갱신 (`?v=3` → `?v=4`)
+- **버전 표기**: 영구 버저닝 규칙(기존 게시물 수정 `-b` 접미사)에 따라 `About This Site` 버전 표기 `v1.2.1-b` 업데이트 및 Git 태그 `v1.2.1-b` 부여
+
 ### [v1.2.1-a] - 2026-12-20
 - **기존 게시물 수정 (`Rigging-Safe FBX Processor` — `v1.3.0` GUI 툴박스 반영 & 가독성 개선)**:
   - `Tools > FBX RigGuard` 통합 GUI 툴박스 축소 프리뷰 이미지(`assets/thumbs/20_fbxrigguard_gui.png`, 클릭 시 확대 라이트박스 지원)를 모달에 추가
