@@ -2789,7 +2789,7 @@
       <div class="unity-transport unity-only">
         <button class="tb-icon-btn" id="btnUnityPlay" title="Play Unity MIDI BGM"><svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></svg></button>
         <button class="tb-icon-btn" id="btnUnityPause" title="Pause Unity MIDI BGM"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></svg></button>
-        <button class="tb-icon-btn" id="btnUnityStep" title="Step 1 MIDI Beat"><svg viewBox="0 0 24 24"><polygon points="6,5 15,12 6,19" fill="currentColor" stroke="none"/><rect x="16" y="5" width="2.5" height="14" fill="currentColor" stroke="none"/></svg></button>
+        <button class="tb-icon-btn" id="btnUnityStep" title="Next MIDI Track (4 Tracks)"><svg viewBox="0 0 24 24"><polygon points="6,5 15,12 6,19" fill="currentColor" stroke="none"/><rect x="16" y="5" width="2.5" height="14" fill="currentColor" stroke="none"/></svg></button>
       </div>
 
       <!-- Dual Workstation Mode Switcher -->
@@ -3094,7 +3094,8 @@
         <button class="transport-btn" id="btnFrameNext" title="Next Frame">&gt;</button>
         <button class="transport-btn" id="btnFrameEnd" title="Go to End">&gt;|</button>
       </div>
-      <button type="button" class="bgm-pill max-only" id="bgmStatusMax" title="Toggle MIDI BGM">♪ MIDI Off</button>
+      <button type="button" class="bgm-pill max-only" id="bgmStatusMax" title="Play / Mute MIDI BGM">♪ MIDI Off</button>
+      <button type="button" class="bgm-pill max-only" id="btnBgmNextMax" title="Next MIDI Track (4 Tracks)" style="padding:2px 7px;">▶|</button>
       <button type="button" class="visits-pill max-only" id="visitsStatusMax" title="About This Site — 방문자 통계 및 사이트 정보">Since 2026.12.14</button>
 
       <!-- Unity Console / Status Bar -->
@@ -3104,7 +3105,8 @@
           <span id="unityConsoleCount">14 Portfolio Assets Loaded  |  Pipeline: 3ds Max -&gt; Unity URP/Built-in</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" class="bgm-pill" id="bgmStatusUnity" title="Toggle MIDI BGM">♪ MIDI Off</button>
+          <button type="button" class="bgm-pill" id="bgmStatusUnity" title="Play / Mute MIDI BGM">♪ MIDI Off</button>
+          <button type="button" class="bgm-pill" id="btnBgmNextUnity" title="Next MIDI Track (4 Tracks)" style="padding:2px 7px;">▶|</button>
           <button type="button" class="visits-pill" id="visitsStatusUnity" title="About This Site — 방문자 통계 및 사이트 정보">Since 2026.12.14</button>
           <span>ta-yeom.github.io</span>
         </div>
@@ -3161,7 +3163,7 @@
   <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="about-dialog">
       <div class="modal-titlebar">
-        <span>Help // About This Site (v1.2.1-b)</span>
+        <span>Help // About This Site (v1.3.0)</span>
         <button class="modal-close" id="aboutModalClose" aria-label="Close">&times;</button>
       </div>
       <div class="about-body">
@@ -3185,7 +3187,7 @@
           </div>
         </div>
         <div class="about-meta">
-          <div><strong>Version:</strong> v1.2.1-b (Official Release · 2026.12.25)</div>
+          <div><strong>Version:</strong> v1.3.0 (Official Release · 2026.12.25)</div>
           <div><strong>URL:</strong> https://ta-yeom.github.io</div>
           <div><strong>Hosting:</strong> GitHub Pages (Static Web Portfolio)</div>
           <div><strong>Analytics:</strong> GA4 · Microsoft Clarity · Live Counter</div>
@@ -3204,7 +3206,7 @@
     </div>
   </div>
 
-  <script src="assets/audio/workstation-midi.js"></script>
+  <script src="assets/audio/workstation-midi.js?v=2"></script>
   <script>
     // =========================================================================
     // CONFIGURATION — EDIT YOUTUBE IDs & LOCAL THUMBNAIL PATHS HERE
@@ -4416,6 +4418,8 @@
     const btnUnityStep = document.getElementById("btnUnityStep");
     const bgmStatusMax = document.getElementById("bgmStatusMax");
     const bgmStatusUnity = document.getElementById("bgmStatusUnity");
+    const btnBgmNextMax = document.getElementById("btnBgmNextMax");
+    const btnBgmNextUnity = document.getElementById("btnBgmNextUnity");
 
     function getCurrentTheme() {
       return htmlEl.getAttribute("data-theme") === "unity" ? "unity" : "max";
@@ -4424,13 +4428,19 @@
     function syncBgmUi(st) {
       const playing = Boolean(st && st.playing);
       const muted = Boolean(st && st.muted);
+      const trackNum = st && typeof st.trackIndex === "number" ? (st.trackIndex + 1) : 1;
+      const trackCount = st && st.trackCount ? st.trackCount : 4;
+      const trackLabel = st && st.trackName ? `${trackNum}/${trackCount} ${st.trackName}` : "1/4 Chill Studio";
       const label = playing
-        ? (muted ? `♪ Muted (${st.trackName})` : `♪ ${st.trackName}`)
-        : "♪ MIDI Off";
+        ? (muted ? `♪ Muted (${trackLabel})` : `♪ ${trackLabel}`)
+        : `♪ MIDI Off`;
 
       [bgmStatusMax, bgmStatusUnity].forEach(el => {
         if (!el) return;
         el.textContent = label;
+        el.title = playing
+          ? `Playing ${trackLabel} — Click to Mute/Unmute`
+          : `Next: ${trackLabel} — Click to Play MIDI BGM`;
         el.classList.toggle("playing", playing && !muted);
         el.classList.toggle("muted", playing && muted);
       });
@@ -6075,9 +6085,20 @@
     }
     if (btnUnityStep) {
       btnUnityStep.addEventListener("click", () => {
-        if (midiPlayer) midiPlayer.stepOnce("unity");
+        if (!midiPlayer) return;
+        const tr = midiPlayer.nextTrack("unity");
+        if (tr) trackEvent("next_midi_track", { track: tr.id });
       });
     }
+
+    [btnBgmNextMax, btnBgmNextUnity].forEach(el => {
+      if (!el) return;
+      el.addEventListener("click", () => {
+        if (!midiPlayer) return;
+        const tr = midiPlayer.nextTrack(getCurrentTheme());
+        if (tr) trackEvent("next_midi_track", { track: tr.id });
+      });
+    });
 
     [bgmStatusMax, bgmStatusUnity].forEach(el => {
       if (!el) return;
